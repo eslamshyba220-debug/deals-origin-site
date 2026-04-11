@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react"; // استيراد الأداة
+import { Analytics } from "@vercel/analytics/react"; 
+import { SpeedInsights } from "@vercel/speed-insights/next"; // 1. استيراد أداة السرعة
 import "./globals.css"; 
 
 const geistSans = Geist({
@@ -32,8 +33,8 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth dark">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-white`}>
         {children}
-        {/* إضافة الأداة هنا لتتبع الزيارات */}
         <Analytics /> 
+        <SpeedInsights /> {/* 2. إضافة أداة السرعة هنا */}
       </body>
     </html>
   );

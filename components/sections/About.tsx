@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { motion, useInView, animate } from "framer-motion";
 
-/* ============ FadeUp ============ */
+/* ============ FadeUp Animation ============ */
 function FadeUp({
   children,
   delay = 0,
@@ -24,7 +24,7 @@ function FadeUp({
   );
 }
 
-/* ============ Counter ============ */
+/* ============ Counter Animation ============ */
 function Counter({
   value,
   suffix = "",
@@ -71,9 +71,9 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-20 md:py-28 border-t border-white/10 relative overflow-hidden isolate"
+      className="py-20 md:py-28 border-t border-white/10 relative overflow-hidden isolate bg-black"
     >
-      {/* ✅ Background octobac – Desktop only */}
+      {/* Background decoration - Desktop only */}
       <div
         className="
           hidden md:block
@@ -89,16 +89,16 @@ export default function About() {
       />
 
       <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-10 items-center relative z-10">
-        {/* Text */}
+        {/* Left Side: Text and Stats */}
         <div>
           <FadeUp>
-            <p className="text-yellow-400 tracking-[0.28em] uppercase text-sm">
+            <p className="text-yellow-400 tracking-[0.28em] uppercase text-sm font-medium">
               About Us
             </p>
-            <h2 className="mt-3 text-3xl md:text-5xl font-extrabold">
+            <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white leading-tight">
               We help brands grow fast.
             </h2>
-            <p className="mt-4 text-white/70 leading-relaxed">
+            <p className="mt-4 text-white/70 leading-relaxed max-w-lg">
               Deals Origin is a digital marketing & creative agency. We craft
               strategies, campaigns, and content that turn attention into
               measurable revenue.
@@ -108,44 +108,29 @@ export default function About() {
           <div className="mt-8 grid grid-cols-3 gap-4">
             {stats.map((x, i) => (
               <FadeUp key={x.t} delay={0.08 * i}>
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                  <div className="text-2xl font-extrabold text-yellow-300 tabular-nums">
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-4 transition-colors hover:border-white/20 hover:bg-white/10">
+                  <div className="text-2xl md:text-3xl font-extrabold text-yellow-300 tabular-nums">
                     <Counter value={x.value} suffix={x.suffix} />
                   </div>
-                  <div className="mt-1 text-xs text-white/60">{x.t}</div>
+                  <div className="mt-1 text-xs text-white/60 uppercase tracking-widest">{x.t}</div>
                 </div>
               </FadeUp>
             ))}
           </div>
         </div>
 
-        {/* Image */}
+        {/* Right Side: Updated Image */}
         <FadeUp delay={0.1}>
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-6 hover:border-yellow-400/20 transition-colors shadow-2xl shadow-yellow-950/10">
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10">
               <Image
-                src="/about.jpg"
+                src="/about-v2.jpg" // ✅ تم تحديث مسار الصورة هنا
                 alt="Deals Origin Team"
                 fill
-                className="object-cover"
+                className="object-cover transition-transform duration-500 hover:scale-105"
                 priority
+                sizes="(max-w-768px) 100vw, 50vw"
               />
-            </div>
-
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              {[
-                "Brand Strategy",
-                "Content Production",
-                "Paid Ads",
-                "Web & Design",
-              ].map((t) => (
-                <div
-                  key={t}
-                  className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white/80"
-                >
-                  {t}
-                </div>
-              ))}
             </div>
           </div>
         </FadeUp>
