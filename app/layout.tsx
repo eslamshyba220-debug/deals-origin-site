@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react"; 
-import { SpeedInsights } from "@vercel/speed-insights/next"; // 1. استيراد أداة السرعة
+import { SpeedInsights } from "@vercel/speed-insights/next"; 
 import "./globals.css"; 
 
 const geistSans = Geist({
@@ -15,12 +15,65 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "deals-origin-site",
-  description: "Official website for Deals Origin.",
+  // العنوان الرئيسي اللي طلبته
+  title: {
+    default: "Deals Origin",
+    template: "%s | Deals Origin"
+  },
+  description: "Deals Origin is a premium media production and digital marketing agency specializing in cinematic storytelling, branding, and high-performance digital strategies.",
+  keywords: [
+    "Media Production", 
+    "Digital Marketing Agency", 
+    "Cinematography", 
+    "Branding", 
+    "Deals Origin", 
+    "Video Marketing", 
+    "Social Media Strategy"
+  ],
+  authors: [{ name: "Deals Origin Team" }],
+  creator: "Deals Origin",
+  metadataBase: new URL("https://www.dealsorigin.com"),
+  
+  openGraph: {
+    title: "Deals Origin",
+    description: "Transforming visions into reality through elite media production and marketing.",
+    url: "https://www.dealsorigin.com",
+    siteName: "Deals Origin",
+    images: [
+      {
+        url: "/og-image.jpg", 
+        width: 1200,
+        height: 630,
+        alt: "Deals Origin - Media Production Excellence",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  
+  twitter: {
+    card: "summary_large_image",
+    title: "Deals Origin",
+    description: "Cinematic storytelling and strategic marketing.",
+    images: ["/og-image.jpg"],
+  },
+
   icons: {
     icon: "/mylogo.png?v=5", 
     shortcut: "/mylogo.png?v=5",
     apple: "/mylogo.png?v=5",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
 };
 
@@ -34,7 +87,7 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-white`}>
         {children}
         <Analytics /> 
-        <SpeedInsights /> {/* 2. إضافة أداة السرعة هنا */}
+        <SpeedInsights />
       </body>
     </html>
   );

@@ -2,11 +2,12 @@
 import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import Image from 'next/image';
 
-// سحب الفيديوهات من فولدر public/showcase
+// سحب الصور من فولدر public/showcase (من 1.jpg إلى 8.jpg)
 const dealsCards = Array.from({ length: 8 }).map((_, i) => ({
   id: i + 1,
-  src: `/showcase/${i + 1}.mp4`
+  src: `/showcase/${i + 1}.jpg`
 }));
 
 export default function Hero() {
@@ -54,12 +55,12 @@ export default function Hero() {
         delay: 0.8,
         ease: "expo.out"
       }) 
-      // مرحلة الانضمام (وقت كافي لمشاهدة الفيديوهات)
+      // مرحلة الانضمام (وقت كافي لمشاهدة الكروت)
       .to(cards, { 
         x: 0, 
         scale: isMobile ? 0.85 : 1.05, 
         duration: 1.2, 
-        delay: 4, 
+        delay: 3, // قللنا الـ delay شوية بما إنها صور مش فيديوهات طويلة
         ease: "power4.inOut"
       }) 
       // الاختفاء النهائي
@@ -98,7 +99,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* منطقة الفيديوهات */}
+      {/* منطقة الكروت (الصور) */}
       <div className="relative w-full flex justify-center items-center z-10 scale-[0.9] md:scale-100">
         <div ref={cardsRef} className="relative w-[150px] h-[267px] md:w-[240px] md:h-[426px]">
           {dealsCards.map((card, i) => (
@@ -107,16 +108,13 @@ export default function Hero() {
               className="absolute inset-0 rounded-xl bg-zinc-900 shadow-[0_30px_60px_-15px_rgba(0,0,0,1)] border border-white/10 overflow-hidden" 
               style={{ zIndex: 100 - i }}
             >
-              <video 
+              <Image 
                 src={card.src}
-                autoPlay 
-                loop 
-                muted 
-                playsInline
-                disablePictureInPicture
-                className="w-full h-full object-cover"
-                // تأكيد التشغيل البرمجي في حالة تأخر الـ DOM
-                onLoadedData={(e) => (e.currentTarget.play())}
+                alt={`Showcase ${card.id}`}
+                fill
+                priority={i < 4} // إعطاء أولوية لأول 4 كروت بما إنهم في الـ Hero
+                className="object-cover"
+                sizes="(max-width: 768px) 150px, 240px"
               />
             </div>
           ))}
