@@ -15,10 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  // العنوان الرئيسي اللي طلبته
+  // التعديل هنا ليكون العنوان كما طلبت
   title: {
-    default: "Deals Origin",
-    template: "%s | Deals Origin"
+    default: "Deals Origin - Marketing",
+    template: "%s | Deals Origin - Marketing"
   },
   description: "Deals Origin is a premium media production and digital marketing agency specializing in cinematic storytelling, branding, and high-performance digital strategies.",
   keywords: [
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.dealsorigin.com"),
   
   openGraph: {
-    title: "Deals Origin",
+    title: "Deals Origin - Marketing",
     description: "Transforming visions into reality through elite media production and marketing.",
     url: "https://www.dealsorigin.com",
     siteName: "Deals Origin",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   
   twitter: {
     card: "summary_large_image",
-    title: "Deals Origin",
+    title: "Deals Origin - Marketing",
     description: "Cinematic storytelling and strategic marketing.",
     images: ["/og-image.jpg"],
   },
