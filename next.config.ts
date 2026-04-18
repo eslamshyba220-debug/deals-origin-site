@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  distDir: '.next_new', // ده السطر اللي هيحل مشكلة الـ Access Denied ويشغل السيرفر فوراً
+  // رجعنا المسار للأصل عشان Vercel و Turbo يشوفوه صح
+  distDir: '.next', 
   images: {
     remotePatterns: [
       {
