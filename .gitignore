@@ -13,16 +13,11 @@
 # testing
 /coverage
 
-# next.js
+# next.js & builds
 /.next/
+/.next_new/
 /out/
-
-# production
 /build
-
-# misc
-.DS_Store
-*.pem
 
 # debug
 npm-debug.log*
@@ -30,14 +25,14 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
+# misc
+.DS_Store
+*.pem
 .vercel
+
+# env files (Keep your secrets safe)
+.env*
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-.vercel

@@ -3,29 +3,68 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { 
+  Share2, 
+  BarChart3, 
+  Palette, 
   Video, 
-  Layout, 
-  PenTool, 
-  Target, 
-  Compass, 
-  SearchCode, 
-  Microscope, 
-  TrendingUp, 
-  Infinity 
+  CalendarDays, 
+  Code2, 
+  Printer, 
+  Megaphone 
 } from "lucide-react";
 
+// تم تحديث الخدمات والـ Slugs والـ Icons بناءً على طلبك
 const items = [
-  { slug: "media-production", title: "Media Production", desc: "Cinematic video and photography.", Icon: Video },
-  { slug: "web-designing", title: "Web Designing", desc: "Next.js performance websites.", Icon: SearchCode },
-  { slug: "content-creation", title: "Content Creation", desc: "Visual assets and brand design.", Icon: Layout },
-  { slug: "paid-ads", title: "Paid Ads", desc: "Strategic ads across all platforms.", Icon: Target },
-  { slug: "brand-strategy", title: "Brand Strategy", desc: "Market placement and voice.", Icon: Compass },
-  { slug: "social-media-audits", title: "Social Media Audits", desc: "Fix your growth funnel.", Icon: Microscope },
-  { slug: "content-marketing", title: "Content Marketing", desc: "Build industry trust.", Icon: PenTool },
-  { slug: "social-media-growth", title: "Social Media Growth", desc: "Scale your organic reach.", Icon: TrendingUp },
-  { slug: "meta-ads-management", title: "Meta Ads Management", desc: "Scale your ROI expertly.", Icon: Infinity },
+  { 
+    slug: "social-media-management", 
+    title: "Social Media Management", 
+    desc: "Consistent growth engine for your brand platforms.", 
+    Icon: Share2 
+  },
+  { 
+    slug: "performance-marketing", 
+    title: "Performance Marketing", 
+    desc: "Data-driven campaigns focused on real ROI results.", 
+    Icon: BarChart3 
+  },
+  { 
+    slug: "branding-creative-direction", 
+    title: "Branding & Creative Direction", 
+    desc: "Building a clear and memorable brand identity.", 
+    Icon: Palette 
+  },
+  { 
+    slug: "media-production", 
+    title: "Media Production", 
+    desc: "High-quality visual content that captures attention.", 
+    Icon: Video 
+  },
+  { 
+    slug: "event-production-coverage", 
+    title: "Event Production & Coverage", 
+    desc: "Capturing every moment from planning to execution.", 
+    Icon: CalendarDays 
+  },
+  { 
+    slug: "website-development", 
+    title: "Website Development", 
+    desc: "Modern responsive sites built for conversion.", 
+    Icon: Code2 
+  },
+  { 
+    slug: "printing-production", 
+    title: "Printing & Production", 
+    desc: "High-quality offline brand materials and prints.", 
+    Icon: Printer 
+  },
+  { 
+    slug: "outdoor-advertising", 
+    title: "Outdoor Advertising", 
+    desc: "Maximize visibility with strategic outdoor campaigns.", 
+    Icon: Megaphone 
+  },
 ];
 
 function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
@@ -47,7 +86,7 @@ export default function Services() {
   return (
     <section id="services" className="py-20 md:py-32 relative overflow-hidden bg-black isolate">
       
-      {/* 🐙 Background Decor - Adjusted for better visibility */}
+      {/* 🐙 Background Decor */}
       <div className="absolute inset-0 bg-[url('/octobac.png')] bg-no-repeat bg-right bg-contain opacity-5 pointer-events-none z-0 hidden md:block transition-opacity duration-1000" />
       
       <div className="mx-auto max-w-6xl px-4 md:px-6 relative z-10">
@@ -96,7 +135,7 @@ export default function Services() {
                         <it.Icon className="w-5 h-5 md:w-7 md:h-7" strokeWidth={2.5} />
                       </div>
                       
-                      {/* Floating Octo Arm Indicator - FIXED SIZES PROP */}
+                      {/* Floating Octo Arm Indicator */}
                       <div className={`
                         relative w-8 h-6 md:w-12 md:h-8 transition-all duration-500
                         ${isActive ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4"}

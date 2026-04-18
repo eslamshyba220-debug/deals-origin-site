@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  distDir: '.next_new', // ده السطر اللي هيحل مشكلة الـ Access Denied ويشغل السيرفر فوراً
   images: {
     remotePatterns: [
       {
