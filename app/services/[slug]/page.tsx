@@ -80,7 +80,7 @@ const services: Record<string, any> = {
     paragraph: "We provide printing solutions for all your brand materials, ensuring consistency and high-quality production across all touchpoints.",
     points: ["Flyers & brochures", "Business cards", "Packaging materials", "Branding prints", "Production supervision"],
     outcomes: ["Consistent brand identity offline", "Professional printed materials", "Stronger brand perception"],
-    noGallery: true // تم تفعيل هذا الخيار لإخفاء الصور تماماً لهذه الخدمة
+    noGallery: true 
   },
   "event-production-coverage": {
     title: "Event Production & Coverage",
@@ -187,7 +187,6 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
              </aside>
           </div>
 
-          {/* القسم التالي يظهر فقط إذا لم يكن خيار إخفاء المعرض مفعلاً */}
           {!data.noGallery && (
             <div className="mt-32">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
@@ -282,7 +281,7 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
                       <img 
                         src={`/services/${slug}/${imgName}`} 
                         alt={`Project ${index + 1}`} 
-                        className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110"
+                        className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-111"
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end p-6">
