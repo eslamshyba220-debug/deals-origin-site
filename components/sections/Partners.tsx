@@ -9,7 +9,7 @@ import Link from "next/link";
 // Import Swiper styles
 import "swiper/css";
 import "swiper/css/free-mode";
-import "swiper/css/autoplay"; // ضيف ده كمان عشان تتأكد إن الأوتو بلاي شغال ستايله صح
+import "swiper/css/autoplay"; 
 
 const partnersData = [
   { id: 1, slug: "dofdaa-pharmacy", logo: "/brands/1.jpg" },
@@ -23,6 +23,9 @@ const partnersData = [
   { id: 9, slug: "brothers-steel", logo: "/brands/9.jpg" },
   { id: 12, slug: "toothtown-dental", logo: "/brands/12.jpg" },
   { id: 13, slug: "healthy-cookware", logo: "/brands/13.jpg" },
+  // 🆕 الإضافات الجديدة
+  { id: 14, slug: "stylo-stationary", logo: "/brands/14.jpg" }, 
+  { id: 15, slug: "dr-heba-elkomy", logo: "/brands/15.jpg" },
 ];
 
 export default function Partners() {
@@ -40,12 +43,12 @@ export default function Partners() {
           slidesPerView={"auto"}
           loop={true}
           freeMode={true}
-          speed={5000} // سرعة الحركة التلقائية
+          speed={5000} 
           autoplay={{
             delay: 0,
-            disableOnInteraction: false, // يكمل حركة بعد ما المستخدم يسيب الماوس
+            disableOnInteraction: false,
           }}
-          grabCursor={true} // يغير شكل الماوس ليد عشان العميل يعرف إنه يقدر يسحب
+          grabCursor={true}
           className="partners-swiper"
         >
           {partnersData.map((partner) => (
@@ -68,12 +71,10 @@ export default function Partners() {
           ))}
         </Swiper>
 
-        {/* Gradients للتمويه عند الأطراف */}
         <div className="absolute inset-y-0 left-0 w-20 md:w-40 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none" />
         <div className="absolute inset-y-0 right-0 w-20 md:w-40 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none" />
       </div>
 
-      {/* تنسيق بسيط عشان الـ Linear Autoplay يكون ناعم جداً */}
       <style jsx global>{`
         .partners-swiper .swiper-wrapper {
           transition-timing-function: linear !important;
