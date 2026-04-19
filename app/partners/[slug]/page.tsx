@@ -3,10 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
-import { useRef, use, useState } from "react";
+import { useRef, use, useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+// --- Data Object (PARTNERS) ---
 const PARTNERS: Record<string, any> = {
   "dr-gamal-alsawah": {
     name: "Dr. Gamal Al-Sawah",
@@ -15,13 +16,8 @@ const PARTNERS: Record<string, any> = {
     logo: "/brands/6.jpg",
     heroImage: "/partners/gamal-sawah-cover.jpg",
     overview: "No online presence and zero digital visibility.",
-    work: [
-      "Built a strong personal brand through educational content.",
-      "Established authority-based content pillars.",
-      "Strategic social media account setup.",
-      "Professional media production for medical tips."
-    ],
-    results: ["Established online presence", "Increased engagement", "Generated patient inquiries"]
+    work: ["Built a strong personal brand.", "Established authority-based content pillars.", "Strategic account setup.", "Professional media production."],
+    results: ["Established online presence", "Increased engagement", "Generated inquiries"]
   },
   "dofdaa-pharmacy": {
     name: "Dofdaa Pharmacy",
@@ -30,12 +26,7 @@ const PARTNERS: Record<string, any> = {
     logo: "/brands/1.jpg",
     heroImage: "/partners/dofdaa-cover.jpg",
     overview: "Low engagement and limited awareness of products and offers.",
-    work: [
-      "Combined educational content with promotional campaigns.",
-      "Developed consistent posting schedules.",
-      "Created high-impact offer campaigns.",
-      "Strategic monthly content planning."
-    ],
+    work: ["Combined educational content with promotions.", "Consistent posting schedules.", "High-impact offer campaigns.", "Strategic monthly planning."],
     results: ["Increased reach", "Higher engagement", "More customer inquiries"]
   },
   "royal-pets": {
@@ -44,14 +35,9 @@ const PARTNERS: Record<string, any> = {
     services: ["Content Creation", "Reels Production", "Account Management", "Media Production"],
     logo: "/brands/2.jpg",
     heroImage: "/partners/royal-pets-cover.jpg",
-    overview: "Weak engagement and lack of emotional connection with the audience.",
-    work: [
-      "Created relatable and emotional pet-focused content.",
-      "Produced high-quality reels to boost interaction.",
-      "Professional on-site shooting and production.",
-      "Comprehensive daily account management."
-    ],
-    results: ["Higher engagement", "More shares", "Increased customer interaction"]
+    overview: "Weak engagement and lack of emotional connection.",
+    work: ["Created emotional pet-focused content.", "Produced high-quality reels.", "On-site shooting and production.", "Daily account management."],
+    results: ["Higher engagement", "More shares", "Increased interaction"]
   },
   "ghareeb-lighting": {
     name: "Ghareeb Lighting",
@@ -59,14 +45,9 @@ const PARTNERS: Record<string, any> = {
     services: ["Content Creation", "Shooting", "Reels Production", "Media Production"],
     logo: "/brands/3.jpg",
     heroImage: "/partners/ghareeb-cover.jpg",
-    overview: "Product-based business with low content appeal and weak visibility.",
-    work: [
-      "Focused on visual transformation content.",
-      "High-end product showcasing and shooting.",
-      "Produced cinematic reels for luxury lighting.",
-      "Enhanced visual storytelling for premium products."
-    ],
-    results: ["Improved product visibility", "Increased customer interest", "Stronger brand appeal"]
+    overview: "Product-based business with low content appeal.",
+    work: ["Focused on visual transformation.", "High-end product showcasing.", "Cinematic reels production.", "Enhanced visual storytelling."],
+    results: ["Improved visibility", "Increased interest", "Stronger brand appeal"]
   },
   "healegend-medical": {
     name: "Healegend Center",
@@ -75,13 +56,68 @@ const PARTNERS: Record<string, any> = {
     logo: "/brands/4.jpg",
     heroImage: "/partners/healegend-cover.jpg",
     overview: "Sensitive medical content with limited audience engagement.",
-    work: [
-      "Delivered clear, educational medical content.",
-      "Maintained a professional and trustworthy tone.",
-      "Strategic content planning for patient trust.",
-      "Professional video production for clinic overview."
-    ],
-    results: ["Enhanced trust", "Better audience understanding", "Increased inquiries"]
+    work: ["Delivered clear, educational medical content.", "Maintained professional tone.", "Strategic planning for patient trust.", "Professional video production."],
+    results: ["Enhanced trust", "Better understanding", "Increased inquiries"]
+  },
+  "healthy-cookware": {
+    name: "Healthy Cookware",
+    industry: "Cookware Brand",
+    services: ["Content Creation", "Product Visuals", "Social Media Management"],
+    logo: "/brands/13.jpg", 
+    heroImage: "/partners/cookware-cover.jpg", 
+    overview: "Products were not effectively presented in a way that highlights their health benefits.",
+    work: ["Focused on educational content.", "Communicated value through messaging.", "Created product-focused visuals."],
+    results: ["Better product understanding", "Increased engagement", "Improved brand perception"]
+  },
+  "dabka-aljabal": {
+    name: "Dabket AlJabal",
+    industry: "Lebanese Restaurant",
+    services: ["Content Creation", "Shooting", "Reels Production", "Social Media Management"],
+    logo: "/brands/7.jpg",
+    heroImage: "/partners/dabka-cover.jpg",
+    overview: "Low online visibility and lack of engaging food content.",
+    work: ["Showcased authentic Lebanese food visually.", "Appetite-driven content strategy.", "High-quality food shooting.", "Dynamic reels production."],
+    results: ["Improved visual presence", "Increased engagement", "Stronger customer interest"]
+  },
+  "dr-asmaa-gomaa": {
+    name: "Dr. Asmaa Gomaa",
+    industry: "Nutritionist",
+    services: ["Social Media Management", "Content Creation", "Website Development"],
+    logo: "/brands/8.jpg",
+    heroImage: "/partners/asmaa-gomaa-cover.jpg",
+    overview: "Limited online presence and lack of structured digital communication.",
+    work: ["Built clear personal brand identity.", "Educational content focused on nutrition.", "Medical website development.", "Structured audience reach."],
+    results: ["Stronger online presence", "Improved credibility", "Better audience reach"]
+  },
+  "brothers-steel": {
+    name: "Brothers Steel",
+    industry: "Steel & Metal Business",
+    services: ["Content Creation", "Page Setup", "Basic Social Media Management"],
+    logo: "/brands/9.jpg",
+    heroImage: "/partners/brothers-steel-cover.jpg",
+    overview: "Lack of digital presence in a highly traditional industry.",
+    work: ["Established initial digital footprint.", "Professional page setup.", "Showcasing core industrial services."],
+    results: ["Initial digital footprint established", "Opened new visibility channels"]
+  },
+  "forsha-academy": {
+    name: "Farshaa",
+    industry: "Bed Sheets Brand",
+    services: ["Content Planning", "Shooting", "Reels Production", "Social Media Management"],
+    logo: "/brands/5.jpg",
+    heroImage: "/partners/forsha-cover.jpg",
+    overview: "Unstructured content and inconsistent brand presentation.",
+    work: ["Shifted to lifestyle-driven content strategy.", "Highlighted comfort and design.", "Reels production showing product usage.", "Consistent monthly planning."],
+    results: ["Improved consistency", "Better engagement", "Stronger product appeal"]
+  },
+  "toothtown-dental": {
+    name: "Tooth Town Clinics",
+    industry: "Dental Clinics (Kids Specialized)",
+    services: ["Content Creation", "Shooting", "Reels Production", "Social Media Management"],
+    logo: "/brands/12.jpg",
+    heroImage: "/partners/toothtown-cover.jpg",
+    overview: "Needed engaging and trust-building content to connect with parents.",
+    work: ["Friendly kid-oriented direction.", "Educational tips for parents.", "Trust-building clinic shoots.", "Engaging anxiety-reducing reels."],
+    results: ["Higher engagement", "Improved trust", "Stronger connection"]
   },
   "dr-heba-elkomy": {
     name: "Dr. Heba Elkomy",
@@ -90,13 +126,8 @@ const PARTNERS: Record<string, any> = {
     logo: "/brands/15.jpg",
     heroImage: "/partners/heba-elkomy-cover.jpg",
     overview: "New clinic with low awareness and no clear content direction.",
-    work: [
-      "Focused on building trust through simple and informative content.",
-      "Developed a consistent visual and content direction.",
-      "On-site shooting direction and professional photography.",
-      "Strategic account management and daily posting."
-    ],
-    results: ["Improved brand visibility", "Built initial audience trust", "Consistent digital presence"]
+    work: ["Trust through simple/informative content.", "Consistent visual and content direction.", "On-site shooting direction.", "Strategic account management."],
+    results: ["Improved visibility", "Built initial trust", "Consistent digital presence"]
   },
   "stylo-stationary": {
     name: "Stylo Stationary",
@@ -105,129 +136,113 @@ const PARTNERS: Record<string, any> = {
     logo: "/brands/14.jpg",
     heroImage: "/partners/stylo-cover.jpg",
     overview: "Unstructured content and lack of clear brand direction.",
-    work: [
-      "Shifted to aesthetic and product-focused content.",
-      "Implemented a structured visual content plan.",
-      "Produced trendy reels for stationery lovers.",
-      "Professional product shooting and media production."
-    ],
-    results: ["Consistent brand image", "Improved social engagement", "Higher product appeal"]
+    work: ["Shifted to aesthetic content.", "Structured visual plan.", "Trendy reels for stationery.", "Professional product shooting."],
+    results: ["Consistent brand image", "Improved engagement", "Higher product appeal"]
   }
 };
 
-export default function PartnerPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = use(params);
-  const partner = PARTNERS[slug];
-  const containerRef = useRef(null);
+function HeroSection({ partner, containerRef }: { partner: any, containerRef: React.RefObject<HTMLDivElement> }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
 
-  // --- 1. منطق إخفاء الشريط العلوي (Navbar) ---
+  const { scrollYProgress } = useScroll({
+    // نستخدم الـ container فقط بعد التأكد من أن الـ DOM جاهز
+    target: mounted ? containerRef : undefined,
+    offset: ["start start", "end start"],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
+
+  return (
+    <section className="relative w-full overflow-hidden">
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="relative mx-auto w-[94%] md:w-full aspect-[4/3] md:aspect-none md:h-[90vh] rounded-[2.5rem] md:rounded-none overflow-hidden bg-[#0a0a0a]"
+      >
+        <motion.div style={{ y: mounted ? y : 0 }} className="relative w-full h-full">
+          {partner.heroImage && (
+            <Image src={partner.heroImage} alt={partner.name} fill priority className="object-contain md:object-cover" />
+          )}
+        </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+        <motion.div 
+          initial={{ x: -20, opacity: 0 }} 
+          animate={{ x: 0, opacity: 1 }} 
+          transition={{ delay: 0.5 }} 
+          className="absolute top-8 left-8 z-20"
+        >
+          <Link href="/" className="flex items-center gap-2 bg-black/40 backdrop-blur-xl border border-white/10 px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all">
+            ← Close
+          </Link>
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}
+
+export default function PartnerPage({ params }: { params: Promise<{ slug: string }> }) {
+  const resolvedParams = use(params);
+  // نضمن أن الـ slug دائمًا حروف صغيرة لمطابقة المفاتيح في PARTNERS
+  const slug = resolvedParams.slug.toLowerCase();
+  const partner = PARTNERS[slug];
+  
+  const containerRef = useRef<HTMLDivElement>(null);
   const [isNavHidden, setIsNavHidden] = useState(false);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
-    // إذا كنت بتنزل لتحت وبعدت 150 بكسل عن القمة
-    if (latest > previous && latest > 150) {
-      setIsNavHidden(true);
-    } else {
-      setIsNavHidden(false);
-    }
+    setIsNavHidden(latest > previous && latest > 150);
   });
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"],
-  });
-  
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
 
   if (!partner) {
     return (
-      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center">
-        <h1 className="text-xl font-black uppercase mb-8">Case Study Not Found</h1>
-        <Link href="/" className="px-8 py-3 bg-yellow-400 text-black font-bold rounded-full">Back Home</Link>
+      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-4 text-center">
+        <h1 className="text-xl font-black uppercase mb-4 italic">Case Study Not Found</h1>
+        <p className="text-white/40 text-xs mb-8 uppercase tracking-widest italic">The slug &quot;{slug}&quot; does not match our records.</p>
+        <Link href="/" className="px-8 py-3 bg-yellow-400 text-black font-bold rounded-full uppercase text-xs tracking-widest">Back Home</Link>
       </div>
     );
   }
 
   return (
     <div className="bg-black text-white min-h-screen flex flex-col selection:bg-yellow-400 selection:text-black overflow-x-hidden">
-      
-      {/* 2. الـ Navbar مع أنيميشن الإخفاء */}
       <motion.div
-        variants={{
-          visible: { y: 0, opacity: 1 },
-          hidden: { y: "-100%", opacity: 0 },
-        }}
+        variants={{ visible: { y: 0, opacity: 1 }, hidden: { y: "-100%", opacity: 0 } }}
         animate={isNavHidden ? "hidden" : "visible"}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
+        transition={{ duration: 0.3 }}
         className="fixed top-0 left-0 right-0 z-[100]"
       >
         <Navbar />
       </motion.div>
 
-      {/* 3. إضافة relative هنا لحل مشكلة الـ container offset */}
       <main className="flex-grow pt-20 md:pt-0 relative" ref={containerRef}>
-        
-        {/* 🖼️ Hero Section */}
-        <section className="relative w-full overflow-hidden">
-          <motion.div 
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-            className="relative mx-auto w-[94%] md:w-full aspect-[4/3] md:aspect-none md:h-[90vh] rounded-[2.5rem] md:rounded-none overflow-hidden shadow-2xl md:shadow-none border border-white/5 md:border-none bg-[#0a0a0a]"
-          >
-            <motion.div style={{ y }} className="relative w-full h-full">
-              <Image 
-                src={partner.heroImage} 
-                alt={partner.name} 
-                fill 
-                priority
-                className="object-contain md:object-cover" 
-              />
-            </motion.div>
-            
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent" />
+        <HeroSection partner={partner} containerRef={containerRef} />
 
-            <motion.div 
-              initial={{ x: -30, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 0.6 }}
-              className="absolute top-8 left-8 z-20"
-            >
-              <Link href="/" className="flex items-center gap-2 bg-black/40 backdrop-blur-xl border border-white/10 px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all group">
-                 <span className="group-hover:-translate-x-1 transition-transform">←</span> Close
-              </Link>
-            </motion.div>
-          </motion.div>
-        </section>
-
-        {/* 🏷️ Info Header */}
         <section className="relative z-10 px-8 -mt-20 md:-mt-40">
           <div className="max-w-7xl mx-auto">
-            <motion.div 
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="flex flex-col gap-8 items-start"
-            >
-              <div className="p-4 bg-white rounded-2xl shadow-2xl border border-white/10 transform -rotate-3">
+            <div className="flex flex-col gap-8 items-start">
+              <motion.div 
+                initial={{ rotate: 0, scale: 0.8, opacity: 0 }}
+                animate={{ rotate: -3, scale: 1, opacity: 1 }}
+                className="p-4 bg-white rounded-2xl shadow-2xl border border-white/10"
+              >
                 <Image src={partner.logo} alt="brand logo" width={180} height={90} className="h-12 md:h-20 w-auto object-contain" />
-              </div>
+              </motion.div>
               <div className="space-y-4">
                 <h1 className="text-5xl md:text-[11rem] font-black uppercase tracking-tighter leading-[0.8]">{partner.name}</h1>
                 <span className="inline-block bg-yellow-400 text-black px-6 py-1.5 rounded-full font-black uppercase text-[10px] md:text-xs tracking-widest">
                   {partner.industry}
                 </span>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
-        {/* 📝 Main Content Grid */}
         <div className="max-w-7xl mx-auto px-8 py-32 grid lg:grid-cols-12 gap-20">
           <div className="lg:col-span-8 space-y-32">
+            
             <motion.section 
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -240,24 +255,29 @@ export default function PartnerPage({ params }: { params: Promise<{ slug: string
               </p>
             </motion.section>
 
-            <section className="space-y-12">
+            <motion.section 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="space-y-12"
+            >
               <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-white/30 italic">Strategy</h2>
               <div className="grid gap-6">
                 {partner.work.map((item: string, i: number) => (
                   <motion.div 
                     key={i}
-                    initial={{ opacity: 0, x: -30 }}
+                    initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.1, duration: 0.6 }}
+                    transition={{ delay: i * 0.1 }}
                     viewport={{ once: true }}
-                    className="group p-10 rounded-[3rem] bg-white/[0.02] border border-white/5 hover:bg-white/[0.05] transition-all flex flex-col gap-4"
+                    className="p-10 rounded-[3rem] bg-white/[0.02] border border-white/5 hover:bg-white/[0.05] transition-all"
                   >
                     <span className="text-yellow-400 font-black text-xs uppercase tracking-widest">Phase 0{i+1}</span>
-                    <p className="text-white/90 text-2xl md:text-4xl font-medium leading-none">{item}</p>
+                    <p className="text-white/90 text-2xl md:text-4xl font-medium mt-4 leading-none">{item}</p>
                   </motion.div>
                 ))}
               </div>
-            </section>
+            </motion.section>
           </div>
 
           <aside className="lg:col-span-4 space-y-16">
@@ -265,9 +285,9 @@ export default function PartnerPage({ params }: { params: Promise<{ slug: string
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="bg-yellow-400 p-12 rounded-[4rem] text-black shadow-2xl shadow-yellow-400/10 lg:sticky lg:top-32"
+              className="bg-yellow-400 p-12 rounded-[4rem] text-black lg:sticky lg:top-32 shadow-2xl"
             >
-              <h2 className="text-3xl font-black uppercase tracking-tighter mb-10 leading-none">The Impact</h2>
+              <h2 className="text-3xl font-black uppercase mb-10 leading-none tracking-tighter">The Impact</h2>
               <ul className="space-y-8">
                 {partner.results.map((r: string, i: number) => (
                   <li key={i} className="flex flex-col gap-2 border-b border-black/10 pb-6">
@@ -277,12 +297,12 @@ export default function PartnerPage({ params }: { params: Promise<{ slug: string
                 ))}
               </ul>
             </motion.div>
-
+            
             <div className="px-6 space-y-6">
               <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-white/20">Services Included</h3>
               <div className="flex flex-wrap gap-2">
                 {partner.services.map((s: string) => (
-                  <span key={s} className="px-5 py-2 rounded-full border border-white/10 text-[9px] font-black uppercase text-white/40">
+                  <span key={s} className="px-5 py-2 rounded-full border border-white/10 text-[9px] font-black uppercase text-white/40 italic">
                     {s}
                   </span>
                 ))}
@@ -291,27 +311,17 @@ export default function PartnerPage({ params }: { params: Promise<{ slug: string
           </aside>
         </div>
 
-        {/* 🚀 Giant CTA */}
-        <section className="py-52 bg-white text-black overflow-hidden relative">
-          <motion.div 
-            initial={{ opacity: 0, y: 100 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center px-8 relative z-10"
-          >
+        <section className="py-52 bg-white text-black relative overflow-hidden">
+          <div className="text-center px-8 relative z-10">
             <h2 className="text-5xl md:text-[14rem] font-black uppercase tracking-tighter leading-tight md:leading-[0.85] mb-20">
               Let&apos;s Build <br/> Your Legacy
             </h2>
-            <Link 
-              href="/#contact" 
-              className="inline-block px-20 py-8 bg-black text-white text-xs font-black uppercase tracking-[0.3em] rounded-full hover:scale-110 transition-transform shadow-2xl"
-            >
+            <Link href="/#contact" className="inline-block px-20 py-8 bg-black text-white text-xs font-black uppercase tracking-[0.3em] rounded-full hover:scale-110 transition-transform">
               Start A Project
             </Link>
-          </motion.div>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[25rem] font-black text-black/[0.02] uppercase pointer-events-none">
-            Victora
+          </div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[15rem] md:text-[25rem] font-black text-black/[0.02] uppercase pointer-events-none italic select-none">
+            Deals
           </div>
         </section>
       </main>
