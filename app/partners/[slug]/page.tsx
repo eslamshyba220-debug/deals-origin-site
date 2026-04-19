@@ -141,12 +141,11 @@ const PARTNERS: Record<string, any> = {
   }
 };
 
-function HeroSection({ partner, containerRef }: { partner: any, containerRef: React.RefObject<HTMLDivElement> }) {
+function HeroSection({ partner, containerRef }: { partner: any, containerRef: any }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
 
   const { scrollYProgress } = useScroll({
-    // نستخدم الـ container فقط بعد التأكد من أن الـ DOM جاهز
     target: mounted ? containerRef : undefined,
     offset: ["start start", "end start"],
   });
@@ -183,7 +182,6 @@ function HeroSection({ partner, containerRef }: { partner: any, containerRef: Re
 
 export default function PartnerPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = use(params);
-  // نضمن أن الـ slug دائمًا حروف صغيرة لمطابقة المفاتيح في PARTNERS
   const slug = resolvedParams.slug.toLowerCase();
   const partner = PARTNERS[slug];
   
