@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { Instagram, Linkedin, MessageCircle, ArrowUpRight } from "lucide-react";
+import { Instagram, Linkedin, Phone, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -35,7 +35,7 @@ export default function Footer() {
             <div className="flex gap-4">
               {[
                 { icon: Instagram, href: "https://instagram.com/deals__origin" },
-                { icon: MessageCircle, href: "#" },
+                { icon: Phone, href: "tel:+201010701150" }, // تغيير الأيقونة والرابط لاتصال مباشر
                 { icon: Linkedin, href: "#" }
               ].map((social, i) => (
                 <a 
@@ -71,16 +71,13 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-bold uppercase text-xs tracking-[0.2em] mb-6">Let's Talk</h4>
             <div className="space-y-4">
-              <a href="mailto:hello@dealsorigin.com" className="block text-white/40 hover:text-yellow-400 text-sm transition-colors">
-                hello@dealsorigin.com
-              </a>
-              <div className="pt-4">
-                <Link 
-                  href="#contact" 
+              <div className="pt-2">
+                <a 
+                  href="tel:+201010701150" // تعديل الرابط لاتصال هاتفي
                   className="inline-block bg-yellow-400/5 border border-yellow-400/20 text-yellow-400 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-yellow-400 hover:text-black transition-all"
                 >
                   Book a Call
-                </Link>
+                </a>
               </div>
             </div>
           </div>

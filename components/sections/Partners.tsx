@@ -23,7 +23,6 @@ const partnersData = [
   { id: 9, slug: "brothers-steel", logo: "/brands/9.jpg" },
   { id: 12, slug: "toothtown-dental", logo: "/brands/12.jpg" },
   { id: 13, slug: "healthy-cookware", logo: "/brands/13.jpg" },
-  // 🆕 الإضافات الجديدة
   { id: 14, slug: "stylo-stationary", logo: "/brands/14.jpg" }, 
   { id: 15, slug: "dr-heba-elkomy", logo: "/brands/15.jpg" },
 ];
@@ -32,8 +31,10 @@ export default function Partners() {
   return (
     <section id="partners" className="py-20 md:py-28 border-t border-white/5 bg-black overflow-hidden">
       <div className="mx-auto max-w-6xl px-6 text-center mb-16">
-        <p className="text-yellow-400 tracking-[0.28em] uppercase text-sm font-medium">Case Studies</p>
-        <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white">Brands That Scaled With Us</h2>
+        <p className="text-yellow-400 tracking-[0.28em] uppercase text-sm font-medium italic">Case Studies</p>
+        <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white uppercase tracking-tighter">
+          Brands That Scaled With Us
+        </h2>
       </div>
 
       <div className="relative w-full px-4 md:px-0">
@@ -55,15 +56,17 @@ export default function Partners() {
             <SwiperSlide key={partner.id} className="!w-max">
               <Link 
                 href={`/partners/${partner.slug}`}
-                className="group block min-w-[200px] md:min-w-[280px] rounded-xl bg-white p-4 md:p-6 flex items-center justify-center transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(255,255,255,0.1)]"
+                // التعديل هنا: الكروت بقت bg-white وشلنا الـ bg-white/5
+                className="group block min-w-[200px] md:min-w-[280px] rounded-2xl bg-white p-4 md:p-6 flex items-center justify-center transition-all duration-500 hover:scale-105 hover:shadow-[0_20px_40px_rgba(255,255,255,0.1)]"
               >
-                <div className="relative h-20 w-36 md:h-24 md:w-48">
+                <div className="relative h-20 w-36 md:h-24 md:w-48 transition-all duration-500">
                   <Image 
                     src={partner.logo} 
-                    alt="Partner" 
+                    alt="Partner Logo" 
                     fill 
                     unoptimized 
-                    className="object-contain" 
+                    // التعديل هنا: شلنا الفلتر الـ grayscale والـ invert
+                    className="object-contain transition-all duration-500" 
                   />
                 </div>
               </Link>
@@ -71,6 +74,7 @@ export default function Partners() {
           ))}
         </Swiper>
 
+        {/* Gradients for smooth fade effect */}
         <div className="absolute inset-y-0 left-0 w-20 md:w-40 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none" />
         <div className="absolute inset-y-0 right-0 w-20 md:w-40 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none" />
       </div>
