@@ -28,16 +28,18 @@ export default function Navbar() {
         initial={{ y: -12, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6 }}
-        className="fixed top-0 left-0 right-0 z-[100] bg-black/60 backdrop-blur-md border-b border-white/10"
+        // التعديل هنا: bg-white/80 بدلاً من bg-black/60 و border-black/5 بدلاً من border-white/10
+        className="fixed top-0 left-0 right-0 z-[100] bg-white/80 backdrop-blur-md border-b border-black/5"
       >
         <div className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
           
           {/* 🐙 Brand Identity */}
           <Link href="/" className="flex items-center gap-1 select-none cursor-pointer relative z-[110]">
-            <span className="text-white font-black tracking-tighter text-xl uppercase">
+            {/* تغيير النص ليكون أسود (DEALS) */}
+            <span className="text-black font-black tracking-tighter text-xl uppercase">
               DEALS
             </span>
-            <span className="text-yellow-400 font-black tracking-tighter text-xl uppercase">
+            <span className="text-yellow-500 font-black tracking-tighter text-xl uppercase">
               ORIGIN
             </span>
           </Link>
@@ -48,10 +50,11 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-[10px] font-black uppercase tracking-[0.2em] text-white/50 hover:text-yellow-400 transition-colors relative group"
+                // تغيير text-white/50 لـ text-black/50
+                className="text-[10px] font-black uppercase tracking-[0.2em] text-black/50 hover:text-yellow-500 transition-colors relative group"
               >
                 {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-yellow-400 transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-yellow-500 transition-all duration-300 group-hover:w-full" />
               </Link>
             ))}
           </nav>
@@ -61,7 +64,8 @@ export default function Navbar() {
             <div className="hidden sm:flex items-center gap-2">
                <a
                 href={`mailto:${SITE.email}`}
-                className="px-5 py-2.5 rounded-full border border-white/10 text-white/80 hover:bg-white/5 transition text-[10px] font-black uppercase tracking-widest"
+                // تعديل زر الإيميل ليتناسب مع الأبيض
+                className="px-5 py-2.5 rounded-full border border-black/10 text-black/80 hover:bg-black/5 transition text-[10px] font-black uppercase tracking-widest"
               >
                 Email
               </a>
@@ -71,7 +75,8 @@ export default function Navbar() {
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden xs:flex px-5 py-2.5 rounded-full bg-yellow-400 text-black font-black hover:scale-105 transition-all text-[10px] uppercase tracking-widest shadow-[0_0_20px_rgba(250,204,21,0.2)]"
+              // زر الواتساب بلون أصفر وأسود صريح
+              className="hidden xs:flex px-5 py-2.5 rounded-full bg-yellow-500 text-black font-black hover:scale-105 transition-all text-[10px] uppercase tracking-widest shadow-sm"
             >
               WhatsApp
             </a>
@@ -79,7 +84,7 @@ export default function Navbar() {
             {/* 🍔 Mobile Toggle Button */}
             <button 
               onClick={() => setIsOpen(!isOpen)}
-              className="relative z-[110] md:hidden p-2 text-yellow-400 hover:bg-white/5 rounded-lg transition-colors"
+              className="relative z-[110] md:hidden p-2 text-black hover:bg-black/5 rounded-lg transition-colors"
               aria-label="Toggle Menu"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -96,11 +101,12 @@ export default function Navbar() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-0 z-[105] bg-black md:hidden flex flex-col items-center justify-center p-8"
+            // المنيو الموبايل خليته أبيض برضه عشان التناسق
+            className="fixed inset-0 z-[105] bg-white md:hidden flex flex-col items-center justify-center p-8"
           >
             {/* Background Accent */}
             <div className="absolute top-0 right-0 w-full h-full opacity-5 pointer-events-none">
-                <div className="absolute top-[10%] right-[-10%] w-[300px] h-[300px] bg-yellow-400 rounded-full blur-[120px]" />
+                <div className="absolute top-[10%] right-[-10%] w-[300px] h-[300px] bg-yellow-500 rounded-full blur-[120px]" />
             </div>
 
             <nav className="flex flex-col items-center gap-6 relative z-10">
@@ -114,7 +120,8 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="text-4xl font-black uppercase tracking-tighter text-white hover:text-yellow-400 transition-colors"
+                    // تغيير نصوص الموبايل لأسود
+                    className="text-4xl font-black uppercase tracking-tighter text-black hover:text-yellow-500 transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -129,17 +136,17 @@ export default function Navbar() {
               transition={{ delay: 0.6 }}
               className="absolute bottom-12 flex flex-col items-center gap-6 w-full"
             >
-               <div className="h-[1px] w-20 bg-white/10" />
+               <div className="h-[1px] w-20 bg-black/10" />
                <div className="flex gap-8">
-                  <Link href="https://instagram.com" className="text-white/40 hover:text-yellow-400 transition-colors">
+                  <Link href="https://instagram.com/deals__origin" className="text-black/40 hover:text-yellow-500 transition-colors">
                     <Instagram size={24} />
                   </Link>
-                  <a href={whatsappLink} className="text-white/40 hover:text-yellow-400 transition-colors">
+                  <a href={whatsappLink} className="text-black/40 hover:text-yellow-500 transition-colors">
                     <Send size={24} />
                   </a>
                </div>
-               <p className="text-[10px] text-white/20 uppercase tracking-[0.4em] font-bold">
-                  Deals Origin Universe
+               <p className="text-[10px] text-black/20 uppercase tracking-[0.4em] font-bold">
+                 Deals Origin Universe
                </p>
             </motion.div>
           </motion.div>

@@ -109,8 +109,11 @@ const services: Record<string, any> = {
 };
 
 function SmallBtn({ href, children, variant = "ghost", external }: any) {
-  const base = "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-bold transition-all";
-  const styles = variant === "yellow" ? "bg-yellow-400 text-black hover:bg-yellow-300 shadow-lg shadow-yellow-400/20" : "border border-white/15 bg-white/5 text-white hover:bg-white/10";
+  const base = "inline-flex items-center justify-center rounded-full px-8 py-4 text-xs font-black uppercase tracking-widest transition-all";
+  const styles = variant === "yellow" 
+    ? "bg-yellow-500 text-black hover:bg-black hover:text-yellow-500 shadow-xl shadow-yellow-500/20" 
+    : "border border-black/10 bg-white text-black hover:bg-black hover:text-white shadow-sm";
+  
   return (
     <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})} className={`${base} ${styles}`}>
       {children}
@@ -118,33 +121,45 @@ function SmallBtn({ href, children, variant = "ghost", external }: any) {
   );
 }
 
+// تعديل السطر 124: استخدام النوع Promise المتوافق مع Next.js 15
 export default function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = React.use(params);
-  const data = services[slug];
+  // فك الـ Promise باستخدام React.use()
+  const unwrappedParams = React.use(params);
+  const slug = unwrappedParams.slug?.toLowerCase(); 
+  const data = services[slug || ""];
 
-  if (!data) return <div className="bg-black min-h-screen text-white grid place-items-center font-black uppercase tracking-widest">Service Not Found</div>;
+  if (!data) {
+    return (
+      <div className="bg-white min-h-screen text-black grid place-items-center">
+        <div className="text-center">
+          <h1 className="font-black text-4xl uppercase mb-4">Service Not Found</h1>
+          <Link href="/" className="text-yellow-600 font-bold underline">Back to Home</Link>
+        </div>
+      </div>
+    );
+  }
 
   const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=Hi, I'm interested in ${data.title}`;
 
   return (
-    <div className="bg-black text-white selection:bg-yellow-400 selection:text-black">
+    <div className="bg-white text-black selection:bg-yellow-400 selection:text-black">
       <Navbar />
 
       <main className="min-h-screen relative overflow-hidden isolate pt-32 pb-20">
-        <div className="absolute -right-60 top-0 w-[1000px] h-[1000px] bg-[url('/octobac.png')] bg-no-repeat bg-contain opacity-[0.05] pointer-events-none -z-10" />
+        <div className="absolute -right-60 top-0 w-[1000px] h-[1000px] bg-[url('/octobac.png')] bg-no-repeat bg-contain opacity-[0.03] grayscale pointer-events-none -z-10" />
 
         <div className="mx-auto max-w-7xl px-6">
-          <div className="border-b border-white/10 pb-16">
+          <div className="border-b border-black/5 pb-16">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <Link href="/#services" className="text-yellow-400 text-sm font-bold tracking-widest uppercase mb-4 block hover:translate-x-[-5px] transition-transform">
+              <Link href="/#services" className="text-yellow-600 text-xs font-black tracking-widest uppercase mb-6 block hover:translate-x-2 transition-transform">
                 ← All Services
               </Link>
               <h1 className="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-[0.9] max-w-4xl">
                 {data.title.split(' ')[0]} <br/>
-                <span className="text-yellow-400">{data.title.split(' ').slice(1).join(' ')}</span>
+                <span className="text-yellow-500">{data.title.split(' ').slice(1).join(' ')}</span>
               </h1>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mt-10">
-                <p className="text-xl md:text-2xl text-white/60 max-w-2xl font-medium leading-relaxed">
+                <p className="text-xl md:text-2xl text-black/60 max-w-2xl font-medium leading-relaxed">
                   {data.subtitle}
                 </p>
                 <div className="flex-shrink-0">
@@ -157,30 +172,31 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
           <div className="mt-20 grid lg:grid-cols-3 gap-12">
              <div className="lg:col-span-2 space-y-12">
                 <section>
-                  <h2 className="text-2xl font-bold mb-6 flex items-center gap-3">
-                    <span className="w-8 h-[2px] bg-yellow-400" /> Service Overview
+                  <h2 className="text-sm font-black uppercase tracking-[0.3em] text-black/30 mb-6 flex items-center gap-3">
+                    <span className="w-12 h-[1px] bg-yellow-500" /> Overview
                   </h2>
-                  <p className="text-xl md:text-2xl text-white/80 leading-relaxed font-light">{data.paragraph}</p>
+                  <p className="text-xl md:text-3xl text-black font-bold leading-tight">{data.paragraph}</p>
                 </section>
 
-                <div className="bg-white/5 border border-white/10 p-6 md:p-8 rounded-[2rem]">
-                    <h3 className="text-xl font-bold text-yellow-400 mb-6">Expected Outcomes</h3>
+                <div className="bg-gray-50 border border-black/[0.08] p-8 md:p-10 rounded-[2.5rem] shadow-sm">
+                    <h3 className="text-xs font-black uppercase text-yellow-600 mb-8 tracking-widest">Growth Outcomes</h3>
                     <div className="grid sm:grid-cols-2 gap-4">
                       {data.outcomes.map((o: string) => (
-                        <div key={o} className="flex items-center gap-3 text-white/70 font-medium bg-white/5 p-4 rounded-xl border border-white/5">
-                          <span className="text-yellow-400 text-lg">✓</span> {o}
+                        <div key={o} className="flex items-center gap-4 text-black font-bold bg-white p-5 rounded-2xl border border-black/[0.05] shadow-sm hover:shadow-md transition-all">
+                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-yellow-500 text-black text-[10px] flex items-center justify-center">✓</span> 
+                          {o}
                         </div>
                       ))}
                     </div>
                 </div>
              </div>
 
-             <aside className="bg-yellow-400 text-black p-8 rounded-[2rem] h-fit lg:sticky lg:top-28 shadow-xl shadow-yellow-400/10">
-                <h3 className="text-xl font-black uppercase mb-6 tracking-tighter">Key Inclusions</h3>
-                <ul className="space-y-4">
+             <aside className="bg-black text-white p-10 rounded-[2.5rem] h-fit lg:sticky lg:top-28 shadow-2xl shadow-black/10">
+                <h3 className="text-xl font-black uppercase mb-8 tracking-tighter text-yellow-500">Service Scope</h3>
+                <ul className="space-y-5">
                   {data.points.map((p: string) => (
-                    <li key={p} className="flex gap-3 items-start font-bold border-b border-black/10 pb-3">
-                      <span className="mt-1 leading-none text-xl">•</span> {p}
+                    <li key={p} className="flex gap-4 items-start font-bold border-b border-white/10 pb-4 last:border-0">
+                      <span className="text-yellow-500">→</span> {p}
                     </li>
                   ))}
                 </ul>
@@ -189,116 +205,56 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
 
           {!data.noGallery && (
             <div className="mt-32">
-              <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
-                <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter">
-                  Selected <span className="text-yellow-400">Work</span>
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-4 border-l-4 border-yellow-500 pl-6">
+                <h2 className="text-4xl md:text-7xl font-black uppercase tracking-tighter">
+                  The <span className="text-yellow-500">Work</span>
                 </h2>
-                <div className="h-[2px] flex-grow mx-8 bg-white/10 mb-4 hidden md:block" />
-                <p className="text-white/40 font-mono text-sm uppercase tracking-[0.2em]">
-                  [{ (data.gallery?.length || data.videos?.length || data.webProjects?.length || 0) } Items]
+                <p className="text-black/40 font-black text-xs uppercase tracking-[0.3em]">
+                  {data.gallery?.length || data.videos?.length || data.webProjects?.length || 0} ITEMS
                 </p>
               </div>
 
               {data.webProjects ? (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                     {data.webProjects.map((project: any, index: number) => (
-                      <motion.div 
-                        key={index}
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="group"
-                      >
-                        <a href={project.url} target="_blank" rel="noreferrer" className="block relative">
-                          <div className="bg-zinc-800 h-8 rounded-t-xl flex items-center px-4 gap-2 border-x border-t border-white/10">
-                            <div className="flex gap-1.5">
-                              <div className="w-2.5 h-2.5 rounded-full bg-red-500/50" />
-                              <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/50" />
-                              <div className="w-2.5 h-2.5 rounded-full bg-green-500/50" />
-                            </div>
-                            <div className="flex-grow flex justify-center">
-                              <div className="bg-black/20 text-[10px] text-white/40 px-6 py-1 rounded-full font-mono truncate max-w-[200px]">{project.url.replace('https://', '')}</div>
+                      <motion.div key={index} className="group">
+                        <a href={project.url} target="_blank" rel="noreferrer" className="block">
+                          <div className="bg-black h-10 rounded-t-[1.5rem] flex items-center px-6 gap-3 border border-black/10">
+                            <div className="flex gap-2">
+                              <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
+                              <div className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
+                              <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
                             </div>
                           </div>
-                          <div className="relative overflow-hidden border-x border-b border-white/10 rounded-b-xl aspect-video bg-zinc-900 shadow-2xl group-hover:border-yellow-400/40 transition-all duration-500">
-                            <img 
-                              src={`/services/website-development/${project.img}`} 
-                              alt={project.title}
-                              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            />
-                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
-                                <span className="bg-yellow-400 text-black px-6 py-2 rounded-full font-bold text-sm uppercase">Visit Live Site ↗</span>
-                            </div>
+                          <div className="relative overflow-hidden border-x border-b border-black/10 rounded-b-[1.5rem] aspect-video shadow-2xl group-hover:border-yellow-500 transition-all duration-500">
+                            <img src={`/services/website-development/${project.img}`} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                           </div>
                         </a>
-                        <div className="mt-6 flex justify-between items-center">
-                          <h4 className="text-xl font-black uppercase tracking-tight">{project.title}</h4>
-                          <span className="text-[10px] font-mono text-white/30 tracking-widest uppercase">Development / Design</span>
-                        </div>
+                        <h4 className="mt-6 text-2xl font-black uppercase tracking-tighter">{project.title}</h4>
                       </motion.div>
                     ))}
                 </div>
               ) : data.videos ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
                   {data.videos.map((url: string, index: number) => (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, y: 30 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      className="flex flex-col items-center"
-                    >
-                      <div className="relative group w-full max-w-[280px] aspect-[9/16] rounded-[2.5rem] border-[8px] border-zinc-900 bg-zinc-950 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] outline outline-1 outline-white/10 hover:outline-yellow-400/40 transition-all duration-500">
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-zinc-900 rounded-b-2xl z-20 flex justify-center items-start pt-1">
-                          <div className="w-8 h-1 bg-zinc-800 rounded-full" />
-                        </div>
-                        <iframe 
-                          src={url} 
-                          className="w-full h-full scale-[1.02]" 
-                          frameBorder="0" 
-                          allowFullScreen 
-                          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                        />
-                        <div className="absolute inset-0 pointer-events-none border-[1px] border-white/5 rounded-[2rem] z-30" />
+                    <div key={index} className="flex flex-col items-center">
+                      <div className="relative w-full max-w-[280px] aspect-[9/16] rounded-[3rem] border-[12px] border-black bg-black overflow-hidden shadow-2xl hover:scale-[1.02] transition-transform">
+                        <iframe src={url} className="w-full h-full" frameBorder="0" allowFullScreen />
                       </div>
-                      <div className="mt-6 flex flex-col items-center gap-1">
-                          <span className="text-[10px] font-black text-yellow-400 uppercase tracking-widest bg-yellow-400/10 px-3 py-1 rounded-full">Creative Reel</span>
-                          <span className="text-xs font-bold text-white/40 uppercase">Project #{index + 1}</span>
-                      </div>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               ) : (
-                <div className={slug === "event-production-coverage" || slug === "outdoor-advertising" ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" : "columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4"}>
+                <div className={slug === "event-production-coverage" || slug === "outdoor-advertising" ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" : "columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6"}>
                   {data.gallery?.map((imgName: string, index: number) => (
-                    <motion.div 
-                      key={index}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      className={`relative group rounded-2xl overflow-hidden border border-white/10 hover:border-yellow-400/50 transition-all bg-white/5 ${slug !== "event-production-coverage" && slug !== "outdoor-advertising" ? "break-inside-avoid mb-4" : ""}`}
+                    <motion.div key={index} 
+                      className={`relative group rounded-[2rem] overflow-hidden border border-black/[0.08] bg-gray-50 shadow-sm hover:shadow-xl transition-all duration-500 ${slug !== "event-production-coverage" && slug !== "outdoor-advertising" ? "break-inside-avoid mb-6" : ""}`}
                     >
-                      <img 
-                        src={`/services/${slug}/${imgName}`} 
-                        alt={`Project ${index + 1}`} 
-                        className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end p-6">
-                          <div className="flex flex-col">
-                            <span className="text-[10px] font-bold text-yellow-400 uppercase tracking-widest mb-1">Visual Work</span>
-                            <span className="text-xs font-bold text-white uppercase tracking-tighter">View Detail</span>
-                          </div>
-                      </div>
+                      <img src={`/services/${slug}/${imgName}`} alt={`Project ${index + 1}`} className="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-110" />
                     </motion.div>
                   ))}
                 </div>
               )}
-              
-              <div className="mt-24 flex flex-col items-center justify-center border-t border-white/5 pt-12">
-                <div className="w-1 h-12 bg-gradient-to-b from-yellow-400 to-transparent mb-6" />
-                <p className="text-white/20 text-[10px] font-mono uppercase tracking-[0.4em]">End of Portfolio Gallery</p>
-              </div>
             </div>
           )}
         </div>

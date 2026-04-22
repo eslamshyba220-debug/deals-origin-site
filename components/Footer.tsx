@@ -9,14 +9,15 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-black pt-20 pb-10 border-t border-white/5 overflow-hidden">
-      {/* 🐙 Background Decorative Element */}
-      <div className="absolute bottom-0 left-0 w-full h-full pointer-events-none opacity-[0.02] z-0">
+    // تم تغيير bg-black إلى bg-white و border-white/5 إلى border-black/5
+    <footer className="relative bg-white pt-20 pb-10 border-t border-black/5 overflow-hidden text-black">
+      {/* 🐙 Background Decorative Element - تقليل الـ opacity عشان يظهر برقة على الأبيض */}
+      <div className="absolute bottom-0 left-0 w-full h-full pointer-events-none opacity-[0.03] z-0">
         <Image 
           src="/octo-arm.png" 
           alt="" 
           fill 
-          className="object-contain object-left-bottom scale-125 rotate-12" 
+          className="object-contain object-left-bottom scale-125 rotate-12 grayscale" 
         />
       </div>
 
@@ -26,22 +27,25 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <div className="text-2xl font-black tracking-tighter uppercase mb-6">
-              <span className="text-white">DEALS</span>{" "}
-              <span className="text-yellow-400">ORIGIN</span>
+              {/* تغيير text-white إلى text-black */}
+              <span className="text-black">DEALS</span>{" "}
+              <span className="text-yellow-500">ORIGIN</span>
             </div>
-            <p className="text-white/50 text-sm md:text-base max-w-sm leading-relaxed mb-8">
+            {/* تغيير text-white/50 إلى text-black/60 */}
+            <p className="text-black/60 text-sm md:text-base max-w-sm leading-relaxed mb-8">
               Transforming brands through cinematic content and strategic digital growth. Based in the future of marketing.
             </p>
             <div className="flex gap-4">
               {[
                 { icon: Instagram, href: "https://instagram.com/deals__origin" },
-                { icon: Phone, href: "tel:+201010701150" }, // تغيير الأيقونة والرابط لاتصال مباشر
+                { icon: Phone, href: "tel:+201010701150" },
                 { icon: Linkedin, href: "#" }
               ].map((social, i) => (
                 <a 
                   key={i}
                   href={social.href} 
-                  className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-yellow-400 hover:border-yellow-400 transition-all"
+                  // تغيير الحواف واللون من أبيض لأسود خفيف
+                  className="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center text-black/40 hover:text-yellow-500 hover:border-yellow-500 transition-all"
                 >
                   <social.icon size={18} />
                 </a>
@@ -51,13 +55,15 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white font-bold uppercase text-xs tracking-[0.2em] mb-6">Navigation</h4>
+            {/* تغيير text-white إلى text-black */}
+            <h4 className="text-black font-bold uppercase text-xs tracking-[0.2em] mb-6">Navigation</h4>
             <ul className="space-y-4">
               {['Home', 'About', 'Services', 'Work', 'Contact'].map((item) => (
                 <li key={item}>
                   <Link 
                     href={`#${item.toLowerCase()}`} 
-                    className="text-white/40 hover:text-white text-sm transition-colors flex items-center group"
+                    // تغيير text-white/40 إلى text-black/50
+                    className="text-black/50 hover:text-black text-sm transition-colors flex items-center group"
                   >
                     {item}
                     <ArrowUpRight size={12} className="ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -69,12 +75,13 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-white font-bold uppercase text-xs tracking-[0.2em] mb-6">Let's Talk</h4>
+            <h4 className="text-black font-bold uppercase text-xs tracking-[0.2em] mb-6">Let's Talk</h4>
             <div className="space-y-4">
               <div className="pt-2">
                 <a 
-                  href="tel:+201010701150" // تعديل الرابط لاتصال هاتفي
-                  className="inline-block bg-yellow-400/5 border border-yellow-400/20 text-yellow-400 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-yellow-400 hover:text-black transition-all"
+                  href="tel:+201010701150"
+                  // تعديل ستايل الزرار ليناسب الخلفية البيضاء
+                  className="inline-block bg-yellow-500 text-black px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-black hover:text-white transition-all shadow-sm"
                 >
                   Book a Call
                 </a>
@@ -84,20 +91,21 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-[10px] md:text-xs text-white/30 uppercase tracking-[0.3em] font-medium text-center md:text-left">
+        {/* تغيير الحدود السفلية لأسود خفيف */}
+        <div className="pt-8 border-t border-black/5 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-[10px] md:text-xs text-black/40 uppercase tracking-[0.3em] font-medium text-center md:text-left">
             © {currentYear} DEALS ORIGIN — ARCHITECTING DIGITAL DOMINANCE.
           </p>
           
           <div className="flex gap-8">
-            <a href="#" className="text-[10px] text-white/20 hover:text-white uppercase tracking-widest transition-colors">Privacy</a>
-            <a href="#" className="text-[10px] text-white/20 hover:text-white uppercase tracking-widest transition-colors">Terms</a>
+            <a href="#" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Privacy</a>
+            <a href="#" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Terms</a>
           </div>
         </div>
       </div>
 
-      {/* 🌌 Bottom Glow */}
-      <div className="absolute bottom-[-150px] left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-yellow-400/10 blur-[120px] rounded-full pointer-events-none" />
+      {/* 🌌 Bottom Glow - تحويل الـ Glow ليكون هادئ جداً على الأبيض */}
+      <div className="absolute bottom-[-150px] left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-yellow-500/5 blur-[120px] rounded-full pointer-events-none" />
     </footer>
   );
 }

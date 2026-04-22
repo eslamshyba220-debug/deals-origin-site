@@ -15,7 +15,6 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  // التعديل هنا ليكون العنوان كما طلبت
   title: {
     default: "Deals Origin - Marketing",
     template: "%s | Deals Origin - Marketing"
@@ -83,8 +82,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-white`}>
+    // تم حذف كلمة dark لإيقاف الثيم الليلي الإجباري
+    <html lang="en" className="scroll-smooth">
+      {/* تعديل الـ body:
+          - bg-white: لجعل الخلفية بيضاء بالكامل
+          - text-black: لجعل النص الأساسي أسود
+          - selection: تم تعديل لون التحديد ليكون خلفية صفراء ونص أسود كما طلبت
+      */}
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-black selection:bg-yellow-400 selection:text-black`}>
         {children}
         <Analytics /> 
         <SpeedInsights />

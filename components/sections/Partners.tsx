@@ -29,10 +29,14 @@ const partnersData = [
 
 export default function Partners() {
   return (
-    <section id="partners" className="py-20 md:py-28 border-t border-white/5 bg-black overflow-hidden">
+    <section 
+      id="partners" 
+      // خلفية السكشن الأساسية رمادي فاتح جداً جداً لتمييز الكروت البيضاء
+      className="py-20 md:py-28 border-t border-black/[0.03] bg-[#fafafa] overflow-hidden"
+    >
       <div className="mx-auto max-w-6xl px-6 text-center mb-16">
-        <p className="text-yellow-400 tracking-[0.28em] uppercase text-sm font-medium italic">Case Studies</p>
-        <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white uppercase tracking-tighter">
+        <p className="text-yellow-600 tracking-[0.28em] uppercase text-sm font-black italic">Case Studies</p>
+        <h2 className="mt-3 text-3xl md:text-5xl font-black text-black uppercase tracking-tighter">
           Brands That Scaled With Us
         </h2>
       </div>
@@ -40,7 +44,7 @@ export default function Partners() {
       <div className="relative w-full px-4 md:px-0">
         <Swiper
           modules={[Autoplay, FreeMode]}
-          spaceBetween={24}
+          spaceBetween={30}
           slidesPerView={"auto"}
           loop={true}
           freeMode={true}
@@ -53,19 +57,22 @@ export default function Partners() {
           className="partners-swiper"
         >
           {partnersData.map((partner) => (
-            <SwiperSlide key={partner.id} className="!w-max">
+            <SwiperSlide key={partner.id} className="!w-max py-6">
               <Link 
                 href={`/partners/${partner.slug}`}
-                // التعديل هنا: الكروت بقت bg-white وشلنا الـ bg-white/5
-                className="group block min-w-[200px] md:min-w-[280px] rounded-2xl bg-white p-4 md:p-6 flex items-center justify-center transition-all duration-500 hover:scale-105 hover:shadow-[0_20px_40px_rgba(255,255,255,0.1)]"
+                /* التعديلات:
+                   1. bg-white: أبيض صافي تماماً للوجو.
+                   2. shadow-[0_8px_30px_rgb(0,0,0,0.04)]: ظل خفيف جداً يحدد الكارت.
+                   3. hover:shadow-yellow-500/10: توهج أصفر خفيف عند الوقوف عليه.
+                */
+                className="group block min-w-[220px] md:min-w-[300px] rounded-[2rem] bg-white border border-black/[0.03] p-8 md:p-10 flex items-center justify-center transition-all duration-500 hover:scale-[1.03] hover:shadow-2xl hover:shadow-black/[0.06] hover:border-yellow-500/30"
               >
-                <div className="relative h-20 w-36 md:h-24 md:w-48 transition-all duration-500">
+                <div className="relative h-20 w-40 md:h-24 md:w-52 transition-all duration-500">
                   <Image 
                     src={partner.logo} 
                     alt="Partner Logo" 
                     fill 
                     unoptimized 
-                    // التعديل هنا: شلنا الفلتر الـ grayscale والـ invert
                     className="object-contain transition-all duration-500" 
                   />
                 </div>
@@ -74,9 +81,9 @@ export default function Partners() {
           ))}
         </Swiper>
 
-        {/* Gradients for smooth fade effect */}
-        <div className="absolute inset-y-0 left-0 w-20 md:w-40 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-20 md:w-40 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none" />
+        {/* Gradients للتلاشي بالأبيض */}
+        <div className="absolute inset-y-0 left-0 w-24 md:w-48 bg-gradient-to-r from-[#fafafa] to-transparent z-10 pointer-events-none" />
+        <div className="absolute inset-y-0 right-0 w-24 md:w-48 bg-gradient-to-l from-[#fafafa] to-transparent z-10 pointer-events-none" />
       </div>
 
       <style jsx global>{`
