@@ -37,24 +37,24 @@ export default function Services() {
   const [hovered, setHovered] = React.useState<number | null>(null);
 
   return (
-    <section id="services" className="py-20 md:py-32 relative overflow-hidden bg-white isolate">
+    <section id="services" className="py-16 md:py-32 relative overflow-hidden bg-white isolate">
       {/* 🐙 Background Decor */}
       <div className="absolute inset-0 bg-[url('/octobac.png')] bg-no-repeat bg-right bg-contain opacity-[0.03] pointer-events-none z-0 hidden md:block grayscale" />
       
       <div className="mx-auto max-w-6xl px-4 md:px-6 relative z-10">
         <FadeUp>
-          <div className="flex flex-col items-center md:items-start mb-16">
+          <div className="flex flex-col items-center md:items-start mb-10 md:mb-16">
             <p className="text-yellow-600 tracking-[0.3em] uppercase text-[10px] md:text-xs font-black mb-3">
               Our Expertise
             </p>
-            <h2 className="text-4xl md:text-6xl font-black text-black tracking-tighter uppercase leading-none">
+            <h2 className="text-3xl md:text-6xl font-black text-black tracking-tighter uppercase leading-none text-center md:text-left">
               What We <span className="text-yellow-500">Do Best</span>
             </h2>
           </div>
         </FadeUp>
 
         <div 
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8" 
+          className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8" 
           onMouseLeave={() => setHovered(null)}
         >
           {items.map((it, idx) => {
@@ -65,60 +65,56 @@ export default function Services() {
               <FadeUp key={it.slug} delay={0.05 * idx}>
                 <motion.div
                   onMouseEnter={() => setHovered(idx)}
-                  whileHover={{ y: -10 }}
+                  whileHover={{ y: -5 }}
                   className={`
-                    group relative rounded-[2.5rem] md:rounded-[3rem] border transition-all duration-500
-                    aspect-[4/5] flex flex-col p-8 md:p-10
+                    group relative rounded-[1.2rem] md:rounded-[3rem] border transition-all duration-500
+                    /* شكل مربع في الموبايل ومستطيل في الديسكتوب */
+                    aspect-square md:aspect-[4/5] 
+                    flex flex-col p-3 md:p-10
                     ${isActive 
-                      ? "border-yellow-500/40 bg-[#252525] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.2)] scale-[1.02]" 
+                      ? "border-yellow-500/40 bg-[#252525] shadow-xl" 
                       : "border-black/[0.05] bg-[#1a1a1a] shadow-sm"}
                     ${isDimmed ? "opacity-60 scale-[0.98]" : "opacity-100"}
                   `}
                 >
                   <Link href={`/services/${it.slug}`} className="flex flex-col h-full cursor-pointer">
                     {/* Header */}
-                    <div className="flex items-start justify-between mb-6">
+                    <div className="flex items-start justify-between mb-2 md:mb-6">
                       <div className={`
-                        h-14 w-14 rounded-2xl grid place-items-center transition-all duration-500
-                        ${isActive ? "bg-yellow-500 text-black rotate-6 shadow-lg shadow-yellow-500/20" : "bg-white/5 text-yellow-500 border border-white/10"}
+                        h-7 w-7 md:h-14 md:w-14 rounded-md md:rounded-2xl grid place-items-center transition-all duration-500
+                        ${isActive ? "bg-yellow-500 text-black shadow-lg shadow-yellow-500/20" : "bg-white/5 text-yellow-500 border border-white/10"}
                       `}>
-                        <it.Icon className="w-7 h-7" strokeWidth={2} />
-                      </div>
-                      
-                      <div className={`
-                        relative w-12 h-8 transition-all duration-500 brightness-0 invert
-                        ${isActive ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4"}
-                      `}>
-                        <Image src="/octo-arm.png" alt="Octo" fill className="object-contain" />
+                        <it.Icon className="w-3.5 h-3.5 md:w-7 md:h-7" strokeWidth={2.5} />
                       </div>
                     </div>
 
                     {/* Content */}
-                    <div className="flex-grow flex flex-col justify-center">
+                    <div className="flex-grow flex flex-col justify-start overflow-hidden">
                       <h3 className={`
-                        text-xl md:text-2xl font-black leading-tight mb-3 uppercase tracking-tight transition-colors duration-300
+                        /* رجعنا الاسم كامل وصغرنا الخط عشان المربع يشيله */
+                        text-[10px] md:text-2xl font-black leading-tight mb-1 md:mb-3 uppercase tracking-tighter transition-colors duration-300
                         ${isActive ? "text-yellow-500" : "text-white"}
                       `}>
                         {it.title}
                       </h3>
-                      <p className="text-xs md:text-sm text-white/50 leading-relaxed font-medium line-clamp-3">
+                      <p className="text-[8px] md:text-sm text-white/50 leading-tight font-medium line-clamp-2 md:line-clamp-4">
                         {it.desc}
                       </p>
                     </div>
 
                     {/* Footer */}
-                    <div className="mt-6 pt-6 border-t border-white/5 flex items-center justify-between">
+                    <div className="mt-1 md:mt-4 pt-2 md:pt-4 border-t border-white/5 flex items-center justify-between">
                       <span className={`
-                        text-[10px] uppercase tracking-[0.2em] font-black transition-all duration-300
-                        ${isActive ? "text-yellow-500 translate-x-1" : "text-white/20"}
+                        text-[7px] md:text-[10px] uppercase tracking-[0.1em] md:tracking-[0.2em] font-black
+                        ${isActive ? "text-yellow-500" : "text-white/20"}
                       `}>
-                        View Details
+                        Details
                       </span>
                       <div className={`
-                        h-10 w-10 md:h-12 md:w-12 rounded-full border grid place-items-center transition-all duration-500
-                        ${isActive ? "bg-yellow-500 border-yellow-500 text-black scale-110 shadow-lg shadow-yellow-500/20" : "border-white/10 text-white"}
+                        h-5 w-5 md:h-11 md:w-11 rounded-full border grid place-items-center
+                        ${isActive ? "bg-yellow-500 border-yellow-500 text-black" : "border-white/10 text-white"}
                       `}>
-                        <span className="text-xl font-bold">→</span>
+                        <span className="text-[8px] md:text-xl font-bold">→</span>
                       </div>
                     </div>
                   </Link>
