@@ -20,17 +20,10 @@ export const metadata: Metadata = {
     template: "%s | Deals Origin - Marketing"
   },
   description: "Deals Origin is a premium media production and digital marketing agency specializing in cinematic storytelling, branding, and high-performance digital strategies.",
-  keywords: [
-    "Media Production", 
-    "Digital Marketing Agency", 
-    "Cinematography", 
-    "Branding", 
-    "Deals Origin", 
-    "Video Marketing", 
-    "Social Media Strategy"
-  ],
-  authors: [{ name: "Deals Origin Team" }],
-  creator: "Deals Origin",
+  
+  // 📱 ربط ملف الـ Manifest لتحويل الموقع لتطبيق
+  manifest: "/manifest.json",
+
   metadataBase: new URL("https://www.dealsorigin.com"),
   
   openGraph: {
@@ -57,10 +50,16 @@ export const metadata: Metadata = {
     images: ["/og-image.jpg"],
   },
 
+  // 🎨 ضبط الأيقونات (الأساسية وللموبايل)
   icons: {
-    icon: "/mylogo.png?v=5", 
+    icon: [
+      { url: "/mylogo.png?v=5" }, // الأيقونة العادية
+      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" } // أيقونة الـ PWA
+    ],
     shortcut: "/mylogo.png?v=5",
-    apple: "/mylogo.png?v=5",
+    apple: [
+      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" } // أيقونة الأيفون عند التحميل
+    ],
   },
 
   robots: {
@@ -82,12 +81,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // تم حذف كلمة dark لإيقاف الثيم الليلي الإجباري
     <html lang="en" className="scroll-smooth">
-      {/* تعديل الـ body:
-          - bg-white: لجعل الخلفية بيضاء بالكامل
-          - text-black: لجعل النص الأساسي أسود
-          - selection: تم تعديل لون التحديد ليكون خلفية صفراء ونص أسود كما طلبت
+      {/* bg-white: خلفية بيضاء
+          text-black: نص أسود
+          selection: التحديد باللون الأصفر
       */}
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-black selection:bg-yellow-400 selection:text-black`}>
         {children}
