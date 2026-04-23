@@ -12,15 +12,34 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Force Scroll Enable */
+html {
+  scroll-behavior: smooth;
+  overflow-y: auto !important; /* إجبار السكرول الطولي */
+  overflow-x: hidden !important; /* منع السكرول العرضي */
+  height: auto !important; /* إلغاء أي تقييد للطول */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  min-height: 100vh;
+  
+  /* تفعيل السكرول باللمس */
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y; 
+  
+  /* منع أي حاجة تانية تعطل السكرول */
+  position: relative !important;
+}
+
+/* إخفاء السكرول بار شكلياً فقط مع بقاء الوظيفة */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react"; 
 import { SpeedInsights } from "@vercel/speed-insights/next"; 
+import MobileNav from "@/components/MobileNav"; 
 import "./globals.css"; 
 
 const geistSans = Geist({
@@ -19,11 +20,9 @@ export const metadata: Metadata = {
     default: "Deals Origin - Marketing",
     template: "%s | Deals Origin - Marketing"
   },
-  description: "Deals Origin is a premium media production and digital marketing agency specializing in cinematic storytelling, branding, and high-performance digital strategies.",
+  description: "Deals Origin is a premium media production and digital marketing agency specializing in cinematic storytelling and strategic digital growth.",
   
-  // 📱 ربط ملف الـ Manifest لتحويل الموقع لتطبيق
   manifest: "/manifest.json",
-
   metadataBase: new URL("https://www.dealsorigin.com"),
   
   openGraph: {
@@ -31,47 +30,25 @@ export const metadata: Metadata = {
     description: "Transforming visions into reality through elite media production and marketing.",
     url: "https://www.dealsorigin.com",
     siteName: "Deals Origin",
-    images: [
-      {
-        url: "/og-image.jpg", 
-        width: 1200,
-        height: 630,
-        alt: "Deals Origin - Media Production Excellence",
-      },
-    ],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     locale: "en_US",
     type: "website",
   },
-  
-  twitter: {
-    card: "summary_large_image",
-    title: "Deals Origin - Marketing",
-    description: "Cinematic storytelling and strategic marketing.",
-    images: ["/og-image.jpg"],
-  },
 
-  // 🎨 ضبط الأيقونات (الأساسية وللموبايل)
   icons: {
     icon: [
-      { url: "/mylogo.png?v=5" }, // الأيقونة العادية
-      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" } // أيقونة الـ PWA
+      { url: "/mylogo.png?v=5" },
+      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" }
     ],
-    shortcut: "/mylogo.png?v=5",
     apple: [
-      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" } // أيقونة الأيفون عند التحميل
+      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" }
     ],
   },
 
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default", // غيرناها لـ default عشان تضمن ثبات السكرول في Safari
+    title: "Deals Origin",
   },
 };
 
@@ -82,12 +59,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      {/* bg-white: خلفية بيضاء
-          text-black: نص أسود
-          selection: التحديد باللون الأصفر
+      {/* - شيلنا أي قيود على الـ height من هنا عشان نسمح بالـ Scrolling الطبيعي.
+          - الـ overflow-x-hidden موجود في الـ CSS عشان يمنع الاهتزاز العرضي فقط.
       */}
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-black selection:bg-yellow-400 selection:text-black`}>
-        {children}
+        
+        {/* المحتوى الرئيسي للموقع */}
+        <main>
+          {children}
+        </main>
+
+        {/* شريط التنقل السفلي للموبايل */}
+        <MobileNav /> 
+
         <Analytics /> 
         <SpeedInsights />
       </body>
