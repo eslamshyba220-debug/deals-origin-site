@@ -3,6 +3,7 @@
   "short_name": "Deals Origin",
   "description": "Premium Marketing & Media Production Agency",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",

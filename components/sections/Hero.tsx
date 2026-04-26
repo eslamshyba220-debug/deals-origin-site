@@ -94,7 +94,7 @@ export default function Hero() {
           </p>
           <div className="h-[2px] w-12 md:w-20 bg-yellow-500 my-4 md:my-6" />
           <p className="text-black/40 text-[8px] md:text-sm tracking-[0.2em] md:tracking-[0.4em] font-black uppercase leading-relaxed max-w-[90%] md:max-w-4xl">
-            Specializing in: Social Media Campaigns • Performance Marketing • Branding <br className="hidden md:block" />
+            Specialized in: Social Media Campaigns • Performance Marketing • Branding <br className="hidden md:block" />
             Printouts • Media Coverage • Growth Strategies & more
           </p>
         </div>

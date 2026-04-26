@@ -23,7 +23,7 @@ export default function AcademySection() {
             </h2>
             
             <p className="text-xl text-black/60 font-medium max-w-md leading-relaxed">
-              We are crafting a premium educational experience for future creators. Professional courses in Media Production, Marketing, and Content Strategy.
+              We are crafting a premium educational experience for future creators. Professional courses in Media Production, Marketing, Content Strategy, and more.
             </p>
 
             <div className="pt-4">

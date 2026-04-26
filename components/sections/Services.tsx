@@ -70,7 +70,7 @@ export default function Services() {
                     group relative rounded-[1.2rem] md:rounded-[3rem] border transition-all duration-500
                     /* شكل مربع في الموبايل ومستطيل في الديسكتوب */
                     aspect-square md:aspect-[4/5] 
-                    flex flex-col p-3 md:p-10
+                    flex flex-col p-2.5 md:p-10
                     ${isActive 
                       ? "border-yellow-500/40 bg-[#252525] shadow-xl" 
                       : "border-black/[0.05] bg-[#1a1a1a] shadow-sm"}
@@ -79,33 +79,33 @@ export default function Services() {
                 >
                   <Link href={`/services/${it.slug}`} className="flex flex-col h-full cursor-pointer">
                     {/* Header */}
-                    <div className="flex items-start justify-between mb-2 md:mb-6">
+                    <div className="flex items-start justify-between mb-1.5 md:mb-6">
                       <div className={`
-                        h-7 w-7 md:h-14 md:w-14 rounded-md md:rounded-2xl grid place-items-center transition-all duration-500
+                        h-6 w-6 md:h-14 md:w-14 rounded-md md:rounded-2xl grid place-items-center transition-all duration-500
                         ${isActive ? "bg-yellow-500 text-black shadow-lg shadow-yellow-500/20" : "bg-white/5 text-yellow-500 border border-white/10"}
                       `}>
-                        <it.Icon className="w-3.5 h-3.5 md:w-7 md:h-7" strokeWidth={2.5} />
+                        <it.Icon className="w-3 h-3 md:w-7 md:h-7" strokeWidth={2.5} />
                       </div>
                     </div>
 
                     {/* Content */}
-                    <div className="flex-grow flex flex-col justify-start overflow-hidden">
+                    <div className="flex-grow flex flex-col justify-start overflow-hidden min-h-0">
                       <h3 className={`
                         /* رجعنا الاسم كامل وصغرنا الخط عشان المربع يشيله */
-                        text-[10px] md:text-2xl font-black leading-tight mb-1 md:mb-3 uppercase tracking-tighter transition-colors duration-300
+                        text-[11.5px] md:text-2xl font-black leading-[1.03] mb-1 md:mb-3 uppercase tracking-tighter transition-colors duration-300 break-words
                         ${isActive ? "text-yellow-500" : "text-white"}
                       `}>
                         {it.title}
                       </h3>
-                      <p className="text-[8px] md:text-sm text-white/50 leading-tight font-medium line-clamp-2 md:line-clamp-4">
+                      <p className="text-[10px] md:text-base text-yellow-500 leading-[1.15] font-bold line-clamp-3 md:line-clamp-4">
                         {it.desc}
                       </p>
                     </div>
 
                     {/* Footer */}
-                    <div className="mt-1 md:mt-4 pt-2 md:pt-4 border-t border-white/5 flex items-center justify-between">
+                    <div className="mt-1 md:mt-4 pt-1.5 md:pt-4 border-t border-white/5 flex items-center justify-between">
                       <span className={`
-                        text-[7px] md:text-[10px] uppercase tracking-[0.1em] md:tracking-[0.2em] font-black
+                        text-[8px] md:text-[10px] uppercase tracking-[0.08em] md:tracking-[0.2em] font-black
                         ${isActive ? "text-yellow-500" : "text-white/20"}
                       `}>
                         Details

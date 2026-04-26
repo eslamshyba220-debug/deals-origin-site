@@ -5,7 +5,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { 
-  Instagram, Linkedin, Phone, ArrowUpRight, Download 
+  Instagram,
+  Linkedin,
+  Phone,
+  ArrowUpRight,
+  Download,
+  Facebook,
+  Music,
+  Palette,
+  Pin
 } from "lucide-react";
 
 export default function Footer() {
@@ -39,6 +47,54 @@ export default function Footer() {
       alert("App is already installed or your browser doesn't support direct installation.");
     }
   };
+
+  const socialLinks = [
+    {
+      icon: Linkedin,
+      href: "https://linkedin.com/in/deals-origin",
+      label: "LinkedIn",
+    },
+    {
+      icon: Palette,
+      href: "https://www.behance.net/dealsorigin",
+      label: "Behance",
+    },
+    {
+      icon: Pin,
+      href: "https://pin.it/vQfpN6LTJ",
+      label: "Pinterest",
+    },
+    {
+      icon: Facebook,
+      href: "https://www.facebook.com/profile.php?id=61579050420969",
+      label: "Deals Facebook",
+    },
+    {
+      icon: Facebook,
+      href: "https://www.facebook.com/profile.php?id=61583961086236",
+      label: "Deals Events Facebook",
+    },
+    {
+      icon: Instagram,
+      href: "https://www.instagram.com/deals__origin/",
+      label: "Instagram Deals",
+    },
+    {
+      icon: Instagram,
+      href: "https://www.instagram.com/deals_origin_events/",
+      label: "Instagram Events",
+    },
+    {
+      icon: Music,
+      href: "https://www.tiktok.com/@dealsorigin?is_from_webapp=1&sender_device=pc",
+      label: "TikTok",
+    },
+    {
+      icon: Phone,
+      href: "tel:+201010701150",
+      label: "Phone",
+    },
+  ];
 
   return (
     <footer className="relative bg-white pt-20 pb-10 border-t border-black/5 overflow-hidden text-black">
@@ -85,15 +141,15 @@ export default function Footer() {
               </button>
             </div>
 
-            <div className="flex gap-4">
-              {[
-                { icon: Instagram, href: "https://instagram.com/deals__origin" },
-                { icon: Phone, href: "tel:+201010701150" },
-                { icon: Linkedin, href: "#" }
-              ].map((social, i) => (
+            <div className="flex gap-4 flex-wrap">
+              {socialLinks.map((social, i) => (
                 <a 
                   key={i}
-                  href={social.href} 
+                  href={social.href}
+                  target={social.href.startsWith("tel:") ? undefined : "_blank"}
+                  rel={social.href.startsWith("tel:") ? undefined : "noopener noreferrer"}
+                  aria-label={social.label}
+                  title={social.label}
                   className="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center text-black/40 hover:text-yellow-500 hover:border-yellow-500 transition-all"
                 >
                   <social.icon size={18} />

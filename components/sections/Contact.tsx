@@ -2,7 +2,18 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Linkedin,
+  Facebook,
+  Instagram,
+  Music,
+  Palette,
+  Pin,
+} from "lucide-react";
 import { SITE } from "@/config/site";
 
 /* ============ FadeUp ============ */
@@ -30,6 +41,49 @@ export default function Contact() {
     SITE.whatsappMessage
   )}`;
 
+  const socialLinks = [
+    {
+      name: "LinkedIn",
+      href: "https://linkedin.com/in/deals-origin",
+      icon: Linkedin,
+    },
+    {
+      name: "Behance",
+      href: "https://www.behance.net/dealsorigin",
+      icon: Palette,
+    },
+    {
+      name: "Pinterest",
+      href: "https://pin.it/vQfpN6LTJ",
+      icon: Pin,
+    },
+    {
+      name: "Deals Facebook",
+      href: "https://www.facebook.com/profile.php?id=61579050420969",
+      icon: Facebook,
+    },
+    {
+      name: "Deals Events Facebook",
+      href: "https://www.facebook.com/profile.php?id=61583961086236",
+      icon: Facebook,
+    },
+    {
+      name: "Instagram Deals",
+      href: "https://www.instagram.com/deals__origin/",
+      icon: Instagram,
+    },
+    {
+      name: "Instagram Events",
+      href: "https://www.instagram.com/deals_origin_events/",
+      icon: Instagram,
+    },
+    {
+      name: "TikTok",
+      href: "https://www.tiktok.com/@dealsorigin?is_from_webapp=1&sender_device=pc",
+      icon: Music,
+    },
+  ];
+
   return (
     <section
       id="contact"
@@ -53,7 +107,7 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl px-6 relative z-10">
         <FadeUp>
           <p className="text-yellow-600 tracking-[0.28em] uppercase text-sm font-black">
-            Contact
+            Contact Us
           </p>
           <h2 className="mt-3 text-3xl md:text-5xl font-black text-black uppercase tracking-tighter">
             Let’s build your <span className="text-yellow-500">next campaign.</span>
@@ -114,8 +168,37 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     className="font-bold text-black hover:text-yellow-600 transition"
                   >
-                    {SITE.location}
+                    Hassan Basha
                   </a>
+                </div>
+              </div>
+
+              <div className="my-8 h-px bg-black/[0.05]" />
+
+              {/* Social Media */}
+              <div>
+                <div className="text-xs font-black uppercase text-black/40 tracking-wider mb-4">
+                  Social Media
+                </div>
+
+                <div className="grid grid-cols-4 gap-3">
+                  {socialLinks.map((social) => {
+                    const Icon = social.icon;
+
+                    return (
+                      <a
+                        key={social.name}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.name}
+                        title={social.name}
+                        className="h-11 w-11 rounded-2xl bg-white border border-black/10 text-black grid place-items-center hover:bg-yellow-500 hover:border-yellow-500 transition-all shadow-sm"
+                      >
+                        <Icon size={18} strokeWidth={2.5} />
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -134,7 +217,7 @@ export default function Contact() {
                   href={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-full rounded-full bg-[#25D366] text-white font-black uppercase tracking-widest text-xs py-4 hover:opacity-90 transition-all shadow-xl shadow-green-500/10"
+                  className="inline-flex items-center justify-center w-full rounded-full bg-[#25D366] text-white font-black uppercase tracking-[0.18em] text-[10px] py-3 hover:opacity-90 transition-all shadow-xl shadow-green-500/10"
                 >
                   WhatsApp
                 </a>
@@ -188,9 +271,9 @@ export default function Contact() {
 
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-3 rounded-full bg-yellow-500 text-black font-black uppercase tracking-[0.2em] px-10 py-5 hover:bg-black hover:text-yellow-500 transition-all shadow-2xl shadow-yellow-500/20 group"
+                    className="inline-flex items-center gap-2 rounded-full bg-yellow-500 text-black font-black uppercase tracking-[0.12em] text-[10px] px-7 py-4 hover:bg-black hover:text-yellow-500 transition-all shadow-2xl shadow-yellow-500/20 group"
                   >
-                    <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    <Send size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                     Send Message
                   </button>
                 </div>

@@ -71,7 +71,13 @@ export default function Work() {
             {successProjects.map((p) => (
               <SwiperSlide key={p.id}>
                 <div className="relative group aspect-[3/4] md:aspect-[4/5] rounded-[1.5rem] md:rounded-[3rem] overflow-hidden border border-black/5 hover:border-yellow-500/50 transition-all shadow-lg shadow-black/[0.02]">
-                  <Image src={p.img} alt={p.title} fill className="object-cover opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700" />
+                  <Image
+                    src={p.img}
+                    alt={p.title}
+                    fill
+                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 20vw"
+                    className="object-cover opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                   <div className="absolute inset-0 p-4 md:p-8 flex flex-col justify-end">
                     <h3 className="text-white text-xs md:text-xl font-black uppercase tracking-tighter">{p.title}</h3>

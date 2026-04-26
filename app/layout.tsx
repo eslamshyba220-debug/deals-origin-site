@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default", // غيرناها لـ default عشان تضمن ثبات السكرول في Safari
+    statusBarStyle: "default",
     title: "Deals Origin",
   },
 };

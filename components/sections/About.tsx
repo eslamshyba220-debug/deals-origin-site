@@ -106,9 +106,7 @@ export default function About() {
               We help brands grow fast.
             </h2>
             <p className="mt-4 text-black/70 leading-relaxed max-w-lg font-medium">
-              Deals Origin is a digital marketing & creative agency. We craft
-              strategies, campaigns, and content that turn attention into
-              measurable revenue.
+              We are a full-service digital marketing agency focused on performance marketing, social media management, and content creation for growing brands. We combine data-driven strategies, paid advertising, and creative production to help businesses increase visibility, generate qualified leads, and maximize ROI. From strategy to execution, we build marketing systems that convert attention into consistent revenue and long-term brand growth.
             </p>
           </FadeUp>
 
