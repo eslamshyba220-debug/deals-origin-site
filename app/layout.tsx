@@ -8,11 +8,13 @@ import "./globals.css";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: 'swap', // يسرع ظهور النص فوراً
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -21,10 +23,8 @@ export const metadata: Metadata = {
     template: "%s | Deals Origin - Marketing"
   },
   description: "Deals Origin is a premium media production and digital marketing agency specializing in cinematic storytelling and strategic digital growth.",
-  
   manifest: "/manifest.json",
   metadataBase: new URL("https://www.dealsorigin.com"),
-  
   openGraph: {
     title: "Deals Origin - Marketing",
     description: "Transforming visions into reality through elite media production and marketing.",
@@ -34,21 +34,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
-
   icons: {
-    icon: [
-      { url: "/mylogo.png?v=5" },
-      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" }
-    ],
-    apple: [
-      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" }
-    ],
-  },
-
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "default",
-    title: "Deals Origin",
+    icon: [{ url: "/mylogo.png?v=5" }, { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/icon-192x192.png", sizes: "192x192", type: "image/png" }],
   },
 };
 
@@ -59,19 +47,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      {/* - شيلنا أي قيود على الـ height من هنا عشان نسمح بالـ Scrolling الطبيعي.
-          - الـ overflow-x-hidden موجود في الـ CSS عشان يمنع الاهتزاز العرضي فقط.
-      */}
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-black selection:bg-yellow-400 selection:text-black`}>
-        
-        {/* المحتوى الرئيسي للموقع */}
-        <main>
-          {children}
-        </main>
-
-        {/* شريط التنقل السفلي للموبايل */}
+        <main>{children}</main>
         <MobileNav /> 
-
         <Analytics /> 
         <SpeedInsights />
       </body>

@@ -10,11 +10,26 @@ import {
   Linkedin,
   Facebook,
   Instagram,
-  Music,
   Palette,
   Pin,
 } from "lucide-react";
 import { SITE } from "@/config/site";
+
+/* ============ TikTok Icon Component ============ */
+const TikTokIcon = ({ size = 18 }: { size?: number }) => (
+  <svg 
+    width={size} 
+    height={size} 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="currentColor" 
+    strokeWidth="2.5" 
+    strokeLinecap="round" 
+    strokeLinejoin="round"
+  >
+    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+  </svg>
+);
 
 /* ============ FadeUp ============ */
 function FadeUp({
@@ -80,7 +95,7 @@ export default function Contact() {
     {
       name: "TikTok",
       href: "https://www.tiktok.com/@dealsorigin?is_from_webapp=1&sender_device=pc",
-      icon: Music,
+      icon: TikTokIcon,
     },
   ];
 
@@ -195,7 +210,7 @@ export default function Contact() {
                         title={social.name}
                         className="h-11 w-11 rounded-2xl bg-white border border-black/10 text-black grid place-items-center hover:bg-yellow-500 hover:border-yellow-500 transition-all shadow-sm"
                       >
-                        <Icon size={18} strokeWidth={2.5} />
+                        <Icon size={18} />
                       </a>
                     );
                   })}

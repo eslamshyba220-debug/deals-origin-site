@@ -17,13 +17,17 @@ const partnersData = [
   { id: 3, slug: "ghareeb-lighting", logo: "/brands/3.jpg" },
   { id: 4, slug: "healegend-medical", logo: "/brands/4.jpg" },
   { id: 5, slug: "forsha-academy", logo: "/brands/5.jpg" },
-  { id: 6, slug: "dr-gamal-alsawah", logo: "/brands/6.jpg" },
+  // 1. جمال السواح - تم إضافة خاصية تكبير مخصصة
+  { id: 6, slug: "dr-gamal-alsawah", logo: "/brands/6.jpg", customScale: "scale-150" },
   { id: 7, slug: "dabka-aljabal", logo: "/brands/7.jpg" },
-  { id: 8, slug: "dr-asmaa-gomaa", logo: "/brands/8.jpg" },
-  { id: 9, slug: "brothers-steel", logo: "/brands/9.jpg" },
+  // 2. د اسماء جمعة - تم إضافة خاصية تكبير مخصصة
+  { id: 8, slug: "dr-asmaa-gomaa", logo: "/brands/8.jpg", customScale: "scale-150" },
+  // 3. برازرز استيل - تم إضافة خاصية تكبير مخصصة
+  { id: 9, slug: "brothers-steel", logo: "/brands/9.jpg", customScale: "scale-140" },
   { id: 12, slug: "toothtown-dental", logo: "/brands/12.jpg" },
   { id: 13, slug: "healthy-cookware", logo: "/brands/13.jpg" },
-  { id: 14, slug: "stylo-stationary", logo: "/brands/14.jpg" }, 
+  // 4. استيلو ستاتيوناري - تم إضافة خاصية تكبير مخصصة
+  { id: 14, slug: "stylo-stationary", logo: "/brands/14.jpg", customScale: "scale-140" }, 
   { id: 15, slug: "dr-heba-elkomy", logo: "/brands/15.jpg" },
 ];
 
@@ -31,7 +35,6 @@ export default function Partners() {
   return (
     <section 
       id="partners" 
-      // خلفية السكشن الأساسية رمادي فاتح جداً جداً لتمييز الكروت البيضاء
       className="py-20 md:py-28 border-t border-black/[0.03] bg-[#fafafa] overflow-hidden"
     >
       <div className="mx-auto max-w-6xl px-6 text-center mb-16">
@@ -60,20 +63,18 @@ export default function Partners() {
             <SwiperSlide key={partner.id} className="!w-max py-6">
               <Link 
                 href={`/partners/${partner.slug}`}
-                /* التعديلات:
-                   1. bg-white: أبيض صافي تماماً للوجو.
-                   2. shadow-[0_8px_30px_rgb(0,0,0,0.04)]: ظل خفيف جداً يحدد الكارت.
-                   3. hover:shadow-yellow-500/10: توهج أصفر خفيف عند الوقوف عليه.
-                */
-                className="group block min-w-[220px] md:min-w-[300px] rounded-[2rem] bg-white border border-black/[0.03] p-8 md:p-10 flex items-center justify-center transition-all duration-500 hover:scale-[1.03] hover:shadow-2xl hover:shadow-black/[0.06] hover:border-yellow-500/30"
+                // الكارت وحجمه الـ Paddings ثابته تماماً زي ما هي
+                className="group block min-w-[240px] md:min-w-[320px] rounded-[2.5rem] bg-white border border-black/[0.03] p-6 md:p-8 flex items-center justify-center transition-all duration-500 hover:scale-[1.03] hover:shadow-2xl hover:shadow-black/[0.06] hover:border-yellow-500/30"
               >
-                <div className="relative h-20 w-40 md:h-24 md:w-52 transition-all duration-500">
+                {/* الحاوية الخارجية (الـ Div) ثابته برضه في الحجم */}
+                <div className="relative h-32 w-48 md:h-40 md:w-64 transition-all duration-500 overflow-hidden">
                   <Image 
                     src={partner.logo} 
                     alt="Partner Logo" 
                     fill 
                     unoptimized 
-                    className="object-contain transition-all duration-500" 
+                    // هنا التعديل: بنطبق الـ customScale لو موجود في الـ Array
+                    className={`object-contain transition-all duration-500 ${partner.customScale || ""} group-hover:scale-110`} 
                   />
                 </div>
               </Link>
@@ -81,7 +82,6 @@ export default function Partners() {
           ))}
         </Swiper>
 
-        {/* Gradients للتلاشي بالأبيض */}
         <div className="absolute inset-y-0 left-0 w-24 md:w-48 bg-gradient-to-r from-[#fafafa] to-transparent z-10 pointer-events-none" />
         <div className="absolute inset-y-0 right-0 w-24 md:w-48 bg-gradient-to-l from-[#fafafa] to-transparent z-10 pointer-events-none" />
       </div>

@@ -38,13 +38,14 @@ export default function Navbar() {
             href="/"
             className="flex items-center select-none cursor-pointer relative z-[110]"
           >
+            {/* التعديل الجوهري هنا: إضافة width: auto في الـ style لمنع الـ browser warning */}
             <Image
               src="/mylogo.png"
               alt="Deals Origin Logo"
-              width={120}
-              height={40}
-              className="h-10 object-contain"
-              style={{ width: "auto" }}
+              width={160} 
+              height={40}  
+              className="h-10 w-auto object-contain"
+              style={{ width: "auto", height: "40px" }} 
               priority
             />
           </Link>
