@@ -191,9 +191,13 @@ export default function Footer() {
             © {currentYear} DEALS ORIGIN — ARCHITECTING DIGITAL DOMINANCE.
           </p>
           
-          <div className="flex gap-8">
-            <Link href="/" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Privacy Policy</Link>
-            <Link href="/" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Terms of Service</Link>
+          <div className="flex flex-wrap justify-center gap-8 md:justify-end">
+            <Link href="/privacy-policy" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Privacy Policy</Link>
+            <Link href="/data-deletion-instructions" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Data Deletion Instructions</Link>
+            <Link href="/disclaimer" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Disclaimer</Link>
+            <Link href="/refund-cancellation-policy" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Refund &amp; Cancellation Policy</Link>
+            <Link href="/cookie-policy" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Cookie Policy</Link>
+            <Link href="/terms-conditions" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Terms &amp; Conditions</Link>
           </div>
         </div>
       </div>
