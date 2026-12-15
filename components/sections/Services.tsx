@@ -1,127 +1,144 @@
-"use client";
-
-import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { 
-  Share2, BarChart3, Palette, Video, 
-  CalendarDays, Code2, Printer, Megaphone 
-} from "lucide-react";
+import { ArrowRight, BarChart3, Code2, Palette, Share2, Video } from "lucide-react";
+import { SITE } from "@/config/site";
 
-const items = [
-  { slug: "social-media-management", title: "Social Media Management", desc: "Consistent growth engine for your brand platforms.", Icon: Share2 },
-  { slug: "performance-marketing", title: "Performance Marketing", desc: "Data-driven campaigns focused on real ROI results.", Icon: BarChart3 },
-  { slug: "branding-creative-direction", title: "Branding & Creative Direction", desc: "Building a clear and memorable brand identity.", Icon: Palette },
-  { slug: "media-production", title: "Media Production", desc: "High-quality visual content that captures attention.", Icon: Video },
-  { slug: "event-production-coverage", title: "Event Production & Coverage", desc: "Capturing every moment from planning to execution.", Icon: CalendarDays },
-  { slug: "website-development", title: "Website Development", desc: "Modern responsive sites built for conversion.", Icon: Code2 },
-  { slug: "printing-production", title: "Printing & Production", desc: "High-quality offline brand materials and prints.", Icon: Printer },
-  { slug: "outdoor-advertising", title: "Outdoor Advertising", desc: "Maximize visibility with strategic outdoor campaigns.", Icon: Megaphone },
+// Descriptions are the agency's own copy from app/services/[slug]/page.tsx.
+const marketingCore = [
+  {
+    slug: "social-media-management",
+    title: "Social Media Management",
+    desc: "We manage your brand’s presence across social platforms with a clear strategy, consistent content, and performance-driven execution.",
+    Icon: Share2,
+  },
+  {
+    slug: "performance-marketing",
+    title: "Performance Marketing",
+    desc: "We create and manage targeted advertising campaigns designed to attract the right audience and drive measurable business results.",
+    Icon: BarChart3,
+  },
+  {
+    slug: "branding-creative-direction",
+    title: "Branding & Creative Direction",
+    desc: "We help define how your brand looks, sounds, and communicates, for a consistent identity across all platforms.",
+    Icon: Palette,
+  },
+  {
+    slug: "media-production",
+    title: "Media Production",
+    desc: "Professional video and photo production tailored for all digital platforms, from product shoots to brand documentaries.",
+    Icon: Video,
+  },
 ];
 
-function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
-  return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }} 
-      whileInView={{ opacity: 1, y: 0 }} 
-      viewport={{ once: true, amount: 0.1 }} 
-      transition={{ duration: 0.7, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
+const marketingMore = [
+  { slug: "event-production-coverage", title: "Event Production & Coverage" },
+  { slug: "outdoor-advertising", title: "Outdoor Advertising" },
+  { slug: "printing-production", title: "Printing & Production" },
+];
+
+const websiteScope = [
+  "Website design",
+  "Responsive development",
+  "Content structuring",
+  "Basic SEO setup",
+  "Performance optimisation",
+];
 
 export default function Services() {
-  const [hovered, setHovered] = React.useState<number | null>(null);
-
   return (
-    <section id="services" className="py-16 md:py-32 relative overflow-hidden bg-white isolate">
-      {/* 🐙 Background Decor */}
-      <div className="absolute inset-0 bg-[url('/octobac.png')] bg-no-repeat bg-right bg-contain opacity-[0.03] pointer-events-none z-0 hidden md:block grayscale" />
-      
-      <div className="mx-auto max-w-6xl px-4 md:px-6 relative z-10">
-        <FadeUp>
-          <div className="flex flex-col items-center md:items-start mb-10 md:mb-16">
-            <p className="text-yellow-600 tracking-[0.3em] uppercase text-[10px] md:text-xs font-black mb-3">
-              Our Expertise
+    <section id="services" className="bg-gray-50 py-20 md:py-28 border-t border-black/[0.06]">
+      <div className="mx-auto max-w-6xl px-5 md:px-6">
+        <p className="text-xs md:text-sm font-bold uppercase tracking-[0.2em] text-yellow-700">Services</p>
+        <h2 className="mt-3 text-3xl md:text-5xl font-black tracking-tight text-black max-w-3xl">
+          Two ways we help you grow: marketing and websites
+        </h2>
+
+        <div className="mt-10 md:mt-14 grid lg:grid-cols-5 gap-6 md:gap-8">
+          {/* Marketing services */}
+          <div className="lg:col-span-3 rounded-3xl bg-white border border-black/10 p-6 md:p-10">
+            <div className="flex items-baseline justify-between gap-4">
+              <h3 className="text-2xl md:text-3xl font-black tracking-tight text-black">Marketing Services</h3>
+            </div>
+            <p className="mt-3 text-base text-black/70 leading-relaxed max-w-xl">
+              Strategy, content, and paid campaigns that keep your brand visible and bring in
+              customer enquiries.
             </p>
-            <h2 className="text-3xl md:text-6xl font-black text-black tracking-tighter uppercase leading-none text-center md:text-left">
-              What We <span className="text-yellow-500">Do Best</span>
-            </h2>
-          </div>
-        </FadeUp>
 
-        <div 
-          className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8" 
-          onMouseLeave={() => setHovered(null)}
-        >
-          {items.map((it, idx) => {
-            const isActive = hovered === idx;
-            const isDimmed = hovered !== null && hovered !== idx;
-            
-            return (
-              <FadeUp key={it.slug} delay={0.05 * idx}>
-                <motion.div
-                  onMouseEnter={() => setHovered(idx)}
-                  whileHover={{ y: -5 }}
-                  className={`
-                    group relative rounded-[1.2rem] md:rounded-[3rem] border transition-all duration-500
-                    /* شكل مربع في الموبايل ومستطيل في الديسكتوب */
-                    aspect-square md:aspect-[4/5] 
-                    flex flex-col p-2.5 md:p-10
-                    ${isActive 
-                      ? "border-yellow-500/40 bg-[#252525] shadow-xl" 
-                      : "border-black/[0.05] bg-[#1a1a1a] shadow-sm"}
-                    ${isDimmed ? "opacity-60 scale-[0.98]" : "opacity-100"}
-                  `}
-                >
-                  <Link href={`/services/${it.slug}`} className="flex flex-col h-full cursor-pointer">
-                    {/* Header */}
-                    <div className="flex items-start justify-between mb-1.5 md:mb-6">
-                      <div className={`
-                        h-6 w-6 md:h-14 md:w-14 rounded-md md:rounded-2xl grid place-items-center transition-all duration-500
-                        ${isActive ? "bg-yellow-500 text-black shadow-lg shadow-yellow-500/20" : "bg-white/5 text-yellow-500 border border-white/10"}
-                      `}>
-                        <it.Icon className="w-3 h-3 md:w-7 md:h-7" strokeWidth={2.5} />
-                      </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="flex-grow flex flex-col justify-start overflow-hidden min-h-0">
-                      <h3 className={`
-                        /* رجعنا الاسم كامل وصغرنا الخط عشان المربع يشيله */
-                        text-[11.5px] md:text-2xl font-black leading-[1.03] mb-1 md:mb-3 uppercase tracking-tighter transition-colors duration-300 break-words
-                        ${isActive ? "text-yellow-500" : "text-white"}
-                      `}>
-                        {it.title}
-                      </h3>
-                      <p className="text-[10px] md:text-base text-yellow-500 leading-[1.15] font-bold line-clamp-3 md:line-clamp-4">
-                        {it.desc}
-                      </p>
-                    </div>
-
-                    {/* Footer */}
-                    <div className="mt-1 md:mt-4 pt-1.5 md:pt-4 border-t border-white/5 flex items-center justify-between">
-                      <span className={`
-                        text-[8px] md:text-[10px] uppercase tracking-[0.08em] md:tracking-[0.2em] font-black
-                        ${isActive ? "text-yellow-500" : "text-white/20"}
-                      `}>
-                        Details
+            <ul className="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-7">
+              {marketingCore.map(({ slug, title, desc, Icon }) => (
+                <li key={slug}>
+                  <Link href={`/services/${slug}`} className="group block">
+                    <span className="flex items-center gap-3">
+                      <span className="grid place-items-center h-9 w-9 rounded-xl bg-black text-yellow-400 shrink-0">
+                        <Icon size={18} aria-hidden />
                       </span>
-                      <div className={`
-                        h-5 w-5 md:h-11 md:w-11 rounded-full border grid place-items-center
-                        ${isActive ? "bg-yellow-500 border-yellow-500 text-black" : "border-white/10 text-white"}
-                      `}>
-                        <span className="text-[8px] md:text-xl font-bold">→</span>
-                      </div>
-                    </div>
+                      <span className="text-base font-bold text-black group-hover:text-yellow-700 transition-colors">
+                        {title}
+                      </span>
+                    </span>
+                    <span className="mt-2.5 block text-sm text-black/65 leading-relaxed">{desc}</span>
+                    <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-black underline decoration-yellow-500 decoration-2 underline-offset-4">
+                      Learn more
+                    </span>
                   </Link>
-                </motion.div>
-              </FadeUp>
-            );
-          })}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 pt-6 border-t border-black/[0.08]">
+              <p className="text-sm font-semibold text-black/50">Also available</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {marketingMore.map((s) => (
+                  <li key={s.slug}>
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="inline-flex rounded-full border border-black/15 px-4 py-2 text-sm font-semibold text-black hover:border-black transition-colors"
+                    >
+                      {s.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Website design & development */}
+          <div className="lg:col-span-2 rounded-3xl bg-black text-white p-6 md:p-10 flex flex-col">
+            <span className="grid place-items-center h-11 w-11 rounded-xl bg-yellow-500 text-black">
+              <Code2 size={22} aria-hidden />
+            </span>
+            <h3 className="mt-6 text-2xl md:text-3xl font-black tracking-tight">
+              Website Design &amp; Development
+            </h3>
+            <p className="mt-3 text-base text-white/75 leading-relaxed">
+              Modern, responsive websites designed to represent your brand and convert visitors.
+              We design and develop sites that reflect your identity and communicate your services
+              clearly.
+            </p>
+            <ul className="mt-6 space-y-2.5">
+              {websiteScope.map((s) => (
+                <li key={s} className="flex items-start gap-3 text-sm text-white/85">
+                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-yellow-400 shrink-0" aria-hidden />
+                  {s}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto pt-8 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
+              <Link
+                href="/services/website-development"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-yellow-500 px-6 py-3.5 text-sm font-bold text-black hover:bg-white transition-colors"
+              >
+                Website projects
+                <ArrowRight size={16} aria-hidden />
+              </Link>
+              <Link
+                href={SITE.quoteHref}
+                className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3.5 text-sm font-bold text-white hover:border-white transition-colors"
+              >
+                Request a Quote
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>

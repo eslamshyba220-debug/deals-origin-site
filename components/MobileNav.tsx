@@ -5,9 +5,9 @@ import { Home, LayoutGrid, Briefcase, MessageSquare } from "lucide-react";
 
 const navItems = [
   { name: "Home", href: "/", icon: Home },
-  { name: "Services", href: "#services", icon: LayoutGrid },
-  { name: "Work", href: "#work", icon: Briefcase },
-  { name: "Contact", href: "#contact", icon: MessageSquare },
+  { name: "Services", href: "/#services", icon: LayoutGrid },
+  { name: "Work", href: "/#work", icon: Briefcase },
+  { name: "Contact", href: "/#contact", icon: MessageSquare },
 ];
 
 export default function MobileNav() {
@@ -18,9 +18,9 @@ export default function MobileNav() {
           <Link key={item.name} href={item.href} className="flex flex-col items-center gap-1 group">
             <item.icon 
               size={18} 
-              className="text-white/40 group-hover:text-yellow-500 group-active:text-yellow-500 transition-colors" 
+              className="text-white/70 group-hover:text-yellow-500 group-active:text-yellow-500 transition-colors" 
             />
-            <span className="text-[9px] font-black uppercase tracking-tighter text-white/30 group-hover:text-white transition-colors">
+            <span className="text-[9px] font-black uppercase tracking-tighter text-white/70 group-hover:text-white transition-colors">
               {item.name}
             </span>
           </Link>

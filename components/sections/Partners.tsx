@@ -35,13 +35,14 @@ export default function Partners() {
   return (
     <section 
       id="partners" 
-      className="py-20 md:py-28 border-t border-black/[0.03] bg-[#fafafa] overflow-hidden"
+      className="py-20 md:py-28 border-t border-black/[0.06] bg-[#fafafa] overflow-hidden"
     >
       <div className="mx-auto max-w-6xl px-6 text-center mb-16">
-        <p className="text-yellow-600 tracking-[0.28em] uppercase text-sm font-black italic">Case Studies</p>
-        <h2 className="mt-3 text-3xl md:text-5xl font-black text-black uppercase tracking-tighter">
-          Brands That Scaled With Us
+        <p className="text-xs md:text-sm font-bold uppercase tracking-[0.2em] text-yellow-700">Clients &amp; case studies</p>
+        <h2 className="mt-3 text-3xl md:text-5xl font-black tracking-tight text-black">
+          Businesses we&rsquo;ve worked with
         </h2>
+        <p className="mt-4 text-base text-black/60">Select a logo to read the case study.</p>
       </div>
 
       <div className="relative w-full px-4 md:px-0">
@@ -70,7 +71,7 @@ export default function Partners() {
                 <div className="relative h-32 w-48 md:h-40 md:w-64 transition-all duration-500 overflow-hidden">
                   <Image 
                     src={partner.logo} 
-                    alt="Partner Logo" 
+                    alt={`${partner.slug.replace(/-/g, " ")} logo — read case study`} 
                     fill 
                     unoptimized 
                     // هنا التعديل: بنطبق الـ customScale لو موجود في الـ Array

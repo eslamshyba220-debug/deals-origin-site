@@ -102,199 +102,164 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 md:py-28 bg-white relative overflow-hidden isolate border-t border-black/[0.05]"
+      className="bg-white py-20 md:py-28 border-t border-black/[0.06]"
     >
-      {/* ✅ Background octobac – Grayscale for light theme */}
-      <div
-        className="
-          hidden md:block
-          absolute top-60 right-0
-          w-[500px] h-[500px]
-          bg-[url('/octobac.png')]
-          bg-no-repeat bg-contain
-          opacity-[0.05]
-          grayscale
-          pointer-events-none
-          z-0
-        "
-      />
-
-      <div className="mx-auto max-w-6xl px-6 relative z-10">
+      <div className="mx-auto max-w-6xl px-5 md:px-6">
         <FadeUp>
-          <p className="text-yellow-600 tracking-[0.28em] uppercase text-sm font-black">
-            Contact Us
+          <p className="text-xs md:text-sm font-bold uppercase tracking-[0.2em] text-yellow-700">
+            Request a Quote
           </p>
-          <h2 className="mt-3 text-3xl md:text-5xl font-black text-black uppercase tracking-tighter">
-            Let’s build your <span className="text-yellow-500">next campaign.</span>
+          <h2 className="mt-3 text-3xl md:text-5xl font-black tracking-tight text-black max-w-3xl">
+            Tell us what you need. We&rsquo;ll reply with a plan and a quote.
           </h2>
-          <p className="mt-4 text-black/60 max-w-2xl font-medium">
-            Send us a message and we’ll get back to you.
+          <p className="mt-4 text-base md:text-lg text-black/65 max-w-2xl">
+            Share a few details about your business and goals — marketing, a website, or both.
           </p>
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-full border-2 border-[#25D366] px-5 py-2.5 text-sm font-bold text-black hover:bg-[#25D366] transition-colors"
+          >
+            <Phone size={16} aria-hidden />
+            Prefer to chat? WhatsApp us
+          </a>
         </FadeUp>
 
-        <div className="mt-10 grid lg:grid-cols-3 gap-6">
-          {/* Info Card */}
-          <FadeUp delay={0.05}>
-            <div className="rounded-[2rem] border border-black/10 bg-gray-50/50 p-8 shadow-sm">
-              {/* Email */}
-              <div className="flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-yellow-500 text-black grid place-items-center shadow-lg shadow-yellow-500/20">
-                  <Mail size={22} strokeWidth={2.5} />
-                </div>
-                <div>
-                  <div className="text-xs font-black uppercase text-black/40 tracking-wider">Email</div>
-                  <a
-                    href={`mailto:${SITE.email}`}
-                    className="font-bold text-black hover:text-yellow-600 transition"
-                  >
-                    {SITE.email}
-                  </a>
-                </div>
-              </div>
-
-              {/* WhatsApp */}
-              <div className="mt-8 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-black text-yellow-500 grid place-items-center shadow-lg shadow-black/10">
-                  <Phone size={22} strokeWidth={2.5} />
-                </div>
-                <div>
-                  <div className="text-xs font-black uppercase text-black/40 tracking-wider">WhatsApp</div>
-                  <a
-                    href={whatsappLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-black hover:text-yellow-600 transition"
-                  >
-                    +{SITE.whatsappNumber}
-                  </a>
-                </div>
-              </div>
-
-              {/* Location */}
-              <div className="mt-8 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-white border border-black/10 text-black grid place-items-center shadow-sm">
-                  <MapPin size={22} strokeWidth={2.5} />
-                </div>
-                <div>
-                  <div className="text-xs font-black uppercase text-black/40 tracking-wider">Location</div>
-                  <a
-                    href={SITE.mapLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-black hover:text-yellow-600 transition"
-                  >
-                    Hassan Basha
-                  </a>
-                </div>
-              </div>
-
-              <div className="my-8 h-px bg-black/[0.05]" />
-
-              {/* Social Media */}
-              <div>
-                <div className="text-xs font-black uppercase text-black/40 tracking-wider mb-4">
-                  Social Media
-                </div>
-
-                <div className="grid grid-cols-4 gap-3">
-                  {socialLinks.map((social) => {
-                    const Icon = social.icon;
-
-                    return (
-                      <a
-                        key={social.name}
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={social.name}
-                        title={social.name}
-                        className="h-11 w-11 rounded-2xl bg-white border border-black/10 text-black grid place-items-center hover:bg-yellow-500 hover:border-yellow-500 transition-all shadow-sm"
-                      >
-                        <Icon size={18} />
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="my-8 h-px bg-black/[0.05]" />
-
-              {/* Action Buttons */}
-              <div className="grid gap-3">
-                <a
-                  href={`mailto:${SITE.email}`}
-                  className="inline-flex items-center justify-center w-full rounded-full bg-black text-yellow-500 font-black uppercase tracking-widest text-xs py-4 hover:bg-yellow-500 hover:text-black transition-all shadow-xl shadow-black/5"
+        <div className="mt-10 md:mt-12 grid lg:grid-cols-3 gap-6 md:gap-8">
+          {/* Form */}
+          <div className="lg:col-span-2 lg:order-1">
+            <FadeUp delay={0.05}>
+              <div className="rounded-3xl border border-black/10 bg-white p-6 md:p-10">
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    alert("Message sent! (Demo)");
+                  }}
+                  className="grid md:grid-cols-2 gap-5 md:gap-6"
                 >
-                  Email us
-                </a>
+                  <div className="space-y-2">
+                    <label htmlFor="quote-name" className="text-sm font-bold text-black">Full name</label>
+                    <input
+                      id="quote-name"
+                      name="name"
+                      autoComplete="name"
+                      required
+                      className="w-full rounded-2xl bg-gray-50 border border-black/15 px-5 py-4 outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/30 transition text-black placeholder:text-black/35"
+                      placeholder="Your name"
+                    />
+                  </div>
 
+                  <div className="space-y-2">
+                    <label htmlFor="quote-email" className="text-sm font-bold text-black">Email address</label>
+                    <input
+                      id="quote-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      className="w-full rounded-2xl bg-gray-50 border border-black/15 px-5 py-4 outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/30 transition text-black placeholder:text-black/35"
+                      placeholder="you@email.com"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2 space-y-2">
+                    <label htmlFor="quote-details" className="text-sm font-bold text-black">Project details</label>
+                    <textarea
+                      id="quote-details"
+                      name="details"
+                      required
+                      rows={5}
+                      className="w-full rounded-2xl bg-gray-50 border border-black/15 px-5 py-4 outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/30 transition resize-none text-black placeholder:text-black/35"
+                      placeholder="What does your business do, and what would you like help with?"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                    <p className="text-xs text-black/55 max-w-xs">
+                      By submitting, you agree to be contacted by Deals Origin about your enquiry.
+                    </p>
+                    <button
+                      type="submit"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-yellow-500 text-black font-bold text-base px-7 py-4 hover:bg-black hover:text-yellow-500 transition-colors"
+                    >
+                      <Send size={18} aria-hidden />
+                      Request a Quote
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </FadeUp>
+          </div>
+
+          {/* Direct contact */}
+          <div className="lg:order-2">
+            <FadeUp delay={0.1}>
+              <div className="rounded-3xl bg-black text-white p-6 md:p-8">
+                <p className="text-sm font-bold text-yellow-400">Prefer WhatsApp?</p>
+                <p className="mt-2 text-white/75 text-sm leading-relaxed">
+                  Send us a message and we&rsquo;ll pick it up from there.
+                </p>
                 <a
                   href={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-full rounded-full bg-[#25D366] text-white font-black uppercase tracking-[0.18em] text-[10px] py-3 hover:opacity-90 transition-all shadow-xl shadow-green-500/10"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-black font-bold py-3.5 hover:opacity-90 transition-opacity"
                 >
-                  WhatsApp
+                  <Phone size={18} aria-hidden />
+                  WhatsApp +{SITE.whatsappNumber}
                 </a>
+
+                <div className="mt-8 space-y-5 text-sm">
+                  <div className="flex items-start gap-3">
+                    <Mail size={18} className="text-yellow-400 mt-0.5 shrink-0" aria-hidden />
+                    <div>
+                      <div className="text-white/55">Email</div>
+                      <a href={`mailto:${SITE.email}`} className="font-semibold text-white hover:text-yellow-400 break-all">
+                        {SITE.email}
+                      </a>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <MapPin size={18} className="text-yellow-400 mt-0.5 shrink-0" aria-hidden />
+                    <div>
+                      <div className="text-white/55">Office</div>
+                      <a
+                        href={SITE.mapLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-white hover:text-yellow-400"
+                      >
+                        {SITE.location}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-8 pt-6 border-t border-white/15">
+                  <div className="text-sm text-white/55 mb-3">Follow our work</div>
+                  <div className="flex flex-wrap gap-2">
+                    {socialLinks.map((social) => {
+                      const Icon = social.icon;
+                      return (
+                        <a
+                          key={social.name}
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={social.name}
+                          title={social.name}
+                          className="h-10 w-10 rounded-full border border-white/20 text-white grid place-items-center hover:bg-yellow-500 hover:border-yellow-500 hover:text-black transition-colors"
+                        >
+                          <Icon size={17} />
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
-            </div>
-          </FadeUp>
-
-          {/* Form Card */}
-          <FadeUp delay={0.1}>
-            <div className="lg:col-span-2 rounded-[2.5rem] border border-black/10 bg-white p-8 md:p-10 shadow-sm">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  alert("Message sent! (Demo)");
-                }}
-                className="grid md:grid-cols-2 gap-6"
-              >
-                <div className="space-y-2">
-                  <label className="text-xs font-black uppercase text-black tracking-widest">Full Name</label>
-                  <input
-                    required
-                    className="w-full rounded-2xl bg-gray-50 border border-black/10 px-5 py-4 outline-none focus:border-yellow-500 transition-colors text-black font-medium placeholder:text-black/20"
-                    placeholder="Your name"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-xs font-black uppercase text-black tracking-widest">Email Address</label>
-                  <input
-                    required
-                    type="email"
-                    className="w-full rounded-2xl bg-gray-50 border border-black/10 px-5 py-4 outline-none focus:border-yellow-500 transition-colors text-black font-medium placeholder:text-black/20"
-                    placeholder="you@email.com"
-                  />
-                </div>
-
-                <div className="md:col-span-2 space-y-2">
-                  <label className="text-xs font-black uppercase text-black tracking-widest">Your Project Details</label>
-                  <textarea
-                    required
-                    rows={5}
-                    className="w-full rounded-3xl bg-gray-50 border border-black/10 px-5 py-4 outline-none focus:border-yellow-500 transition-colors resize-none text-black font-medium placeholder:text-black/20"
-                    placeholder="Tell us about your brand goals..."
-                  />
-                </div>
-
-                <div className="md:col-span-2 flex items-center justify-between gap-6 flex-wrap pt-4">
-                  <p className="text-[10px] text-black/40 font-bold uppercase tracking-tighter max-w-[250px]">
-                    By submitting, you agree to be contacted by Deals Origin for professional inquiry.
-                  </p>
-
-                  <button
-                    type="submit"
-                    className="inline-flex items-center gap-2 rounded-full bg-yellow-500 text-black font-black uppercase tracking-[0.12em] text-[10px] px-7 py-4 hover:bg-black hover:text-yellow-500 transition-all shadow-2xl shadow-yellow-500/20 group"
-                  >
-                    <Send size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                    Send Message
-                  </button>
-                </div>
-              </form>
-            </div>
-          </FadeUp>
+            </FadeUp>
+          </div>
         </div>
       </div>
     </section>

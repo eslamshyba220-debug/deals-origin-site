@@ -95,7 +95,7 @@ export default function Footer() {
               <span className="text-yellow-500">ORIGIN</span>
             </div>
             <p className="text-black/60 text-sm md:text-base max-w-sm leading-relaxed mb-8">
-              Transforming brands through cinematic content and strategic digital growth. Based in the future of marketing.
+              A strategy-first marketing agency in Alexandria, Egypt. Campaigns, content, and websites for growing businesses.
             </p>
             
             <div className="mb-8">
@@ -141,10 +141,10 @@ export default function Footer() {
           <div>
             <h4 className="text-black font-bold uppercase text-xs tracking-[0.2em] mb-6">Navigation</h4>
             <ul className="space-y-4">
-              {['Home', 'About', 'Services', 'Work', 'Contact'].map((item) => (
+              {['Home', 'Services', 'Work', 'About', 'Contact'].map((item) => (
                 <li key={item}>
                   <Link 
-                    href={`#${item.toLowerCase()}`} 
+                    href={item === "Home" ? "/" : `/#${item.toLowerCase()}`} 
                     className="text-black/50 hover:text-black text-sm transition-colors flex items-center group"
                   >
                     {item}
@@ -178,7 +178,7 @@ export default function Footer() {
                   href="tel:+201010701150"
                   className="inline-block w-full text-center bg-yellow-500 text-black px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-black hover:text-white transition-all shadow-sm"
                 >
-                  Book a Call
+                  Call Us
                 </a>
               </div>
             </div>

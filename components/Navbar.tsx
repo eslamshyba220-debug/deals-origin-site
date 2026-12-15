@@ -1,20 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { SITE } from "@/config/site";
 import Link from "next/link";
-import { Menu, X, Instagram, Send } from "lucide-react";
+import { Menu, X, Instagram, MessageCircle } from "lucide-react";
+import { SITE } from "@/config/site";
 
+// Root-relative hashes so the links also work from service and case-study pages.
 const navLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Work", href: "#work" },
-  { name: "Partners", href: "#partners" },
-  { name: "Contact", href: "#contact" },
+  { name: "Services", href: "/#services" },
+  { name: "Work", href: "/#work" },
+  { name: "Clients", href: "/#partners" },
+  { name: "About", href: "/#about" },
+  { name: "Contact", href: "/#contact" },
 ];
+
+const QUOTE_HREF = SITE.quoteHref;
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,145 +24,126 @@ export default function Navbar() {
     SITE.whatsappMessage
   )}`;
 
+  // Lock page scroll while the mobile menu is open; close on Escape.
+  useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen]);
+
   return (
     <>
-      <motion.header
-        initial={{ y: -12, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="fixed top-0 left-0 right-0 z-[100] bg-white/80 backdrop-blur-md border-b border-black/5"
-      >
-        <div className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
-          
-          {/* 🐙 Brand Identity */}
-          <Link
-            href="/"
-            className="flex items-center select-none cursor-pointer relative z-[110]"
-          >
-            {/* التعديل الجوهري هنا: إضافة width: auto في الـ style لمنع الـ browser warning */}
+      <header className="fixed top-0 left-0 right-0 z-[100] bg-white/90 backdrop-blur-md border-b border-black/[0.06]">
+        <div className="mx-auto max-w-6xl px-5 md:px-6 h-16 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="Deals Origin home">
             <Image
               src="/mylogo.png"
-              alt="Deals Origin Logo"
-              width={160} 
-              height={40}  
-              className="h-10 w-auto object-contain"
-              style={{ width: "auto", height: "40px" }} 
+              alt=""
+              width={301}
+              height={268}
+              className="h-8 w-auto"
+              style={{ width: "auto", height: "32px" }}
               priority
             />
+            <span className="hidden sm:inline text-[15px] font-black tracking-tight uppercase">
+              Deals <span className="text-yellow-500">Origin</span>
+            </span>
           </Link>
 
-          {/* 🔗 Navigation Links - Desktop */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav aria-label="Main" className="hidden md:flex items-center gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-[10px] font-black uppercase tracking-[0.2em] text-black/50 hover:text-yellow-500 transition-colors relative group"
+                className="text-sm font-semibold text-black/70 hover:text-black transition-colors"
               >
                 {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-yellow-500 transition-all duration-300 group-hover:w-full" />
               </Link>
             ))}
           </nav>
 
-          {/* 📞 Actions & Mobile Trigger */}
-          <div className="flex items-center gap-2 md:gap-4">
-            <div className="hidden sm:flex items-center gap-2">
-              <a
-                href={`mailto:${SITE.email}`}
-                className="px-5 py-2.5 rounded-full border border-black/10 text-black/80 hover:bg-black/5 transition text-[10px] font-black uppercase tracking-widest"
-              >
-                Email
-              </a>
-            </div>
-
+          <div className="flex items-center gap-2">
             <a
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden xs:flex px-5 py-2.5 rounded-full bg-yellow-500 text-black font-black hover:scale-105 transition-all text-[10px] uppercase tracking-widest shadow-sm"
+              className="hidden lg:inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-black/15 text-sm font-semibold text-black hover:border-black transition-colors"
             >
+              <MessageCircle size={16} aria-hidden />
               WhatsApp
             </a>
-
-            {/* 🍔 Mobile Toggle Button */}
-            <button 
-              onClick={() => setIsOpen(!isOpen)}
-              className="relative z-[110] md:hidden p-2 text-black hover:bg-black/5 rounded-lg transition-colors"
-              aria-label="Toggle Menu"
+            <Link
+              href={QUOTE_HREF}
+              className="inline-flex items-center px-4 md:px-5 py-2.5 rounded-full bg-yellow-500 text-black text-sm font-bold hover:bg-black hover:text-yellow-500 transition-colors whitespace-nowrap"
+            >
+              Request a Quote
+            </Link>
+            <button
+              type="button"
+              onClick={() => setIsOpen((v) => !v)}
+              className="md:hidden p-2 -mr-2 text-black rounded-lg hover:bg-black/5"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
-      {/* 📱 Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-0 z-[105] bg-white md:hidden flex flex-col items-center justify-center p-8"
-          >
-            {/* Background Accent */}
-            <div className="absolute top-0 right-0 w-full h-full opacity-5 pointer-events-none">
-              <div className="absolute top-[10%] right-[-10%] w-[300px] h-[300px] bg-yellow-500 rounded-full blur-[120px]" />
+      {isOpen && (
+        <div
+          id="mobile-menu"
+          className="fixed inset-x-0 top-16 bottom-0 z-[99] bg-white md:hidden overflow-y-auto"
+        >
+          <nav aria-label="Mobile" className="px-6 pt-6 pb-32 flex flex-col">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="py-4 border-b border-black/[0.06] text-2xl font-black tracking-tight text-black"
+              >
+                {link.name}
+              </Link>
+            ))}
+            <div className="mt-8 grid gap-3">
+              <Link
+                href={QUOTE_HREF}
+                onClick={() => setIsOpen(false)}
+                className="inline-flex justify-center rounded-full bg-yellow-500 text-black font-bold py-4"
+              >
+                Request a Quote
+              </Link>
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex justify-center items-center gap-2 rounded-full border border-black/15 text-black font-semibold py-4"
+              >
+                <MessageCircle size={18} aria-hidden />
+                WhatsApp us
+              </a>
+              <a
+                href="https://www.instagram.com/deals__origin/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex justify-center items-center gap-2 text-black/60 font-semibold py-3"
+              >
+                <Instagram size={18} aria-hidden />
+                @deals__origin
+              </a>
             </div>
-
-            <nav className="flex flex-col items-center gap-6 relative z-10">
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <Link
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className="text-4xl font-black uppercase tracking-tighter text-black hover:text-yellow-500 transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                </motion.div>
-              ))}
-            </nav>
-
-            {/* Mobile Footer Info */}
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-              className="absolute bottom-12 flex flex-col items-center gap-6 w-full"
-            >
-              <div className="h-[1px] w-20 bg-black/10" />
-
-              <div className="flex gap-8">
-                <Link
-                  href="https://instagram.com/deals__origin"
-                  className="text-black/40 hover:text-yellow-500 transition-colors"
-                >
-                  <Instagram size={24} />
-                </Link>
-
-                <a
-                  href={whatsappLink}
-                  className="text-black/40 hover:text-yellow-500 transition-colors"
-                >
-                  <Send size={24} />
-                </a>
-              </div>
-
-              <p className="text-[10px] text-black/20 uppercase tracking-[0.4em] font-bold">
-                Deals Origin Universe
-              </p>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </nav>
+        </div>
+      )}
     </>
   );
 }
