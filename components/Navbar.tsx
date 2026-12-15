@@ -5,11 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X, Instagram, MessageCircle } from "lucide-react";
 import { SITE } from "@/config/site";
+import { useActiveSection, sectionOf } from "@/components/useActiveSection";
 
 // Root-relative hashes so the links also work from service and case-study pages.
+// Same order as the sections on the homepage.
 const navLinks = [
-  { name: "Services", href: "/#services" },
   { name: "Work", href: "/#work" },
+  { name: "Services", href: "/#services" },
   { name: "Clients", href: "/#partners" },
   { name: "About", href: "/#about" },
   { name: "Contact", href: "/#contact" },
@@ -19,6 +21,7 @@ const QUOTE_HREF = SITE.quoteHref;
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const active = useActiveSection();
 
   const whatsappLink = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
     SITE.whatsappMessage
@@ -56,16 +59,28 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <nav aria-label="Main" className="hidden md:flex items-center gap-7">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-sm font-semibold text-black/70 hover:text-black transition-colors"
-              >
-                {link.name}
-              </Link>
-            ))}
+          <nav aria-label="Main" className="hidden md:flex items-center gap-1 lg:gap-2">
+            {navLinks.map((link) => {
+              const isActive = active === sectionOf(link.href);
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative px-3 py-3 text-sm font-semibold transition-colors ${
+                    isActive ? "text-black" : "text-black/60 hover:text-black"
+                  }`}
+                >
+                  {link.name}
+                  <span
+                    aria-hidden
+                    className={`absolute left-3 right-3 bottom-1.5 h-0.5 rounded-full bg-yellow-500 transition-transform origin-left ${
+                      isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -80,14 +95,14 @@ export default function Navbar() {
             </a>
             <Link
               href={QUOTE_HREF}
-              className="inline-flex items-center px-4 md:px-5 py-2.5 rounded-full bg-yellow-500 text-black text-sm font-bold hover:bg-black hover:text-yellow-500 transition-colors whitespace-nowrap"
+              className="inline-flex min-h-11 items-center px-4 md:px-5 py-2.5 rounded-full bg-yellow-500 text-black text-sm font-bold hover:bg-black hover:text-yellow-500 transition-colors whitespace-nowrap"
             >
               Request a Quote
             </Link>
             <button
               type="button"
               onClick={() => setIsOpen((v) => !v)}
-              className="md:hidden p-2 -mr-2 text-black rounded-lg hover:bg-black/5"
+              className="md:hidden inline-flex h-11 w-11 items-center justify-center -mr-2 text-black rounded-lg hover:bg-black/5"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
@@ -104,16 +119,21 @@ export default function Navbar() {
           className="fixed inset-x-0 top-16 bottom-0 z-[99] bg-white md:hidden overflow-y-auto"
         >
           <nav aria-label="Mobile" className="px-6 pt-6 pb-32 flex flex-col">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="py-4 border-b border-black/[0.06] text-2xl font-black tracking-tight text-black"
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = active === sectionOf(link.href);
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  aria-current={isActive ? "location" : undefined}
+                  className="flex items-center justify-between py-4 border-b border-black/[0.06] text-2xl font-black tracking-tight text-black"
+                >
+                  {link.name}
+                  {isActive && <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-yellow-500" />}
+                </Link>
+              );
+            })}
             <div className="mt-8 grid gap-3">
               <Link
                 href={QUOTE_HREF}

@@ -48,19 +48,6 @@ section[id] {
   scroll-margin-top: 72px;
 }
 
-/* Restrained entrance motion for the hero */
-@keyframes hero-fade-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-.hero-fade {
-  animation: hero-fade-in 0.7s ease-out both;
-}
-.hero-fade-delay {
-  animation-delay: 0.15s;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-fade { animation: none; }
 }

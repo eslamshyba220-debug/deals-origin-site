@@ -13,12 +13,12 @@ const Contact = dynamic(() => import("@/components/sections/Contact"), { ssr: tr
 export const metadata: Metadata = {
   title: { absolute: "Deals Origin — Marketing & Websites in Alexandria, Egypt" },
   description:
-    "Strategy-first marketing agency in Alexandria, Egypt. We plan and run campaigns, create content, and build websites that help businesses attract customers and generate enquiries.",
+    "Strategy-first marketing agency in Alexandria, Egypt. We plan campaigns, create content, and build websites that help businesses attract customers and generate enquiries.",
 };
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-black selection:bg-yellow-400 selection:text-black overflow-x-hidden pb-24 md:pb-0">
+    <div className="min-h-screen bg-white text-black selection:bg-yellow-400 selection:text-black overflow-x-hidden pb-24 md:pb-0">
       <Navbar />
       <Hero />
       <Work />
@@ -27,6 +27,6 @@ export default function Home() {
       <About />
       <Contact />
       <Footer />
-    </main>
+    </div>
   );
 }
