@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Deals Origin website
+
+The public bilingual website for Deals Origin, an Alexandria-based marketing and web development agency.
 
 ## Getting Started
 
@@ -33,4 +35,10 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Check out the Next.js deployment documentation for more details.
+
+## Release dependencies
+
+- The Cleaning Business Profit Tracker workbook is not in the repository. Its preview, contents, and software requirements must be checked against the actual file before publishing.
+- Shop checkout and digital delivery are intentionally disabled pending a confirmed payment provider and reviewed customer terms.
+- The agency enquiry form prepares a message in the visitor's email app; it does not submit enquiries to a server.

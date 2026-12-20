@@ -14,11 +14,11 @@ import "swiper/css/free-mode";
 import "swiper/css/autoplay";
 
 /*
- * Selected projects. Scope and summaries are taken from the existing case
- * studies in app/partners/*. No measured results are shown: the agency has
- * not supplied an approved source and date range for any metric yet.
+ * Featured projects. Scope and summaries come from the existing case studies
+ * in app/partners/*. No measured results are shown: the agency has not supplied
+ * an approved source and date range for any metric yet.
  */
-const selectedProjects = [
+const featured = [
   {
     client: "Dofdaa Pharmacy",
     category: "Marketing",
@@ -42,14 +42,72 @@ const selectedProjects = [
     imgAlt: "Healegend Center website homepage designed and built by Deals Origin",
     imgClass: "object-cover object-top",
     primary: { label: "Read the case study", href: "/partners/healegend-medical" },
-    // TODO(approval): confirm healegend.com is the site Deals Origin built.
-    // The repo previously linked healegendcd.vercel.app, which now returns 404.
-    live: { label: "healegend.com", href: "https://healegend.com" },
   },
 ];
 
-// Existing campaign creative (same files as the social media gallery).
-const creative = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `/work/${n}.jpg`);
+/*
+ * Portfolio grid: one tile per client, across industries and formats.
+ * Deliverables are taken from each client's case study or the service page
+ * the image already appears on.
+ */
+const portfolio = [
+  {
+    client: "Farshaa",
+    industry: "Bed linen brand",
+    delivered: "Product shoot & social content",
+    img: "/home/stack/farshaa.jpg",
+    href: "/partners/forsha-academy",
+  },
+  {
+    client: "Ghareeb Lighting",
+    industry: "Lighting & home decor",
+    delivered: "Campaign creative",
+    img: "/home/stack/ghareeb.jpg",
+    href: "/partners/ghareeb-lighting",
+  },
+  {
+    client: "EISNO Mesotherapy Workshop",
+    industry: "Medical training event",
+    delivered: "Event photography & coverage",
+    img: "/home/work/eisno-workshop.jpg",
+    href: "/services/event-production-coverage",
+  },
+  {
+    client: "Stylo Stationery",
+    industry: "Retail & stationery",
+    delivered: "Seasonal campaign post",
+    img: "/home/stack/stylo.jpg",
+    href: "/partners/stylo-stationary",
+  },
+  {
+    client: "Dr. Gamal ElSawah",
+    industry: "Primary care consultant",
+    delivered: "Awareness campaign creative",
+    img: "/home/work/gamal-elsawah.jpg",
+    href: "/partners/dr-gamal-alsawah",
+  },
+  {
+    client: "EndoEgypt 2025",
+    industry: "International medical congress",
+    delivered: "Event photography & coverage",
+    img: "/home/work/endoegypt-congress.jpg",
+    href: "/services/event-production-coverage",
+  },
+  {
+    client: "Royal Pets",
+    industry: "Pet care",
+    delivered: "Product campaign creative",
+    img: "/home/work/royal-pets.jpg",
+    href: "/partners/royal-pets",
+  },
+  {
+    client: "El Maliwany Home Decor",
+    industry: "Home decor retail",
+    delivered: "Outdoor advertising",
+    img: "/home/stack/elmaliwany-outdoor.jpg",
+    href: "/services/outdoor-advertising",
+  },
+];
 
 const facebookReels = [
   "25756029324096359",
@@ -76,7 +134,7 @@ export default function Work() {
               Selected work
             </p>
             <h2 className="mt-3 text-3xl md:text-5xl font-black tracking-tight text-black max-w-2xl">
-              Campaigns and websites for real Alexandria businesses
+              Campaigns, content and websites for real businesses
             </h2>
           </div>
           <Link
@@ -88,7 +146,7 @@ export default function Work() {
         </div>
 
         <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-          {selectedProjects.map((p) => (
+          {featured.map((p) => (
             <article
               key={p.client}
               className="group flex flex-col rounded-3xl border border-black/10 bg-white overflow-hidden"
@@ -122,69 +180,54 @@ export default function Work() {
                 <div className="mt-auto pt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <Link
                     href={p.primary.href}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-black hover:text-yellow-700"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-black hover:text-yellow-700"
                   >
                     {p.primary.label}
                     <ArrowUpRight size={16} aria-hidden />
                   </Link>
-                  {p.live && (
-                    <a
-                      href={p.live.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-black/60 hover:text-black"
-                    >
-                      Visit {p.live.label}
-                      <ArrowUpRight size={16} aria-hidden />
-                    </a>
-                  )}
                 </div>
               </div>
             </article>
           ))}
         </div>
+
+        {/* Portfolio grid: one tile per client */}
+        <div className="mt-16 md:mt-20 mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+          <h3 className="text-xl md:text-2xl font-black tracking-tight text-black">More from our portfolio</h3>
+          <p className="text-sm text-black/55">Campaign creative, shoots, events and outdoor</p>
+        </div>
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-x-6 md:gap-y-10">
+          {portfolio.map((p) => (
+            <li key={p.client}>
+              <Link href={p.href} className="group block">
+                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-black/[0.06] bg-gray-100">
+                  <Image
+                    src={p.img}
+                    alt={`${p.client}: ${p.delivered.toLowerCase()} by Deals Origin`}
+                    fill
+                    sizes="(max-width: 1024px) 46vw, 264px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <p className="mt-3 text-[15px] md:text-base font-bold leading-snug text-black group-hover:text-yellow-700">
+                  {p.client}
+                </p>
+                <p className="mt-0.5 text-[13px] md:text-sm text-black/70 leading-snug">{p.delivered}</p>
+                <p className="mt-0.5 text-xs text-black/45">{p.industry}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      {/* Existing portfolio: campaign creative and production reels */}
-      <div className="mt-20 md:mt-24">
+      {/* Existing reels: Facebook embeds of media production work */}
+      <div className="mt-16 md:mt-20">
         <div className="mx-auto max-w-6xl px-5 md:px-6 mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-          <h3 className="text-xl md:text-2xl font-black tracking-tight text-black whitespace-nowrap">Campaign creative</h3>
+          <h3 className="text-xl md:text-2xl font-black tracking-tight text-black">Reels we produced</h3>
           <Link
-            href="/services/social-media-management"
-            className="text-sm font-semibold text-black/60 hover:text-black shrink-0"
+            href="/services/media-production"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-black/60 hover:text-black shrink-0"
           >
-            More in Social Media →
-          </Link>
-        </div>
-        <Swiper
-          slidesPerView={1.6}
-          spaceBetween={12}
-          freeMode
-          loop
-          speed={7000}
-          autoplay={reduceMotion ? false : { delay: 0, disableOnInteraction: false, pauseOnMouseEnter: true }}
-          breakpoints={{ 640: { slidesPerView: 3.2, spaceBetween: 16 }, 1024: { slidesPerView: 5.2, spaceBetween: 20 } }}
-          modules={[Autoplay, FreeMode]}
-          className="work-marquee"
-        >
-          {creative.map((src, i) => (
-            <SwiperSlide key={src}>
-              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-black/[0.06] bg-gray-100">
-                <Image
-                  src={src}
-                  alt={`Client campaign creative ${i + 1} by Deals Origin`}
-                  fill
-                  sizes="(max-width: 640px) 60vw, (max-width: 1024px) 30vw, 20vw"
-                  className="object-cover"
-                />
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-
-        <div className="mx-auto max-w-6xl px-5 md:px-6 mt-14 mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-          <h3 className="text-xl md:text-2xl font-black tracking-tight text-black whitespace-nowrap">Media production reels</h3>
-          <Link href="/services/media-production" className="text-sm font-semibold text-black/60 hover:text-black shrink-0">
             More in Media Production →
           </Link>
         </div>
@@ -194,7 +237,7 @@ export default function Work() {
           freeMode
           loop
           speed={8000}
-          autoplay={reduceMotion ? false : { delay: 0, disableOnInteraction: false, reverseDirection: true, pauseOnMouseEnter: true }}
+          autoplay={reduceMotion !== false ? false : { delay: 0, disableOnInteraction: false, pauseOnMouseEnter: true }}
           breakpoints={{ 640: { slidesPerView: 4.2, spaceBetween: 16 }, 1024: { slidesPerView: 6.2, spaceBetween: 20 } }}
           modules={[Autoplay, FreeMode]}
           className="work-marquee"
@@ -206,7 +249,7 @@ export default function Work() {
                   src={url}
                   title={`Deals Origin production reel ${i + 1}`}
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full pointer-events-none group-hover:pointer-events-auto"
+              className="absolute inset-0 w-full h-full"
                   style={{ border: "none", overflow: "hidden" }}
                   scrolling="no"
                   allowFullScreen

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { 
   Instagram,
@@ -13,8 +14,12 @@ import {
   Palette,
   Pin,
   Mail,
-  type LucideIcon // استيراد النوع لضمان التوافق
 } from "lucide-react";
+
+type BeforeInstallPromptEvent = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+};
 
 // تعريف أيقونة تيك توك كـ Component منفصل
 const TikTokIcon = ({ size }: { size: number }) => (
@@ -33,24 +38,29 @@ const TikTokIcon = ({ size }: { size: number }) => (
 );
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isArabic = pathname === "/ar" || pathname.startsWith("/ar/");
   const currentYear = new Date().getFullYear();
   
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-  const [isIOS, setIsIOS] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [isIOS] = useState(() => typeof navigator !== "undefined" && /iPhone|iPad|iPod/.test(navigator.userAgent));
 
   useEffect(() => {
-    const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent);
-    setIsIOS(isApple);
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-    });
+    const onBeforeInstallPrompt = (event: Event) => {
+      const installEvent = event as BeforeInstallPromptEvent;
+      if (typeof installEvent.prompt !== "function" || !installEvent.userChoice) return;
+      event.preventDefault();
+      setDeferredPrompt(installEvent);
+    };
+    window.addEventListener("beforeinstallprompt", onBeforeInstallPrompt);
+    return () => window.removeEventListener("beforeinstallprompt", onBeforeInstallPrompt);
   }, []);
 
   const handleInstallClick = async () => {
     if (isIOS) {
-      alert("To install the app on iPhone:\n1. Tap the Share button (bottom of browser) 📲\n2. Select 'Add to Home Screen'");
+      alert(isArabic
+        ? "لتثبيت التطبيق على iPhone:\n1. اضغط على زر المشاركة في المتصفح.\n2. اختر «إضافة إلى الشاشة الرئيسية»."
+        : "To install the app on iPhone:\n1. Tap the Share button (bottom of browser).\n2. Select 'Add to Home Screen'.");
       return;
     }
 
@@ -59,9 +69,29 @@ export default function Footer() {
       const { outcome } = await deferredPrompt.userChoice;
       if (outcome === "accepted") setDeferredPrompt(null);
     } else {
-      alert("App is already installed or your browser doesn't support direct installation.");
+      alert(isArabic
+        ? "التطبيق مثبت بالفعل أو أن متصفحك لا يدعم التثبيت المباشر."
+        : "App is already installed or your browser doesn't support direct installation.");
     }
   };
+
+  const navigationLinks = isArabic
+    ? [
+        { name: "الرئيسية", href: "/ar" },
+        { name: "الخدمات", href: "/ar#services" },
+        { name: "أعمالنا", href: "/ar#work" },
+        { name: "من نحن", href: "/ar#about" },
+        { name: "المتجر", href: "/ar/shop" },
+        { name: "تواصل معنا", href: "/ar#contact" },
+      ]
+    : [
+        { name: "Home", href: "/" },
+        { name: "Services", href: "/#services" },
+        { name: "Work", href: "/#work" },
+        { name: "About", href: "/#about" },
+        { name: "Shop", href: "/shop" },
+        { name: "Contact", href: "/#contact" },
+      ];
 
   // مصفوفة التواصل الاجتماعي مع تحديد الأنواع بدقة
   const socialLinks = [
@@ -95,7 +125,9 @@ export default function Footer() {
               <span className="text-yellow-500">ORIGIN</span>
             </div>
             <p className="text-black/60 text-sm md:text-base max-w-sm leading-relaxed mb-8">
-              A strategy-first marketing agency in Alexandria, Egypt. Campaigns, content, and websites for growing businesses.
+              {isArabic
+                ? "وكالة تسويق تعتمد على الاستراتيجية في الإسكندرية، مصر. نخطط الحملات وننتج المحتوى ونصمم المواقع للأعمال النامية."
+                : "A strategy-first marketing agency in Alexandria, Egypt. Campaigns, content, and websites for growing businesses."}
             </p>
             
             <div className="mb-8">
@@ -111,7 +143,7 @@ export default function Footer() {
                     Deals Origin App
                   </span>
                   <span className="text-sm font-black uppercase tracking-tight leading-none">
-                    INSTALL APP NOW
+                    {isArabic ? "تثبيت التطبيق" : "INSTALL APP NOW"}
                   </span>
                 </div>
               </button>
@@ -139,16 +171,16 @@ export default function Footer() {
 
           {/* العمود الثاني: الروابط */}
           <div>
-            <h4 className="text-black font-bold uppercase text-xs tracking-[0.2em] mb-6">Navigation</h4>
+            <h4 className="text-black font-bold uppercase text-xs tracking-[0.2em] mb-6">{isArabic ? "التنقل" : "Navigation"}</h4>
             <ul className="space-y-4">
-              {['Home', 'Services', 'Work', 'About', 'Contact'].map((item) => (
-                <li key={item}>
-                  <Link 
-                    href={item === "Home" ? "/" : `/#${item.toLowerCase()}`} 
+              {navigationLinks.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
                     className="text-black/50 hover:text-black text-sm transition-colors flex items-center group"
                   >
-                    {item}
-                    <ArrowUpRight size={12} className="ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    {item.name}
+                    <ArrowUpRight size={12} className={`${isArabic ? "mr-1" : "ml-1"} opacity-0 group-hover:opacity-100 transition-opacity`} />
                   </Link>
                 </li>
               ))}
@@ -157,7 +189,7 @@ export default function Footer() {
 
           {/* العمود الثالث: بيانات التواصل */}
           <div>
-            <h4 className="text-black font-bold uppercase text-xs tracking-[0.2em] mb-6">Contact Info</h4>
+            <h4 className="text-black font-bold uppercase text-xs tracking-[0.2em] mb-6">{isArabic ? "بيانات التواصل" : "Contact Info"}</h4>
             <div className="space-y-5">
               <a href="tel:+201010701150" className="flex items-center gap-3 text-black/50 hover:text-black transition-colors group">
                 <div className="w-8 h-8 rounded-lg bg-black/5 flex items-center justify-center group-hover:bg-yellow-500/10 transition-colors">
@@ -178,7 +210,7 @@ export default function Footer() {
                   href="tel:+201010701150"
                   className="inline-block w-full text-center bg-yellow-500 text-black px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-black hover:text-white transition-all shadow-sm"
                 >
-                  Call Us
+                  {isArabic ? "اتصل بنا (Call Us)" : "Call Us"}
                 </a>
               </div>
             </div>
