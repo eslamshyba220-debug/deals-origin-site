@@ -12,9 +12,9 @@ const PARTNER = {
   services: ["Social media setup", "Content strategy", "Media production", "Monthly management", "Copywriting", "Sponsored ads"],
   logo: "/brands/6.jpg",
   heroImage: "/partners/gamal-sawah-cover.jpg",
-  overview: "No online presence and zero digital visibility.",
+  overview: "Educational, authority-focused content for a primary care consultant.",
   work: ["Built a strong personal brand through educational and authority-based content."],
-  results: ["Established online presence", "Increased engagement", "Generated patient inquiries"]
+  results: ["No verified performance metrics were supplied. This case study focuses on the work delivered."]
 };
 
 function AnimatedArrowCircle() {
@@ -102,7 +102,7 @@ export default function PartnerPage() {
           <div className="lg:col-span-8 space-y-32">
             
             <section className="space-y-8">
-              <h2 className="text-sm font-black uppercase tracking-[0.4em] text-black/40">Challenge</h2>
+              <h2 className="text-sm font-black uppercase tracking-[0.4em] text-black/40">Project focus</h2>
               <p className="text-black text-3xl md:text-6xl font-black leading-tight uppercase">
                 {PARTNER.overview}
               </p>
@@ -142,7 +142,7 @@ export default function PartnerPage() {
 
           <aside className="lg:col-span-4 space-y-16">
             <div className="bg-yellow-500 p-12 rounded-[4rem] text-black shadow-2xl">
-              <h2 className="text-3xl font-black uppercase mb-10 tracking-tighter">Impact</h2>
+              <h2 className="text-3xl font-black uppercase mb-10 tracking-tighter">Outcome reporting</h2>
               <ul className="space-y-8">
                 {PARTNER.results.map((r, i) => (
                   <li key={i} className="flex flex-col gap-2 border-b border-black/10 pb-6">

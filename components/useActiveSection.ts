@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
  */
 export function useActiveSection(): string | null {
   const pathname = usePathname();
-  const onHome = pathname === "/";
+  const onHome = pathname === "/" || pathname === "/ar";
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
@@ -49,10 +49,13 @@ export function useActiveSection(): string | null {
   }, [onHome]);
 
   if (onHome) return active;
-  if (pathname.startsWith("/services")) return "services";
+  if (pathname.startsWith("/services") || pathname.startsWith("/ar/services")) return "services";
   if (pathname.startsWith("/partners")) return "partners";
   return null;
 }
 
-/** "/#work" -> "work" */
-export const sectionOf = (href: string) => (href.startsWith("/#") ? href.slice(2) : null);
+/** "/#work" or "/ar/#work" -> "work" */
+export const sectionOf = (href: string) => {
+  const hashIndex = href.indexOf("#");
+  return hashIndex === -1 ? null : href.slice(hashIndex + 1);
+};

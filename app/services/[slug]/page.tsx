@@ -2,12 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion"; 
 
 import Navbar from "@/components/Navbar"; 
 import Footer from "@/components/Footer";
-
-const WHATSAPP_NUMBER = "201010701150";
 
 const MEDIA_VIDEOS = [
   "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F900597372667371%2F&show_text=false&width=267&t=0",
@@ -36,12 +35,25 @@ const MEDIA_VIDEOS = [
 ];
 
 const WEB_PROJECTS = [
-  { title: "Healegend CD", url: "https://healegendcd.vercel.app/", img: "web-1.jpg" },
-  { title: "Almajd Physical Therapy", url: "https://www.almajdphysicaltherapy.com/", img: "web-2.jpg" },
-  { title: "Jamal Clinic", url: "https://jamal-clinic-six.vercel.app/", img: "web-3.jpg" },
+  { title: "Healegend Center", href: "/partners/healegend-medical", img: "web-1.jpg" },
+  { title: "Almajd Physical Therapy", img: "web-2.jpg" },
+  { title: "Jamal Clinic", img: "web-3.jpg" },
 ];
 
-const services: Record<string, any> = {
+type WebProject = (typeof WEB_PROJECTS)[number];
+type ServiceData = {
+  title: string;
+  subtitle: string;
+  paragraph: string;
+  points: string[];
+  outcomes: string[];
+  gallery?: string[];
+  videos?: string[];
+  webProjects?: WebProject[];
+  noGallery?: boolean;
+};
+
+const services: Record<string, ServiceData> = {
   "social-media-management": {
     title: "Social Media Management",
     subtitle: "We turn your social media into a consistent growth engine for your brand.",
@@ -108,7 +120,17 @@ const services: Record<string, any> = {
   }
 };
 
-function SmallBtn({ href, children, variant = "ghost", external }: any) {
+function SmallBtn({
+  href,
+  children,
+  variant = "ghost",
+  external = false,
+}: {
+  href: string;
+  children: React.ReactNode;
+  variant?: "ghost" | "yellow";
+  external?: boolean;
+}) {
   const base = "inline-flex items-center justify-center rounded-full px-8 py-4 text-xs font-black uppercase tracking-widest transition-all";
   const styles = variant === "yellow" 
     ? "bg-yellow-500 text-black hover:bg-black hover:text-yellow-500 shadow-xl shadow-yellow-500/20" 
@@ -139,7 +161,10 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
     );
   }
 
-  const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=Hi, I'm interested in ${data.title}`;
+  const quoteHref = `/?service=${encodeURIComponent(slug || data.title)}#contact`;
+  const whatsappLink = `https://wa.me/201010701150?text=${encodeURIComponent(
+    `Hello Deals Origin, I want to inquire about ${data.title}.`
+  )}`;
 
   return (
     <div className="bg-white text-black selection:bg-yellow-400 selection:text-black">
@@ -162,8 +187,9 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
                 <p className="text-xl md:text-2xl text-black/60 max-w-2xl font-medium leading-relaxed">
                   {data.subtitle}
                 </p>
-                <div className="flex-shrink-0">
-                  <SmallBtn href={whatsappLink} external variant="yellow">Start Project</SmallBtn>
+                <div className="flex flex-wrap gap-3 flex-shrink-0">
+                  <SmallBtn href={quoteHref} variant="yellow">Request a Quote</SmallBtn>
+                  <SmallBtn href={whatsappLink} external>WhatsApp us</SmallBtn>
                 </div>
               </div>
             </motion.div>
@@ -181,7 +207,7 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
                 <div className="bg-gray-50 border border-black/[0.08] p-8 md:p-10 rounded-[2.5rem] shadow-sm">
                     <h3 className="text-xs font-black uppercase text-yellow-600 mb-8 tracking-widest">Growth Outcomes</h3>
                     <div className="grid sm:grid-cols-2 gap-4">
-                      {data.outcomes.map((o: string) => (
+                      {data.outcomes.map((o) => (
                         <div key={o} className="flex items-center gap-4 text-black font-bold bg-white p-5 rounded-2xl border border-black/[0.05] shadow-sm hover:shadow-md transition-all">
                           <span className="flex-shrink-0 w-6 h-6 rounded-full bg-yellow-500 text-black text-[10px] flex items-center justify-center">✓</span> 
                           {o}
@@ -194,7 +220,7 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
              <aside className="bg-black text-white p-10 rounded-[2.5rem] h-fit lg:sticky lg:top-28 shadow-2xl shadow-black/10">
                 <h3 className="text-xl font-black uppercase mb-8 tracking-tighter text-yellow-500">Service Scope</h3>
                 <ul className="space-y-5">
-                  {data.points.map((p: string) => (
+                  {data.points.map((p) => (
                     <li key={p} className="flex gap-4 items-start font-bold border-b border-white/10 pb-4 last:border-0">
                       <span className="text-yellow-500">→</span> {p}
                     </li>
@@ -216,9 +242,8 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
 
               {data.webProjects ? (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                    {data.webProjects.map((project: any, index: number) => (
-                      <motion.div key={index} className="group">
-                        <a href={project.url} target="_blank" rel="noreferrer" className="block">
+                    {data.webProjects.map((project) => (
+                      <motion.div key={project.title} className="group">
                           <div className="bg-black h-10 rounded-t-[1.5rem] flex items-center px-6 gap-3 border border-black/10">
                             <div className="flex gap-2">
                               <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
@@ -227,16 +252,26 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
                             </div>
                           </div>
                           <div className="relative overflow-hidden border-x border-b border-black/10 rounded-b-[1.5rem] aspect-video shadow-2xl group-hover:border-yellow-500 transition-all duration-500">
-                            <img src={`/services/website-development/${project.img}`} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                            <Image
+                              src={`/services/website-development/${project.img}`}
+                              alt={`Website screenshot: ${project.title}`}
+                              fill
+                              sizes="(max-width: 1024px) 92vw, 560px"
+                              className="object-cover transition-transform duration-700 group-hover:scale-105"
+                            />
                           </div>
-                        </a>
                         <h4 className="mt-6 text-2xl font-black uppercase tracking-tighter">{project.title}</h4>
+                        {project.href && (
+                          <Link href={project.href} className="mt-2 inline-flex min-h-11 items-center text-sm font-bold underline decoration-yellow-500 decoration-2 underline-offset-4">
+                            Read the Healegend Center case study
+                          </Link>
+                        )}
                       </motion.div>
                     ))}
                 </div>
               ) : data.videos ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                  {data.videos.map((url: string, index: number) => (
+                  {data.videos.map((url, index) => (
                     <div key={index} className="flex flex-col items-center">
                       <div className="relative w-full max-w-[280px] aspect-[9/16] rounded-[3rem] border-[12px] border-black bg-black overflow-hidden shadow-2xl hover:scale-[1.02] transition-transform">
                         <iframe src={url} className="w-full h-full" frameBorder="0" allowFullScreen />
@@ -246,11 +281,18 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
                 </div>
               ) : (
                 <div className={slug === "event-production-coverage" || slug === "outdoor-advertising" ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" : "columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6"}>
-                  {data.gallery?.map((imgName: string, index: number) => (
+                  {data.gallery?.map((imgName, index) => (
                     <motion.div key={index} 
                       className={`relative group rounded-[2rem] overflow-hidden border border-black/[0.08] bg-gray-50 shadow-sm hover:shadow-xl transition-all duration-500 ${slug !== "event-production-coverage" && slug !== "outdoor-advertising" ? "break-inside-avoid mb-6" : ""}`}
                     >
-                      <img src={`/services/${slug}/${imgName}`} alt={`Project ${index + 1}`} className="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-110" />
+                      <Image
+                        src={`/services/${slug}/${imgName}`}
+                        alt={`${data.title} portfolio project ${index + 1}`}
+                        width={1000}
+                        height={1000}
+                        sizes="(max-width: 768px) 92vw, (max-width: 1200px) 45vw, 320px"
+                        className="h-auto w-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                      />
                     </motion.div>
                   ))}
                 </div>
@@ -259,6 +301,16 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
           )}
         </div>
       </main>
+
+      <div className="mx-auto max-w-7xl px-6 pb-20">
+        <div className="rounded-3xl bg-yellow-400 p-8 md:p-12">
+          <h2 className="text-2xl md:text-4xl font-black">A tailored scope starts with a conversation.</h2>
+          <p className="mt-3 max-w-2xl text-black/75">Tell us about your goals and we&rsquo;ll shape a quote around the work you need.</p>
+          <Link href={quoteHref} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-black px-6 py-3 font-bold text-white hover:bg-white hover:text-black transition-colors">
+            Request a Quote
+          </Link>
+        </div>
+      </div>
 
       <Footer />
     </div>

@@ -19,18 +19,17 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Deals Origin - Marketing",
-    template: "%s | Deals Origin - Marketing"
+    default: "Deals Origin — Your Growth Is Our Deal",
+    template: "%s | Deals Origin"
   },
-  description: "Deals Origin is a premium media production and digital marketing agency specializing in cinematic storytelling and strategic digital growth.",
+  description: "A strategy-first marketing agency in Alexandria, Egypt. Campaigns, creative production, and websites for growing businesses.",
   manifest: "/manifest.json",
   metadataBase: new URL("https://www.dealsorigin.com"),
   openGraph: {
-    title: "Deals Origin - Marketing",
-    description: "Transforming visions into reality through elite media production and marketing.",
+    title: "Deals Origin — Your Growth Is Our Deal",
+    description: "Strategy-first marketing, creative production, and websites for growing businesses.",
     url: "https://www.dealsorigin.com",
     siteName: "Deals Origin",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
     locale: "en_US",
     type: "website",
   },

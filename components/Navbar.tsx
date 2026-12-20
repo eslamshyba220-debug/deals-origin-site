@@ -4,17 +4,17 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X, Instagram, MessageCircle } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { SITE } from "@/config/site";
-import { useActiveSection, sectionOf } from "@/components/useActiveSection";
+import { useActiveSection } from "@/components/useActiveSection";
 
-// Root-relative hashes so the links also work from service and case-study pages.
-// Same order as the sections on the homepage.
+// Root-relative hashes keep section links working from service and case-study pages.
 const navLinks = [
-  { name: "Work", href: "/#work" },
-  { name: "Services", href: "/#services" },
-  { name: "Clients", href: "/#partners" },
-  { name: "About", href: "/#about" },
-  { name: "Contact", href: "/#contact" },
+  { name: "Services", arName: "الخدمات", href: "/services", section: "services" },
+  { name: "Work", arName: "أعمالنا", href: "/work", section: "work" },
+  { name: "About", arName: "من نحن", href: "/about", section: "about" },
+  { name: "Shop", arName: "المتجر", href: "/shop" },
+  { name: "Contact", arName: "تواصل معنا", href: "/#contact", section: "contact" },
 ];
 
 const QUOTE_HREF = SITE.quoteHref;
@@ -22,6 +22,24 @@ const QUOTE_HREF = SITE.quoteHref;
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const active = useActiveSection();
+  const pathname = usePathname();
+  const isArabic = pathname === "/ar" || pathname.startsWith("/ar/");
+  const isShopProduct = pathname.endsWith("/cleaning-business-profit-tracker");
+  const serviceMatch = pathname.match(/^\/(?:ar\/)?services\/([^/]+)$/);
+  const languageHref = isArabic
+    ? isShopProduct ? "/shop/cleaning-business-profit-tracker"
+      : pathname.startsWith("/ar/shop") ? "/shop"
+      : serviceMatch ? `/services/${serviceMatch[1]}`
+      : "/"
+    : isShopProduct ? "/ar/shop/cleaning-business-profit-tracker"
+      : pathname === "/shop" ? "/ar/shop"
+      : serviceMatch ? `/ar/services/${serviceMatch[1]}`
+      : pathname === "/services" ? "/ar#services"
+      : pathname === "/work" ? "/ar#work"
+      : pathname === "/about" ? "/ar#about"
+      : "/ar";
+  const quoteHref = isArabic ? "/ar#contact" : QUOTE_HREF;
+  const homeHref = isArabic ? "/ar" : "/";
 
   const whatsappLink = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
     SITE.whatsappMessage
@@ -43,8 +61,8 @@ export default function Navbar() {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-[100] bg-white/90 backdrop-blur-md border-b border-black/[0.06]">
-        <div className="mx-auto max-w-6xl px-5 md:px-6 h-16 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="Deals Origin home">
+        <div dir={isArabic ? "rtl" : "ltr"} className="mx-auto max-w-6xl px-5 md:px-6 h-16 flex items-center justify-between gap-3">
+          <Link href={homeHref} className="flex items-center gap-2.5 shrink-0" aria-label="Deals Origin home">
             <Image
               src="/mylogo.png"
               alt=""
@@ -59,19 +77,24 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <nav aria-label="Main" className="hidden md:flex items-center gap-1 lg:gap-2">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => {
-              const isActive = active === sectionOf(link.href);
+              const href = isArabic
+                ? link.section ? `/ar#${link.section}` : "/ar/shop"
+                : link.href;
+              const isActive = link.section
+                ? active === link.section || pathname === link.href
+                : pathname.startsWith("/shop") || pathname.startsWith("/ar/shop");
               return (
                 <Link
                   key={link.name}
-                  href={link.href}
+                  href={href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative px-3 py-3 text-sm font-semibold transition-colors ${
+                  className={`relative px-2.5 py-3 text-sm font-semibold transition-colors ${
                     isActive ? "text-black" : "text-black/60 hover:text-black"
                   }`}
                 >
-                  {link.name}
+                  {isArabic ? link.arName : link.name}
                   <span
                     aria-hidden
                     className={`absolute left-3 right-3 bottom-1.5 h-0.5 rounded-full bg-yellow-500 transition-transform origin-left ${
@@ -94,10 +117,19 @@ export default function Navbar() {
               WhatsApp
             </a>
             <Link
-              href={QUOTE_HREF}
-              className="inline-flex min-h-11 items-center px-4 md:px-5 py-2.5 rounded-full bg-yellow-500 text-black text-sm font-bold hover:bg-black hover:text-yellow-500 transition-colors whitespace-nowrap"
+              href={languageHref}
+              lang={isArabic ? "en" : "ar"}
+              hrefLang={isArabic ? "en" : "ar"}
+              aria-label={isArabic ? "Switch language to English" : "التبديل إلى العربية"}
+              className="inline-flex min-h-10 items-center justify-center rounded-full border border-black/15 px-2.5 text-sm font-bold text-black hover:border-black transition-colors"
             >
-              Request a Quote
+              {isArabic ? "EN" : "ع"}
+            </Link>
+            <Link
+              href={quoteHref}
+              className="inline-flex min-h-10 items-center px-3 md:px-4 py-2.5 rounded-full bg-yellow-500 text-black text-xs sm:text-sm font-bold hover:bg-black hover:text-yellow-500 transition-colors whitespace-nowrap"
+            >
+              {isArabic ? "اطلب عرض سعر" : "Request a Quote"}
             </Link>
             <button
               type="button"
@@ -116,31 +148,46 @@ export default function Navbar() {
       {isOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 top-16 bottom-0 z-[99] bg-white md:hidden overflow-y-auto"
+          dir={isArabic ? "rtl" : "ltr"}
+          className="fixed inset-x-0 top-16 bottom-0 z-[101] bg-white md:hidden overflow-y-auto"
         >
           <nav aria-label="Mobile" className="px-6 pt-6 pb-32 flex flex-col">
             {navLinks.map((link) => {
-              const isActive = active === sectionOf(link.href);
+              const href = isArabic
+                ? link.section ? `/ar#${link.section}` : "/ar/shop"
+                : link.href;
+              const isActive = link.section
+                ? active === link.section || pathname === link.href
+                : pathname.startsWith("/shop") || pathname.startsWith("/ar/shop");
               return (
                 <Link
                   key={link.name}
-                  href={link.href}
+                  href={href}
                   onClick={() => setIsOpen(false)}
                   aria-current={isActive ? "location" : undefined}
                   className="flex items-center justify-between py-4 border-b border-black/[0.06] text-2xl font-black tracking-tight text-black"
                 >
-                  {link.name}
+                  {isArabic ? link.arName : link.name}
                   {isActive && <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-yellow-500" />}
                 </Link>
               );
             })}
             <div className="mt-8 grid gap-3">
               <Link
-                href={QUOTE_HREF}
+                href={languageHref}
+                onClick={() => setIsOpen(false)}
+                lang={isArabic ? "en" : "ar"}
+                hrefLang={isArabic ? "en" : "ar"}
+                className="inline-flex justify-center rounded-full border border-black/15 py-4 font-bold text-black"
+              >
+                {isArabic ? "English" : "العربية"}
+              </Link>
+              <Link
+                href={quoteHref}
                 onClick={() => setIsOpen(false)}
                 className="inline-flex justify-center rounded-full bg-yellow-500 text-black font-bold py-4"
               >
-                Request a Quote
+                {isArabic ? "اطلب عرض سعر" : "Request a Quote"}
               </Link>
               <a
                 href={whatsappLink}

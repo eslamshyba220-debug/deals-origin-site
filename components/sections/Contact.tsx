@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { FormEvent, useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import {
   Mail,
@@ -31,6 +31,15 @@ const TikTokIcon = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
+const serviceOptions = [
+  "Marketing strategy",
+  "Social media management",
+  "Performance marketing",
+  "Creative and media production",
+  "Website design and development",
+  "Other / not sure yet",
+];
+
 /* ============ FadeUp ============ */
 function FadeUp({
   children,
@@ -55,6 +64,54 @@ export default function Contact() {
   const whatsappLink = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
     SITE.whatsappMessage
   )}`;
+  const [service, setService] = useState("");
+  const [formStatus, setFormStatus] = useState("");
+  const serviceFromUrl = useSyncExternalStore(
+    (onChange) => {
+      window.addEventListener("popstate", onChange);
+      return () => window.removeEventListener("popstate", onChange);
+    },
+    () => new URLSearchParams(window.location.search).get("service") || "",
+    () => ""
+  );
+  const serviceLabels: Record<string, string> = {
+    "website-development": "Website design and development",
+    "social-media-management": "Social media management",
+    "performance-marketing": "Performance marketing",
+    "branding-creative-direction": "Creative and media production",
+    "media-production": "Creative and media production",
+    "event-production-coverage": "Event production and coverage",
+    "outdoor-advertising": "Outdoor advertising",
+    "printing-production": "Printing and production",
+  };
+  const selectedService = service || serviceLabels[serviceFromUrl] || serviceFromUrl;
+
+  const submitEnquiry = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") || "").trim();
+    const contact = String(formData.get("contact") || "").trim();
+    const details = String(formData.get("details") || "").trim();
+
+    if (!name || !contact || !selectedService || !details) {
+      setFormStatus("Please complete each field before continuing.");
+      return;
+    }
+
+    const subject = `Agency enquiry: ${selectedService}`;
+    const body = [
+      `Name: ${name}`,
+      `Email or phone: ${contact}`,
+      `Service of interest: ${selectedService}`,
+      "",
+      "Project details:",
+      details,
+    ].join("\n");
+    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setFormStatus(
+      `Your email app should open with the enquiry addressed to ${SITE.email}. Please send the message there; this website does not submit it automatically.`
+    );
+  };
 
   const socialLinks = [
     {
@@ -131,11 +188,8 @@ export default function Contact() {
           <div className="lg:col-span-2 lg:order-1">
             <FadeUp delay={0.05}>
               <div className="rounded-3xl border border-black/10 bg-white p-6 md:p-10">
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    alert("Message sent! (Demo)");
-                  }}
+                    <form
+                      onSubmit={submitEnquiry}
                   className="grid md:grid-cols-2 gap-5 md:gap-6"
                 >
                   <div className="space-y-2">
@@ -151,16 +205,39 @@ export default function Contact() {
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="quote-email" className="text-sm font-bold text-black">Email address</label>
+                    <label htmlFor="quote-contact" className="text-sm font-bold text-black">Email or phone number</label>
                     <input
-                      id="quote-email"
-                      name="email"
-                      type="email"
+                      id="quote-contact"
+                      name="contact"
+                      type="text"
                       autoComplete="email"
+                      minLength={5}
+                      pattern="([^\\s@]+@[^\\s@]+\\.[^\\s@]+)|([+]?[0-9() .-]{7,})"
+                      title="Enter a valid email address or phone number."
                       required
                       className="w-full rounded-2xl bg-gray-50 border border-black/15 px-5 py-4 outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/30 transition text-black placeholder:text-black/35"
-                      placeholder="you@email.com"
+                      placeholder="you@email.com or +20 100 000 0000"
                     />
+                  </div>
+
+                  <div className="md:col-span-2 space-y-2">
+                    <label htmlFor="quote-service" className="text-sm font-bold text-black">Service you&rsquo;re interested in</label>
+                    <select
+                      id="quote-service"
+                      name="service"
+                      value={selectedService}
+                      onChange={(event) => setService(event.target.value)}
+                      required
+                      className="w-full rounded-2xl bg-gray-50 border border-black/15 px-5 py-4 text-black focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/30"
+                    >
+                      <option value="">Choose a service</option>
+                      {!serviceOptions.includes(service) && service && (
+                        <option value={service}>{service}</option>
+                      )}
+                      {serviceOptions.map((option) => (
+                        <option key={option} value={option}>{option}</option>
+                      ))}
+                    </select>
                   </div>
 
                   <div className="md:col-span-2 space-y-2">
@@ -177,7 +254,7 @@ export default function Contact() {
 
                   <div className="md:col-span-2 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4 pt-2">
                     <p className="text-xs text-black/55 max-w-xs">
-                      By submitting, you agree to be contacted by Deals Origin about your enquiry.
+                      This form prepares an email draft. Your enquiry is sent only after you send it from your email app.
                     </p>
                     <button
                       type="submit"
@@ -187,6 +264,9 @@ export default function Contact() {
                       Request a Quote
                     </button>
                   </div>
+                  <p role="status" aria-live="polite" className="md:col-span-2 text-sm text-black/70">
+                    {formStatus}
+                  </p>
                 </form>
               </div>
             </FadeUp>
@@ -208,6 +288,13 @@ export default function Contact() {
                 >
                   <Phone size={18} aria-hidden />
                   WhatsApp +{SITE.whatsappNumber}
+                </a>
+                <a
+                  href="tel:+201010701150"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 py-3.5 text-sm font-bold text-white hover:border-yellow-400 hover:text-yellow-400 transition-colors"
+                >
+                  <Phone size={17} aria-hidden />
+                  Call Us
                 </a>
 
                 <div className="mt-8 space-y-5 text-sm">

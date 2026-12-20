@@ -42,9 +42,6 @@ const featured = [
     imgAlt: "Healegend Center website homepage designed and built by Deals Origin",
     imgClass: "object-cover object-top",
     primary: { label: "Read the case study", href: "/partners/healegend-medical" },
-    // TODO(approval): confirm healegend.com is the site Deals Origin built.
-    // The repo previously linked healegendcd.vercel.app, which now returns 404.
-    live: { label: "healegend.com", href: "https://healegend.com" },
   },
 ];
 
@@ -188,17 +185,6 @@ export default function Work() {
                     {p.primary.label}
                     <ArrowUpRight size={16} aria-hidden />
                   </Link>
-                  {p.live && (
-                    <a
-                      href={p.live.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-black/60 hover:text-black"
-                    >
-                      Visit {p.live.label}
-                      <ArrowUpRight size={16} aria-hidden />
-                    </a>
-                  )}
                 </div>
               </div>
             </article>
@@ -251,7 +237,7 @@ export default function Work() {
           freeMode
           loop
           speed={8000}
-          autoplay={reduceMotion ? false : { delay: 0, disableOnInteraction: false, pauseOnMouseEnter: true }}
+          autoplay={reduceMotion !== false ? false : { delay: 0, disableOnInteraction: false, pauseOnMouseEnter: true }}
           breakpoints={{ 640: { slidesPerView: 4.2, spaceBetween: 16 }, 1024: { slidesPerView: 6.2, spaceBetween: 20 } }}
           modules={[Autoplay, FreeMode]}
           className="work-marquee"
@@ -263,7 +249,7 @@ export default function Work() {
                   src={url}
                   title={`Deals Origin production reel ${i + 1}`}
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full pointer-events-none group-hover:pointer-events-auto"
+              className="absolute inset-0 w-full h-full"
                   style={{ border: "none", overflow: "hidden" }}
                   scrolling="no"
                   allowFullScreen

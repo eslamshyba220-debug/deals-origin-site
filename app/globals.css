@@ -38,6 +38,16 @@ body {
   position: relative !important;
 }
 
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #a16207;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #facc15;
+  color: #111111;
+}
+
 /* إخفاء السكرول بار شكلياً فقط مع بقاء الوظيفة */
 ::-webkit-scrollbar {
   width: 0px;

@@ -3,6 +3,7 @@
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, FreeMode } from "swiper/modules";
+import { useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -32,6 +33,7 @@ const partnersData = [
 ];
 
 export default function Partners() {
+  const reduceMotion = useReducedMotion();
   return (
     <section 
       id="partners" 
@@ -53,10 +55,7 @@ export default function Partners() {
           loop={true}
           freeMode={true}
           speed={5000} 
-          autoplay={{
-            delay: 0,
-            disableOnInteraction: false,
-          }}
+          autoplay={reduceMotion ? false : { delay: 0, disableOnInteraction: false }}
           grabCursor={true}
           className="partners-swiper"
         >

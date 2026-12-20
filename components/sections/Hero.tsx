@@ -138,9 +138,9 @@ export default function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative bg-white pt-24 md:pt-28 pb-12 md:pb-16 overflow-hidden"
+      className="relative isolate bg-white pt-24 md:pt-28 pb-12 md:pb-16 overflow-hidden"
     >
-      <div className="mx-auto max-w-4xl px-5 md:px-6 text-center">
+      <div className="relative z-10 mx-auto max-w-4xl px-5 md:px-6 text-center">
         <p className="flex items-center justify-center gap-3 text-xs md:text-sm font-bold uppercase tracking-[0.2em] text-yellow-700">
           <span className="h-px w-8 bg-yellow-500" aria-hidden />
           Your Growth Is Our Deal
@@ -178,7 +178,7 @@ export default function Hero() {
       </div>
 
       {/* Moving image stack. The fixed-size stage reserves its space, so nothing shifts. */}
-      <div className="relative mt-8 md:mt-12 flex justify-center pt-2 pb-8 md:pb-10">
+      <div className="relative z-0 mt-8 md:mt-12 flex justify-center pt-2 pb-8 md:pb-10">
         <div
           ref={stageRef}
           className="relative w-[148px] h-[185px] sm:w-[196px] sm:h-[245px] lg:w-[236px] lg:h-[295px]"
@@ -203,10 +203,12 @@ export default function Hero() {
         </div>
       </div>
 
-      <p className="mx-auto max-w-3xl px-5 text-center text-xs md:text-sm text-black/50 leading-relaxed">
-        Work shown: Dofdaa Pharmacy, Farshaa, Stylo Stationery, Ghareeb Lighting, El Maliwany
-        Home Decor, and event coverage for EISNO and EndoEgypt 2025.
-      </p>
+      <div className="relative z-10 mx-auto -mt-2 max-w-3xl px-5 text-center">
+        <p className="inline-block rounded-full bg-white/95 px-4 py-2 text-xs leading-relaxed text-black/60 shadow-sm md:text-sm">
+          Work shown: Dofdaa Pharmacy, Farshaa, Stylo Stationery, Ghareeb Lighting, El Maliwany
+          Home Decor, and event coverage for EISNO and EndoEgypt 2025.
+        </p>
+      </div>
     </section>
   );
 }
