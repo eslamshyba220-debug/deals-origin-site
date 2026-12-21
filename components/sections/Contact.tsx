@@ -37,6 +37,9 @@ const serviceOptions = [
   "Performance marketing",
   "Creative and media production",
   "Website design and development",
+  "App development",
+  "Custom systems & CRM development",
+  "Event ushers",
   "Other / not sure yet",
 ];
 
@@ -81,8 +84,11 @@ export default function Contact() {
     "branding-creative-direction": "Creative and media production",
     "media-production": "Creative and media production",
     "event-production-coverage": "Event production and coverage",
+    "event-ushers": "Event ushers",
     "outdoor-advertising": "Outdoor advertising",
     "printing-production": "Printing and production",
+    "app-development": "App development",
+    "custom-systems-crm": "Custom systems & CRM development",
   };
   const selectedService = service || serviceLabels[serviceFromUrl] || serviceFromUrl;
 
@@ -231,8 +237,8 @@ export default function Contact() {
                       className="w-full rounded-2xl bg-gray-50 border border-black/15 px-5 py-4 text-black focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/30"
                     >
                       <option value="">Choose a service</option>
-                      {!serviceOptions.includes(service) && service && (
-                        <option value={service}>{service}</option>
+                      {selectedService && !serviceOptions.includes(selectedService) && (
+                        <option value={selectedService}>{selectedService}</option>
                       )}
                       {serviceOptions.map((option) => (
                         <option key={option} value={option}>{option}</option>

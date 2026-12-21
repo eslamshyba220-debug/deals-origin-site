@@ -81,6 +81,7 @@ export default function Footer() {
         { name: "الخدمات", href: "/ar#services" },
         { name: "أعمالنا", href: "/ar#work" },
         { name: "من نحن", href: "/ar#about" },
+        { name: "نصائح وحيل", href: "/ar/tips-and-tricks" },
         { name: "المتجر", href: "/ar/shop" },
         { name: "تواصل معنا", href: "/ar#contact" },
       ]
@@ -89,6 +90,7 @@ export default function Footer() {
         { name: "Services", href: "/#services" },
         { name: "Work", href: "/#work" },
         { name: "About", href: "/#about" },
+        { name: "Tips & Tricks", href: "/tips-and-tricks" },
         { name: "Shop", href: "/shop" },
         { name: "Contact", href: "/#contact" },
       ];

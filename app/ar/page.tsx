@@ -23,6 +23,8 @@ const services = [
   { title: "التسويق والاستراتيجية", details: "استراتيجية المحتوى وإدارة منصات التواصل والتسويق بالأداء والحملات الإعلانية.", slug: "social-media-management" },
   { title: "الإبداع والإنتاج", details: "الهوية البصرية، التصوير، إنتاج الفيديو، تغطية الفعاليات والإعلانات الخارجية.", slug: "media-production" },
   { title: "تصميم وتطوير المواقع", details: "مواقع متجاوبة تعرض خدماتك بوضوح وتمنح الزوار طريقاً سهلاً للتواصل.", slug: "website-development" },
+  { title: "تطوير التطبيقات", details: "تطبيقات مخصصة للأعمال وتجارب العملاء مبنية على احتياج واضح.", slug: "app-development" },
+  { title: "الأنظمة المخصصة وCRM", details: "أنظمة تتبع العملاء والمتابعات واللوحات وسير العمل الداخلي.", slug: "custom-systems-crm" },
 ];
 
 export default function ArabicHomePage() {

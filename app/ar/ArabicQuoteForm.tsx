@@ -9,6 +9,9 @@ const services = [
   "التسويق بالأداء والإعلانات",
   "الإبداع والإنتاج الإعلامي",
   "تصميم وتطوير المواقع",
+  "تطوير التطبيقات",
+  "الأنظمة المخصصة وأنظمة إدارة العملاء",
+  "فريق استقبال الفعاليات",
   "خدمة أخرى / لم أحدد بعد",
 ];
 
@@ -30,8 +33,11 @@ export default function ArabicQuoteForm() {
     "branding-creative-direction": "الإبداع والإنتاج الإعلامي",
     "media-production": "الإبداع والإنتاج الإعلامي",
     "event-production-coverage": "تغطية وإنتاج الفعاليات",
+    "event-ushers": "فريق استقبال الفعاليات",
     "outdoor-advertising": "الإعلانات الخارجية",
     "printing-production": "الطباعة والإنتاج",
+    "app-development": "تطوير التطبيقات",
+    "custom-systems-crm": "الأنظمة المخصصة وأنظمة إدارة العملاء",
   };
   const selectedService = service || serviceLabels[serviceFromUrl] || "";
 

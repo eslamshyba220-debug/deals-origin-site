@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { approvedArticles } from "@/content/articles";
+import { partnerSlugs } from "@/content/partner-slugs";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.dealsorigin.com";
@@ -13,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/outdoor-advertising",
     "/services/printing-production",
     "/services/website-development",
+    "/services/app-development",
+    "/services/custom-systems-crm",
     "/ar/services/social-media-management",
     "/ar/services/performance-marketing",
     "/ar/services/branding-creative-direction",
@@ -21,6 +25,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ar/services/outdoor-advertising",
     "/ar/services/printing-production",
     "/ar/services/website-development",
+    "/ar/services/app-development",
+    "/ar/services/custom-systems-crm",
     "/work",
     "/about",
     "/shop",
@@ -28,6 +34,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ar",
     "/ar/shop",
     "/ar/shop/cleaning-business-profit-tracker",
+    "/tips-and-tricks",
+    "/ar/tips-and-tricks",
+    ...approvedArticles.flatMap(({ slug }) => [`/tips-and-tricks/${slug}`, `/ar/tips-and-tricks/${slug}`]),
     "/partners/brothers-steel",
     "/partners/dabka-aljabal",
     "/partners/dofdaa-pharmacy",
@@ -41,6 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/partners/royal-pets",
     "/partners/stylo-stationary",
     "/partners/toothtown-dental",
+    ...partnerSlugs.flatMap((slug) => [`/partners/${slug}`, `/ar/partners/${slug}`]),
     "/privacy-policy",
     "/data-deletion-instructions",
     "/disclaimer",

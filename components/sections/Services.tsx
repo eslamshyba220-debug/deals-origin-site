@@ -36,6 +36,11 @@ const marketingMore = [
   { slug: "printing-production", title: "Printing & Production" },
 ];
 
+const softwareServices = [
+  { slug: "app-development", title: "App Development" },
+  { slug: "custom-systems-crm", title: "Custom Systems & CRM Development" },
+];
+
 const websiteScope = [
   "Website design",
   "Responsive development",
@@ -123,6 +128,21 @@ export default function Services() {
                 </li>
               ))}
             </ul>
+            <div className="mt-8 border-t border-white/15 pt-6">
+              <p className="text-sm font-semibold text-white/60">We also build</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {softwareServices.map((s) => (
+                  <li key={s.slug}>
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="inline-flex rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:border-white transition-colors"
+                    >
+                      {s.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className="mt-auto pt-8 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
               <Link
                 href="/services/website-development"
