@@ -7,6 +7,8 @@ import { motion } from "framer-motion";
 
 import Navbar from "@/components/Navbar"; 
 import Footer from "@/components/Footer";
+import CaptionedGallery from "@/components/CaptionedGallery";
+import { billboards } from "@/content/billboards";
 
 const MEDIA_VIDEOS = [
   "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F900597372667371%2F&show_text=false&width=267&t=0",
@@ -48,6 +50,7 @@ type ServiceData = {
   points: string[];
   outcomes: string[];
   gallery?: string[];
+  galleryTitle?: [string, string];
   videos?: string[];
   webProjects?: WebProject[];
   noGallery?: boolean;
@@ -84,7 +87,9 @@ const services: Record<string, ServiceData> = {
     paragraph: "We help brands reach a wider audience through outdoor advertising solutions such as billboards and large-scale brand placements.",
     points: ["Billboard planning & placement", "Creative direction", "Campaign coordination", "Location strategy"],
     outcomes: ["Increased brand awareness", "High visibility campaigns", "Wider audience reach"],
-    gallery: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg", "9.jpg"]
+    // Installed boards are in content/billboards.ts; these are artwork and placement visuals.
+    galleryTitle: ["Campaign", "Designs"],
+    gallery: ["2.jpg", "6.jpg", "7.jpg", "8.jpg", "9.jpg"]
   },
   "printing-production": {
     title: "Printing & Production",
@@ -111,12 +116,28 @@ const services: Record<string, ServiceData> = {
     videos: MEDIA_VIDEOS
   },
   "website-development": {
-    title: "Website Development",
+    title: "Website Design & Development",
     subtitle: "Modern, responsive websites designed to represent your brand and convert visitors.",
     paragraph: "We design and develop websites that reflect your brand identity while ensuring smooth user experience and clear communication of your services.",
     points: ["Responsive development", "Content structuring", "Basic SEO setup", "Performance optimization", "Website Design", "Website Creation"],
     outcomes: ["Better user experience", "Increased credibility", "Higher conversion potential", "Professional online presence"],
     webProjects: WEB_PROJECTS 
+  },
+  "app-development": {
+    title: "App Development",
+    subtitle: "Purpose-built apps for your customers, your staff, or both.",
+    paragraph: "For businesses that need more than a website: customer apps for booking, ordering, or accounts, and staff apps for day-to-day operations. Tell us the platform, the users, and the main task the app should handle, and we’ll prepare a tailored quote.",
+    points: ["Mobile app discovery and planning", "Interface and experience design", "Cross-platform or platform-specific development", "API and third-party integrations", "Testing and launch support"],
+    outcomes: ["A clear path from idea to launch", "Better customer or staff workflows", "A maintainable application built around your users"],
+    noGallery: true
+  },
+  "custom-systems-crm": {
+    title: "Custom Systems & CRM Development",
+    subtitle: "Custom CRMs, dashboards, and business workflows built around how your team works.",
+    paragraph: "For teams that have outgrown spreadsheets and scattered chats. For example: a CRM that records every lead and its source, reminders so follow-ups aren’t missed, and a dashboard that reports on sales and team activity.",
+    points: ["CRM and lead tracking", "Follow-up and task workflows", "Dashboards and operational reporting", "Role-based access and integrations", "Custom approvals and business automation"],
+    outcomes: ["A single view of leads and operations", "More consistent follow-ups", "Clearer reporting and accountable workflows"],
+    noGallery: true
   }
 };
 
@@ -229,11 +250,38 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
              </aside>
           </div>
 
+          {slug === "event-production-coverage" && (
+            <section className="mt-24 rounded-[2.5rem] bg-[#f7f6f2] p-8 md:p-12">
+              <p className="text-xs font-black uppercase tracking-[0.3em] text-yellow-700">Ushers</p>
+              <h2 className="mt-4 max-w-3xl text-4xl font-black uppercase tracking-tight md:text-6xl">Guest-facing support for a smoother event.</h2>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-black/65">
+                Our ushers welcome your guests, support registration, and guide people around the venue, working to your event plan.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                {["Guest reception", "Registration support", "On-site guidance"].map((item) => (
+                  <span key={item} className="rounded-full border border-black/15 bg-white px-4 py-2 text-sm font-bold">{item}</span>
+                ))}
+              </div>
+              <Link href="/?service=event-ushers#contact" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-yellow-500 px-6 py-3 font-bold text-black">
+                Request Ushers
+              </Link>
+            </section>
+          )}
+
+          {slug === "outdoor-advertising" && (
+            <section className="mt-32">
+              <h2 className="mb-12 border-l-4 border-yellow-500 pl-6 text-4xl font-black uppercase tracking-tighter md:text-7xl">
+                Our <span className="text-yellow-500">Billboards</span>
+              </h2>
+              <CaptionedGallery items={billboards} lang="en" />
+            </section>
+          )}
+
           {!data.noGallery && (
             <div className="mt-32">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-4 border-l-4 border-yellow-500 pl-6">
                 <h2 className="text-4xl md:text-7xl font-black uppercase tracking-tighter">
-                  The <span className="text-yellow-500">Work</span>
+                  {data.galleryTitle?.[0] ?? "The"} <span className="text-yellow-500">{data.galleryTitle?.[1] ?? "Work"}</span>
                 </h2>
                 <p className="text-black/40 font-black text-xs uppercase tracking-[0.3em]">
                   {data.gallery?.length || data.videos?.length || data.webProjects?.length || 0} ITEMS

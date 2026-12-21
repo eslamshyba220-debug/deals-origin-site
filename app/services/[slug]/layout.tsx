@@ -9,6 +9,8 @@ const serviceTitles: Record<string, string> = {
   "outdoor-advertising": "Outdoor Advertising",
   "printing-production": "Printing & Production",
   "website-development": "Website Design & Development",
+  "app-development": "App Development",
+  "custom-systems-crm": "Custom Systems & CRM Development",
 };
 
 export async function generateMetadata({

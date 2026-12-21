@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CaptionedGallery from "@/components/CaptionedGallery";
+import { billboards } from "@/content/billboards";
 
 type Service = {
   title: string;
@@ -88,6 +90,24 @@ const services: Record<string, Service> = {
     image: "/services/website-development/web-1.jpg",
     alt: "لقطة شاشة لموقع Healegend Center",
   },
+  "app-development": {
+    title: "تطوير التطبيقات",
+    audience: "للشركات التي تحتاج إلى تطبيق مخصص لعملائها أو لفريق عملها.",
+    description: "نصمم ونطور تطبيقات للعملاء مثل الحجز والطلبات والحسابات، وتطبيقات للموظفين لإدارة العمل اليومي.",
+    deliverables: ["تحليل فكرة التطبيق ونطاقه", "تصميم واجهات وتجربة الاستخدام", "تطوير التطبيق وربطه بالأنظمة الأخرى", "الاختبار ودعم الإطلاق"],
+    process: "نراجع المنصة والمستخدمين وسيناريو الاستخدام والأهداف، ثم نقترح النطاق وخطة التنفيذ ونحدد التكلفة بعد تأكيد المتطلبات.",
+    image: "/mylogo.png",
+    alt: "تطوير تطبيقات مخصصة من Deals Origin",
+  },
+  "custom-systems-crm": {
+    title: "الأنظمة المخصصة وتطوير أنظمة إدارة العملاء",
+    audience: "للشركات التي تحتاج إلى تتبع العملاء والمتابعات والتقارير وسير عمل داخلي واضح.",
+    description: "نطوّر أنظمة إدارة علاقات العملاء ولوحات التحكم وسير العمل بما يناسب فريقك، من تتبع العملاء المحتملين والمتابعات إلى التقارير التشغيلية.",
+    deliverables: ["أنظمة تتبع العملاء المحتملين والمتابعات", "لوحات متابعة وتقارير", "صلاحيات وسير عمل مخصص", "ربط الأنظمة والتكاملات", "أتمتة إجراءات داخلية عملية"],
+    process: "نرسم رحلة العمل والبيانات والأدوار أولاً، ثم نحدد النسخة العملية ونبنيها ونراجعها مع فريقك.",
+    image: "/mylogo.png",
+    alt: "أنظمة مخصصة ولوحات تحكم من Deals Origin",
+  },
 };
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -118,7 +138,7 @@ export default async function ArabicServicePage({ params }: PageProps) {
         <Link href="/ar#services" className="inline-flex min-h-11 items-center font-bold text-black/60">العودة إلى الخدمات</Link>
         <div className="mt-7 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="relative min-h-[300px] overflow-hidden rounded-3xl bg-gray-100 sm:min-h-[420px]">
-            <Image src={service.image} alt={service.alt} fill priority sizes="(max-width: 1024px) 92vw, 560px" className="object-cover" />
+            <Image src={service.image} alt={service.alt} fill priority sizes="(max-width: 1024px) 92vw, 560px" className={service.image === "/mylogo.png" ? "object-contain p-20" : "object-cover"} />
           </div>
           <div>
             <p className="text-sm font-bold text-yellow-800">خدمة مخصصة حسب احتياجك</p>
@@ -145,6 +165,27 @@ export default async function ArabicServicePage({ params }: PageProps) {
             <p className="mt-4 text-sm leading-7 text-white/55">نحدد السعر بعد فهم نطاق المشروع والاحتياجات.</p>
           </section>
         </div>
+        {slug === "outdoor-advertising" && (
+          <section className="mt-16">
+            <h2 className="mb-8 text-3xl font-black md:text-4xl">لوحاتنا الإعلانية</h2>
+            <CaptionedGallery items={billboards} lang="ar" />
+          </section>
+        )}
+        {slug === "event-production-coverage" && (
+          <section className="mt-12 rounded-3xl bg-[#f7f6f2] p-7 md:p-10">
+            <p className="text-sm font-bold text-yellow-800">فريق استقبال الضيوف</p>
+            <h2 className="mt-3 text-3xl font-black md:text-4xl">دعم يسهّل تجربة الضيوف في الفعالية.</h2>
+            <p className="mt-4 max-w-3xl leading-8 text-black/65">يستقبل فريقنا ضيوفك ويدعم التسجيل ويرشد الحضور داخل الموقع وفق خطة فعاليتك.</p>
+            <div className="mt-6 flex flex-wrap gap-3 text-sm font-bold">
+              {["استقبال الضيوف", "دعم التسجيل", "الإرشاد داخل الموقع"].map((item) => (
+                <span key={item} className="rounded-full border border-black/15 bg-white px-4 py-2">{item}</span>
+              ))}
+            </div>
+            <Link href="/ar?service=event-ushers#contact" className="mt-7 inline-flex min-h-12 items-center rounded-full bg-yellow-400 px-6 py-3 font-bold">
+              اطلب فريق الاستقبال
+            </Link>
+          </section>
+        )}
       </main>
       <Footer />
     </div>

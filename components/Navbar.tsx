@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Menu, X, Instagram, MessageCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { SITE } from "@/config/site";
+import { partnerSlugs } from "@/content/partner-slugs";
 import { useActiveSection } from "@/components/useActiveSection";
 
 // Root-relative hashes keep section links working from service and case-study pages.
@@ -13,6 +14,7 @@ const navLinks = [
   { name: "Services", arName: "الخدمات", href: "/services", section: "services" },
   { name: "Work", arName: "أعمالنا", href: "/work", section: "work" },
   { name: "About", arName: "من نحن", href: "/about", section: "about" },
+  { name: "Tips & Tricks", arName: "نصائح وحيل", href: "/tips-and-tricks", arHref: "/ar/tips-and-tricks" },
   { name: "Shop", arName: "المتجر", href: "/shop" },
   { name: "Contact", arName: "تواصل معنا", href: "/#contact", section: "contact" },
 ];
@@ -25,14 +27,21 @@ export default function Navbar() {
   const pathname = usePathname();
   const isArabic = pathname === "/ar" || pathname.startsWith("/ar/");
   const isShopProduct = pathname.endsWith("/cleaning-business-profit-tracker");
+  const isTips = pathname === "/tips-and-tricks" || pathname.startsWith("/tips-and-tricks/") || pathname === "/ar/tips-and-tricks" || pathname.startsWith("/ar/tips-and-tricks/");
   const serviceMatch = pathname.match(/^\/(?:ar\/)?services\/([^/]+)$/);
+  // Only these partners have an Arabic page.
+  const partnerSlug = partnerSlugs.find((slug) => pathname.endsWith(`/partners/${slug}`));
   const languageHref = isArabic
     ? isShopProduct ? "/shop/cleaning-business-profit-tracker"
+      : isTips ? pathname.replace(/^\/ar/, "")
       : pathname.startsWith("/ar/shop") ? "/shop"
+      : partnerSlug ? `/partners/${partnerSlug}`
       : serviceMatch ? `/services/${serviceMatch[1]}`
       : "/"
     : isShopProduct ? "/ar/shop/cleaning-business-profit-tracker"
+      : isTips ? `/ar${pathname}`
       : pathname === "/shop" ? "/ar/shop"
+      : partnerSlug ? `/ar/partners/${partnerSlug}`
       : serviceMatch ? `/ar/services/${serviceMatch[1]}`
       : pathname === "/services" ? "/ar#services"
       : pathname === "/work" ? "/ar#work"
@@ -80,11 +89,13 @@ export default function Navbar() {
           <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => {
               const href = isArabic
-                ? link.section ? `/ar#${link.section}` : "/ar/shop"
+                ? link.arHref || (link.section ? `/ar#${link.section}` : link.name === "Shop" ? "/ar/shop" : "/ar")
                 : link.href;
               const isActive = link.section
                 ? active === link.section || pathname === link.href
-                : pathname.startsWith("/shop") || pathname.startsWith("/ar/shop");
+                : link.name === "Tips & Tricks"
+                  ? pathname.includes("tips-and-tricks")
+                  : pathname.startsWith("/shop") || pathname.startsWith("/ar/shop");
               return (
                 <Link
                   key={link.name}
@@ -154,11 +165,13 @@ export default function Navbar() {
           <nav aria-label="Mobile" className="px-6 pt-6 pb-32 flex flex-col">
             {navLinks.map((link) => {
               const href = isArabic
-                ? link.section ? `/ar#${link.section}` : "/ar/shop"
+                ? link.arHref || (link.section ? `/ar#${link.section}` : link.name === "Shop" ? "/ar/shop" : "/ar")
                 : link.href;
               const isActive = link.section
                 ? active === link.section || pathname === link.href
-                : pathname.startsWith("/shop") || pathname.startsWith("/ar/shop");
+                : link.name === "Tips & Tricks"
+                  ? pathname.includes("tips-and-tricks")
+                  : pathname.startsWith("/shop") || pathname.startsWith("/ar/shop");
               return (
                 <Link
                   key={link.name}

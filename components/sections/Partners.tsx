@@ -30,6 +30,13 @@ const partnersData = [
   // 4. استيلو ستاتيوناري - تم إضافة خاصية تكبير مخصصة
   { id: 14, slug: "stylo-stationary", logo: "/brands/14.jpg", customScale: "scale-140" }, 
   { id: 15, slug: "dr-heba-elkomy", logo: "/brands/15.jpg" },
+  { id: 16, slug: "sun-oncology-center", logo: "/brands/16.jpg", customScale: "scale-150" },
+  { id: 17, slug: "elite-clinic", logo: "/brands/17.jpg", customScale: "scale-150" },
+  { id: 18, slug: "prima-life-clinic", logo: "/brands/18.jpg", customScale: "scale-150" },
+  { id: 19, slug: "al-ahram-home", logo: "/brands/19.jpg", customScale: "scale-150" },
+  { id: 20, slug: "dr-amr-rayan", logo: "/brands/20.jpg", customScale: "scale-150" },
+  { id: 21, slug: "clinica-slim", logo: "/brands/21.jpg", customScale: "scale-150" },
+  { id: 22, slug: "tharaa-agency", logo: "/brands/22.jpg", customScale: "scale-150" },
 ];
 
 export default function Partners() {
