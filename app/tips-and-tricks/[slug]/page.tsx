@@ -26,7 +26,7 @@ export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
   const article = findArticle(slug);
   if (!article) notFound();
-  const { title, intro, sections } = article.en;
+  const { title, intro, sections, serviceLink } = article.en;
   return (
     <div className="min-h-screen bg-white text-black">
       <Navbar />
@@ -40,9 +40,28 @@ export default async function ArticlePage({ params }: Props) {
             <section key={section.title}>
               <h2 className="text-2xl font-black">{section.title}</h2>
               <p className="mt-3 leading-8 text-black/70">{section.text}</p>
+              {section.points && (
+                <ul className="mt-4 space-y-3">
+                  {section.points.map((point) => (
+                    <li key={point} className="flex gap-3 leading-7 text-black/70">
+                      <span className="mt-0.5 text-yellow-600" aria-hidden>→</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           ))}
         </div>
+        {article.service && serviceLink && (
+          <aside className="mt-16 rounded-3xl bg-yellow-400 p-7 md:p-10">
+            <h2 className="text-2xl font-black">{serviceLink.heading}</h2>
+            <p className="mt-3 leading-7 text-black/75">{serviceLink.text}</p>
+            <Link href={`/services/${article.service}`} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-black px-6 py-3 font-bold text-white transition-colors hover:bg-white hover:text-black">
+              {serviceLink.label}
+            </Link>
+          </aside>
+        )}
       </main>
       <Footer />
     </div>

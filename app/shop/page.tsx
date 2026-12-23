@@ -25,13 +25,13 @@ export default function ShopPage() {
           Tools made for the work you do.
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-black/65">
-          Digital products are in preparation. Ask us about the first release while we finish verifying its preview and file details.
+          Practical digital tools from Deals Origin. Our first release is on the way, and you can ask us about it now.
         </p>
 
         <article className="mt-12 grid overflow-hidden rounded-3xl border border-black/10 bg-[#f7f6f2] md:grid-cols-2">
           <div className="flex min-h-72 items-center justify-center bg-[#e8e4da] p-8 text-center">
             <p className="max-w-xs text-xl font-bold leading-relaxed text-black/60">
-              Product preview pending review of the tracker workbook
+              Preview coming soon
             </p>
           </div>
           <div className="flex flex-col items-start p-7 md:p-10">
@@ -39,7 +39,7 @@ export default function ShopPage() {
             <h2 className="mt-3 text-3xl font-black leading-tight">Cleaning Business Profit Tracker</h2>
             <p className="mt-4 text-2xl font-bold">$49 <span className="text-base font-semibold text-black/55">USD</span></p>
             <p className="mt-4 text-sm leading-relaxed text-black/65">
-              The product file is not included in the repository yet. We&rsquo;re holding the workbook preview and feature list until we can verify them against the actual tracker.
+              A preview of the tracker is coming soon. Send us a message and we&rsquo;ll share the details as soon as they&rsquo;re ready.
             </p>
             <Link href={productHref} className="mt-7 inline-flex min-h-12 items-center rounded-full bg-black px-6 py-3 font-bold text-white transition-colors hover:bg-yellow-400 hover:text-black">
               View product details
@@ -50,7 +50,7 @@ export default function ShopPage() {
           </div>
         </article>
         <p className="mt-8 max-w-3xl text-sm leading-relaxed text-black/55">
-          Checkout and digital delivery are not active. We&rsquo;ll confirm the purchase process directly before any payment is requested.
+          Online checkout isn&rsquo;t available yet. When you get in touch, we&rsquo;ll confirm how to purchase before any payment is requested.
         </p>
       </main>
       <Footer />

@@ -14,6 +14,8 @@ import {
   Pin,
 } from "lucide-react";
 import { SITE } from "@/config/site";
+import { quoteServiceFromSlug, quoteServices } from "@/content/quote-services";
+import { submitQuote, type QuoteStatus } from "@/components/submitQuote";
 
 /* ============ TikTok Icon Component ============ */
 const TikTokIcon = ({ size = 18 }: { size?: number }) => (
@@ -31,17 +33,12 @@ const TikTokIcon = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-const serviceOptions = [
-  "Marketing strategy",
-  "Social media management",
-  "Performance marketing",
-  "Creative and media production",
-  "Website design and development",
-  "App development",
-  "Custom systems & CRM development",
-  "Event ushers",
-  "Other / not sure yet",
-];
+const fieldNames: Record<string, string> = {
+  name: "your name",
+  contact: "a valid email address or phone number",
+  service: "a service",
+  details: "a few project details (at least 8 characters)",
+};
 
 /* ============ FadeUp ============ */
 function FadeUp({
@@ -68,7 +65,8 @@ export default function Contact() {
     SITE.whatsappMessage
   )}`;
   const [service, setService] = useState("");
-  const [formStatus, setFormStatus] = useState("");
+  const [status, setStatus] = useState<QuoteStatus>("idle");
+  const [statusMessage, setStatusMessage] = useState("");
   const serviceFromUrl = useSyncExternalStore(
     (onChange) => {
       window.addEventListener("popstate", onChange);
@@ -77,46 +75,35 @@ export default function Contact() {
     () => new URLSearchParams(window.location.search).get("service") || "",
     () => ""
   );
-  const serviceLabels: Record<string, string> = {
-    "website-development": "Website design and development",
-    "social-media-management": "Social media management",
-    "performance-marketing": "Performance marketing",
-    "branding-creative-direction": "Creative and media production",
-    "media-production": "Creative and media production",
-    "event-production-coverage": "Event production and coverage",
-    "event-ushers": "Event ushers",
-    "outdoor-advertising": "Outdoor advertising",
-    "printing-production": "Printing and production",
-    "app-development": "App development",
-    "custom-systems-crm": "Custom systems & CRM development",
-  };
-  const selectedService = service || serviceLabels[serviceFromUrl] || serviceFromUrl;
+  const selectedService = service || quoteServiceFromSlug(serviceFromUrl);
 
-  const submitEnquiry = (event: FormEvent<HTMLFormElement>) => {
+  const submitEnquiry = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name") || "").trim();
-    const contact = String(formData.get("contact") || "").trim();
-    const details = String(formData.get("details") || "").trim();
+    if (status === "sending") return;
+    const form = event.currentTarget;
+    setStatus("sending");
+    setStatusMessage("Sending your request…");
 
-    if (!name || !contact || !selectedService || !details) {
-      setFormStatus("Please complete each field before continuing.");
+    const result = await submitQuote(form, "en");
+    if (result.ok) {
+      form.reset();
+      setService("");
+      setStatus("success");
+      setStatusMessage("Thank you, your request has been sent. We’ll be in touch with next steps.");
       return;
     }
 
-    const subject = `Agency enquiry: ${selectedService}`;
-    const body = [
-      `Name: ${name}`,
-      `Email or phone: ${contact}`,
-      `Service of interest: ${selectedService}`,
-      "",
-      "Project details:",
-      details,
-    ].join("\n");
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setFormStatus(
-      `Your email app should open with the enquiry addressed to ${SITE.email}. Please send the message there; this website does not submit it automatically.`
-    );
+    setStatus("error");
+    if (result.error === "validation") {
+      const missing = (result.fields ?? []).map((field) => fieldNames[field]).filter(Boolean);
+      setStatusMessage(
+        missing.length ? `Please check the form and add ${missing.join(", ")}.` : "Please check the form and try again."
+      );
+    } else {
+      setStatusMessage(
+        `We couldn’t send your request just now. Please try again, or reach us on WhatsApp or at ${SITE.email}.`
+      );
+    }
   };
 
   const socialLinks = [
@@ -194,10 +181,15 @@ export default function Contact() {
           <div className="lg:col-span-2 lg:order-1">
             <FadeUp delay={0.05}>
               <div className="rounded-3xl border border-black/10 bg-white p-6 md:p-10">
-                    <form
-                      onSubmit={submitEnquiry}
+                <form
+                  onSubmit={submitEnquiry}
+                  aria-busy={status === "sending"}
                   className="grid md:grid-cols-2 gap-5 md:gap-6"
                 >
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="quote-company">Company</label>
+                    <input id="quote-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
                   <div className="space-y-2">
                     <label htmlFor="quote-name" className="text-sm font-bold text-black">Full name</label>
                     <input
@@ -237,11 +229,8 @@ export default function Contact() {
                       className="w-full rounded-2xl bg-gray-50 border border-black/15 px-5 py-4 text-black focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/30"
                     >
                       <option value="">Choose a service</option>
-                      {selectedService && !serviceOptions.includes(selectedService) && (
-                        <option value={selectedService}>{selectedService}</option>
-                      )}
-                      {serviceOptions.map((option) => (
-                        <option key={option} value={option}>{option}</option>
+                      {quoteServices.map((option) => (
+                        <option key={option.value} value={option.value}>{option.en}</option>
                       ))}
                     </select>
                   </div>
@@ -254,24 +243,37 @@ export default function Contact() {
                       required
                       rows={5}
                       className="w-full rounded-2xl bg-gray-50 border border-black/15 px-5 py-4 outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/30 transition resize-none text-black placeholder:text-black/35"
+                      minLength={8}
+                      maxLength={5000}
                       placeholder="What does your business do, and what would you like help with?"
                     />
                   </div>
 
                   <div className="md:col-span-2 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4 pt-2">
                     <p className="text-xs text-black/55 max-w-xs">
-                      This form prepares an email draft. Your enquiry is sent only after you send it from your email app.
+                      Your request is sent directly to our team. We use your details only to reply.
                     </p>
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-yellow-500 text-black font-bold text-base px-7 py-4 hover:bg-black hover:text-yellow-500 transition-colors"
+                      disabled={status === "sending"}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-yellow-500 text-black font-bold text-base px-7 py-4 hover:bg-black hover:text-yellow-500 transition-colors disabled:cursor-wait disabled:opacity-60 disabled:hover:bg-yellow-500 disabled:hover:text-black"
                     >
                       <Send size={18} aria-hidden />
-                      Request a Quote
+                      {status === "sending" ? "Sending…" : "Request a Quote"}
                     </button>
                   </div>
-                  <p role="status" aria-live="polite" className="md:col-span-2 text-sm text-black/70">
-                    {formStatus}
+                  <p
+                    role="status"
+                    aria-live="polite"
+                    className={`md:col-span-2 text-sm ${
+                      status === "success"
+                        ? "rounded-2xl bg-green-50 px-4 py-3 font-semibold text-green-800"
+                        : status === "error"
+                          ? "rounded-2xl bg-red-50 px-4 py-3 font-semibold text-red-800"
+                          : "text-black/70"
+                    }`}
+                  >
+                    {statusMessage}
                   </p>
                 </form>
               </div>

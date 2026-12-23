@@ -110,7 +110,7 @@ export default function ArabicHomePage() {
             <div>
               <p className="text-sm font-bold text-yellow-400">قريباً في المتجر</p>
               <h2 className="mt-2 text-2xl font-black">Cleaning Business Profit Tracker</h2>
-              <p className="mt-2 text-white/65">49 دولاراً أمريكياً · تفاصيل الملف والمعاينة قيد التحقق</p>
+              <p className="mt-2 text-white/65">49 دولاراً أمريكياً · المعاينة قريباً، ويمكنك الاستفسار الآن</p>
             </div>
             <Link href="/ar/shop/cleaning-business-profit-tracker" className="inline-flex min-h-12 items-center rounded-full bg-yellow-400 px-6 py-3 font-bold text-black">اعرف المزيد</Link>
           </div>
