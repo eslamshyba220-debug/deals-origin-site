@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CaptionedGallery from "@/components/CaptionedGallery";
 import { billboards } from "@/content/billboards";
+import { printWork } from "@/content/print-work";
 
 type Service = {
   title: string;
@@ -169,6 +170,12 @@ export default async function ArabicServicePage({ params }: PageProps) {
           <section className="mt-16">
             <h2 className="mb-8 text-3xl font-black md:text-4xl">لوحاتنا الإعلانية</h2>
             <CaptionedGallery items={billboards} lang="ar" />
+          </section>
+        )}
+        {slug === "printing-production" && printWork.length > 0 && (
+          <section className="mt-16">
+            <h2 className="mb-8 text-3xl font-black md:text-4xl">أعمالنا المطبوعة</h2>
+            <CaptionedGallery items={printWork} lang="ar" />
           </section>
         )}
         {slug === "event-production-coverage" && (

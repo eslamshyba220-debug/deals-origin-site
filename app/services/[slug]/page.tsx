@@ -9,6 +9,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CaptionedGallery from "@/components/CaptionedGallery";
 import { billboards } from "@/content/billboards";
+import { printWork } from "@/content/print-work";
 
 const MEDIA_VIDEOS = [
   "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F900597372667371%2F&show_text=false&width=267&t=0",
@@ -274,6 +275,15 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
                 Our <span className="text-yellow-500">Billboards</span>
               </h2>
               <CaptionedGallery items={billboards} lang="en" />
+            </section>
+          )}
+
+          {slug === "printing-production" && printWork.length > 0 && (
+            <section className="mt-32">
+              <h2 className="mb-12 border-l-4 border-yellow-500 pl-6 text-4xl font-black uppercase tracking-tighter md:text-7xl">
+                Our <span className="text-yellow-500">Print Work</span>
+              </h2>
+              <CaptionedGallery items={printWork} lang="en" />
             </section>
           )}
 

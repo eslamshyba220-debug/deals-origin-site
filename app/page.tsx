@@ -34,7 +34,7 @@ export default function Home() {
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-yellow-400">Deals Origin shop</p>
             <h2 className="mt-2 text-2xl font-black md:text-3xl">Cleaning Business Profit Tracker</h2>
-            <p className="mt-2 text-sm text-white/65">$49 USD · Enquire now; preview and workbook details pending file review.</p>
+            <p className="mt-2 text-sm text-white/65">$49 USD · Preview coming soon. Ask us about it today.</p>
           </div>
           <a
             href="/shop/cleaning-business-profit-tracker"
