@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function ArabicShopPage() {
+  notFound();
   return (
     <div lang="ar" dir="rtl" className="min-h-screen bg-white text-black">
       <Navbar />

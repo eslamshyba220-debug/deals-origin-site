@@ -20,11 +20,17 @@ const projects = [
 ];
 
 const services = [
-  { title: "التسويق والاستراتيجية", details: "استراتيجية المحتوى وإدارة منصات التواصل والتسويق بالأداء والحملات الإعلانية.", slug: "social-media-management" },
-  { title: "الإبداع والإنتاج", details: "الهوية البصرية، التصوير، إنتاج الفيديو، تغطية الفعاليات والإعلانات الخارجية.", slug: "media-production" },
-  { title: "تصميم وتطوير المواقع", details: "مواقع متجاوبة تعرض خدماتك بوضوح وتمنح الزوار طريقاً سهلاً للتواصل.", slug: "website-development" },
-  { title: "تطوير التطبيقات", details: "تطبيقات مخصصة للأعمال وتجارب العملاء مبنية على احتياج واضح.", slug: "app-development" },
-  { title: "الأنظمة المخصصة وCRM", details: "أنظمة تتبع العملاء والمتابعات واللوحات وسير العمل الداخلي.", slug: "custom-systems-crm" },
+  { title: "إدارة مواقع التواصل الاجتماعي", details: "خطط للمحتوى وإدارة منتظمة لمنصات علامتك.", slug: "social-media-management" },
+  { title: "التسويق بالأداء والإعلانات", details: "حملات مدفوعة مخططة ومضبوطة لتحقيق أهداف عملك.", slug: "performance-marketing" },
+  { title: "الهوية والتوجيه الإبداعي", details: "هوية بصرية واتجاه إبداعي متسق للعلامة.", slug: "branding-creative-direction" },
+  { title: "الإنتاج الإعلامي", details: "تصوير فوتوغرافي وفيديو للحملات والقنوات الرقمية.", slug: "media-production" },
+  { title: "تصميم وتطوير المواقع", details: "مواقع متجاوبة وواضحة مصممة لتحويل الزوار.", slug: "website-development" },
+  { title: "تطوير التطبيقات", details: "تطبيقات للعملاء أو الفريق مبنية حول سير عمل حقيقي.", slug: "app-development" },
+  { title: "الأنظمة المخصصة وتطوير CRM", details: "أنظمة ولوحات تحكم وسير عمل مخصص للشركة.", slug: "custom-systems-crm" },
+  { title: "الإعلانات الخارجية واللوحات", details: "تخطيط وتصميم وتنسيق حملات الإعلان الخارجي.", slug: "outdoor-advertising" },
+  { title: "الطباعة والإنتاج", details: "إنتاج مواد مطبوعة متناسقة للعلامة والحملات.", slug: "printing-production" },
+  { title: "إنتاج الفعاليات وتغطيتها", details: "إنتاج لحظات الفعالية وتصويرها فوتوغرافياً وفيديو.", slug: "event-production-coverage" },
+  { title: "فريق استقبال الفعاليات", details: "استقبال الضيوف ودعم التسجيل وإرشاد الحضور.", slug: "event-production-coverage", hash: "ushers" },
 ];
 
 export default function ArabicHomePage() {
@@ -80,12 +86,12 @@ export default function ArabicHomePage() {
           <div className="mx-auto max-w-6xl">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-yellow-800">خدماتنا</p>
             <h2 className="mt-3 max-w-3xl text-3xl font-black leading-tight md:text-5xl">استراتيجية واضحة، وإبداع، وتنفيذ متكامل</h2>
-            <div className="mt-9 grid gap-5 md:grid-cols-3">
+            <div className="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => (
                 <article key={service.title} className="rounded-3xl border border-black/10 bg-white p-6 md:p-8">
                   <h3 className="text-xl font-black">{service.title}</h3>
                   <p className="mt-3 leading-relaxed text-black/65">{service.details}</p>
-                  <Link href={`/ar/services/${service.slug}`} className="mt-5 inline-flex min-h-11 items-center font-bold underline decoration-yellow-500 decoration-2 underline-offset-4">اكتشف المزيد</Link>
+                  <Link href={`/ar/services/${service.slug}${service.hash ? `#${service.hash}` : ""}`} className="mt-5 inline-flex min-h-11 items-center font-bold underline decoration-yellow-500 decoration-2 underline-offset-4">اكتشف المزيد</Link>
                 </article>
               ))}
             </div>
@@ -102,17 +108,6 @@ export default function ArabicHomePage() {
               نبدأ بفهم أهدافك وجمهورك، ثم نبني نطاق عمل مناسباً ونحوّل الخطة إلى حملات ومحتوى ومواقع. نعمل مع عملائنا كشركاء على المدى الطويل، وتُحدّد تكلفة الخدمات وفق احتياجات كل مشروع.
             </p>
             <a href={SITE.mapLink} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-11 items-center font-semibold underline decoration-yellow-500 decoration-2 underline-offset-4">{SITE.location}</a>
-          </div>
-        </section>
-
-        <section className="bg-black px-5 py-12 text-white md:px-6">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-            <div>
-              <p className="text-sm font-bold text-yellow-400">قريباً في المتجر</p>
-              <h2 className="mt-2 text-2xl font-black">Cleaning Business Profit Tracker</h2>
-              <p className="mt-2 text-white/65">49 دولاراً أمريكياً · المعاينة قريباً، ويمكنك الاستفسار الآن</p>
-            </div>
-            <Link href="/ar/shop/cleaning-business-profit-tracker" className="inline-flex min-h-12 items-center rounded-full bg-yellow-400 px-6 py-3 font-bold text-black">اعرف المزيد</Link>
           </div>
         </section>
 

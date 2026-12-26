@@ -252,7 +252,7 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
           </div>
 
           {slug === "event-production-coverage" && (
-            <section className="mt-24 rounded-[2.5rem] bg-[#f7f6f2] p-8 md:p-12">
+            <section id="ushers" className="mt-24 scroll-mt-24 rounded-[2.5rem] bg-[#f7f6f2] p-8 md:p-12">
               <p className="text-xs font-black uppercase tracking-[0.3em] text-yellow-700">Ushers</p>
               <h2 className="mt-4 max-w-3xl text-4xl font-black uppercase tracking-tight md:text-6xl">Guest-facing support for a smoother event.</h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-black/65">

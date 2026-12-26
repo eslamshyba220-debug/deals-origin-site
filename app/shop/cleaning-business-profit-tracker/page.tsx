@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -36,6 +37,7 @@ const faqs = [
 ];
 
 export default function CleaningTrackerPage() {
+  notFound();
   return (
     <div className="min-h-screen bg-white text-black">
       <Navbar />

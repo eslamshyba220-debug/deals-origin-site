@@ -15,7 +15,6 @@ const navLinks = [
   { name: "Work", arName: "أعمالنا", href: "/work", section: "work" },
   { name: "About", arName: "من نحن", href: "/about", section: "about" },
   { name: "Tips & Tricks", arName: "نصائح وحيل", href: "/tips-and-tricks", arHref: "/ar/tips-and-tricks" },
-  { name: "Shop", arName: "المتجر", href: "/shop" },
   { name: "Contact", arName: "تواصل معنا", href: "/#contact", section: "contact" },
 ];
 
