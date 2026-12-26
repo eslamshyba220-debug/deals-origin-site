@@ -104,7 +104,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-white pt-20 pb-10 border-t border-black/5 overflow-hidden text-black">
+    <footer className="relative bg-white pt-20 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-10 border-t border-black/5 overflow-hidden text-black">
       {/* صورة الخلفية (Octo Arm) */}
       <div className="absolute bottom-0 left-0 w-full h-full pointer-events-none opacity-[0.03] z-0">
         <Image 
@@ -223,13 +223,13 @@ export default function Footer() {
             © {currentYear} DEALS ORIGIN — ARCHITECTING DIGITAL DOMINANCE.
           </p>
           
-          <div className="flex flex-wrap justify-center gap-8 md:justify-end">
-            <Link href="/privacy-policy" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Privacy Policy</Link>
-            <Link href="/data-deletion-instructions" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Data Deletion Instructions</Link>
-            <Link href="/disclaimer" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Disclaimer</Link>
-            <Link href="/refund-cancellation-policy" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Refund &amp; Cancellation Policy</Link>
-            <Link href="/cookie-policy" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Cookie Policy</Link>
-            <Link href="/terms-conditions" className="text-[10px] text-black/30 hover:text-black uppercase tracking-widest transition-colors">Terms &amp; Conditions</Link>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 md:justify-end">
+            <Link href="/privacy-policy" className="inline-flex min-h-11 items-center text-[10px] text-black/55 hover:text-black uppercase tracking-widest transition-colors">Privacy Policy</Link>
+            <Link href="/data-deletion-instructions" className="inline-flex min-h-11 items-center text-[10px] text-black/55 hover:text-black uppercase tracking-widest transition-colors">Data Deletion Instructions</Link>
+            <Link href="/disclaimer" className="inline-flex min-h-11 items-center text-[10px] text-black/55 hover:text-black uppercase tracking-widest transition-colors">Disclaimer</Link>
+            <Link href="/refund-cancellation-policy" className="inline-flex min-h-11 items-center text-[10px] text-black/55 hover:text-black uppercase tracking-widest transition-colors">Refund &amp; Cancellation Policy</Link>
+            <Link href="/cookie-policy" className="inline-flex min-h-11 items-center text-[10px] text-black/55 hover:text-black uppercase tracking-widest transition-colors">Cookie Policy</Link>
+            <Link href="/terms-conditions" className="inline-flex min-h-11 items-center text-[10px] text-black/55 hover:text-black uppercase tracking-widest transition-colors">Terms &amp; Conditions</Link>
           </div>
         </div>
       </div>

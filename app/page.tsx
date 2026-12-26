@@ -3,8 +3,8 @@ import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Hero from "@/components/sections/Hero";
+import SelectedWork from "@/components/SelectedWork";
 
-const Work = dynamic(() => import("@/components/sections/Work"), { ssr: true });
 const Services = dynamic(() => import("@/components/sections/Services"), { ssr: true });
 const Partners = dynamic(() => import("@/components/sections/Partners"), { ssr: true });
 const About = dynamic(() => import("@/components/sections/About"), { ssr: true });
@@ -22,10 +22,10 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-black selection:bg-yellow-400 selection:text-black overflow-x-hidden pb-24 md:pb-0">
+    <div className="min-h-screen bg-white text-black selection:bg-yellow-400 selection:text-black overflow-x-hidden">
       <Navbar />
       <Hero />
-      <Work />
+      <SelectedWork lang="en" />
       <Services />
       <Partners />
       <About />

@@ -1,8 +1,4 @@
-"use client";
-
-import { ArrowRight } from "lucide-react";
-import NextLink from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import ServiceCard from "@/components/ServiceCard";
 
 const services = [
   { group: "Marketing and creative", name: "Social Media Management", description: "Hire us to plan, create, and manage your brand’s social channels.", slug: "social-media-management" },
@@ -19,37 +15,27 @@ const services = [
 ];
 
 export default function Services() {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <section id="services" className="border-t border-black/[0.06] bg-gray-50 py-20 md:py-28">
+    <section id="services" className="scroll-mt-20 border-t border-black/[0.06] bg-gray-50 py-16 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-6">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-yellow-700 md:text-sm">Services</p>
         <h2 className="mt-3 max-w-3xl text-3xl font-black tracking-tight text-black md:text-5xl">
           Strategy, creative, development, and on-site delivery
         </h2>
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => (
-            <motion.article
-              key={service.name}
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: reduceMotion ? 0 : (index % 3) * 0.08 }}
-              className="flex min-h-72 flex-col rounded-3xl border border-black/10 bg-white p-6"
-            >
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-black/45">{service.group}</p>
-              <h3 className="mt-4 text-xl font-black leading-tight">{service.name}</h3>
-              <p className="mt-3 leading-relaxed text-black/65">{service.description}</p>
-              <NextLink
+        <ul className="service-grid mt-8 grid gap-4 sm:grid-cols-2 md:mt-10 md:gap-5 lg:grid-cols-3">
+          {services.map((service) => (
+            <li key={service.name}>
+              <ServiceCard
+                lang="en"
                 href={`/services/${service.slug}${service.hash ? `#${service.hash}` : ""}`}
-                className="mt-auto inline-flex min-h-11 items-center gap-2 pt-5 font-bold underline decoration-yellow-500 decoration-2 underline-offset-4"
-              >
-                View service <ArrowRight size={16} aria-hidden />
-              </NextLink>
-            </motion.article>
+                group={service.group}
+                title={service.name}
+                description={service.description}
+                cta="View Service"
+              />
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -14,7 +14,7 @@ const PARTNER = {
   heroImage: "/partners/forsha-cover.jpg",
   overview: "Lifestyle content highlighting comfort, design, and product use.",
   work: ["Shifted to lifestyle-driven content highlighting comfort, design, and product usage."],
-  results: ["No verified performance metrics were supplied. This case study focuses on the work delivered."]
+  delivered: ["Lifestyle shoots and reels highlighting comfort and design", "Content planning and social media management", "Copywriting and sponsored ads"]
 };
 
 function AnimatedArrowCircle() {
@@ -142,9 +142,9 @@ export default function PartnerPage() {
 
           <aside className="lg:col-span-4 space-y-16">
             <div className="bg-yellow-500 p-12 rounded-[4rem] text-black shadow-2xl">
-              <h2 className="text-3xl font-black uppercase mb-10 tracking-tighter">Outcome reporting</h2>
+              <h2 className="text-3xl font-black uppercase mb-10 tracking-tighter">What we delivered</h2>
               <ul className="space-y-8">
-                {PARTNER.results.map((r, i) => (
+                {PARTNER.delivered.map((r, i) => (
                   <li key={i} className="flex flex-col gap-2 border-b border-black/10 pb-6">
                     <span className="text-xl font-black leading-tight uppercase">{r}</span>
                   </li>

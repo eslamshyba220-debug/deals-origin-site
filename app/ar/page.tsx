@@ -4,6 +4,8 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ArabicQuoteForm from "./ArabicQuoteForm";
+import SelectedWork from "@/components/SelectedWork";
+import ServiceCard from "@/components/ServiceCard";
 import { SITE, whatsappHref } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -20,22 +22,22 @@ const projects = [
 ];
 
 const services = [
-  { title: "إدارة مواقع التواصل الاجتماعي", details: "خطط للمحتوى وإدارة منتظمة لمنصات علامتك.", slug: "social-media-management" },
-  { title: "التسويق بالأداء والإعلانات", details: "حملات مدفوعة مخططة ومضبوطة لتحقيق أهداف عملك.", slug: "performance-marketing" },
-  { title: "الهوية والتوجيه الإبداعي", details: "هوية بصرية واتجاه إبداعي متسق للعلامة.", slug: "branding-creative-direction" },
-  { title: "الإنتاج الإعلامي", details: "تصوير فوتوغرافي وفيديو للحملات والقنوات الرقمية.", slug: "media-production" },
-  { title: "تصميم وتطوير المواقع", details: "مواقع متجاوبة وواضحة مصممة لتحويل الزوار.", slug: "website-development" },
-  { title: "تطوير التطبيقات", details: "تطبيقات للعملاء أو الفريق مبنية حول سير عمل حقيقي.", slug: "app-development" },
-  { title: "الأنظمة المخصصة وتطوير CRM", details: "أنظمة ولوحات تحكم وسير عمل مخصص للشركة.", slug: "custom-systems-crm" },
-  { title: "الإعلانات الخارجية واللوحات", details: "تخطيط وتصميم وتنسيق حملات الإعلان الخارجي.", slug: "outdoor-advertising" },
-  { title: "الطباعة والإنتاج", details: "إنتاج مواد مطبوعة متناسقة للعلامة والحملات.", slug: "printing-production" },
-  { title: "إنتاج الفعاليات وتغطيتها", details: "إنتاج لحظات الفعالية وتصويرها فوتوغرافياً وفيديو.", slug: "event-production-coverage" },
-  { title: "فريق استقبال الفعاليات", details: "استقبال الضيوف ودعم التسجيل وإرشاد الحضور.", slug: "event-production-coverage", hash: "ushers" },
+  { group: "التسويق والإبداع", title: "إدارة مواقع التواصل الاجتماعي", details: "خطط للمحتوى وإدارة منتظمة لمنصات علامتك.", slug: "social-media-management" },
+  { group: "التسويق والإبداع", title: "التسويق بالأداء والإعلانات", details: "حملات مدفوعة مخططة ومضبوطة لتحقيق أهداف عملك.", slug: "performance-marketing" },
+  { group: "التسويق والإبداع", title: "الهوية والتوجيه الإبداعي", details: "هوية بصرية واتجاه إبداعي متسق للعلامة.", slug: "branding-creative-direction" },
+  { group: "التسويق والإبداع", title: "الإنتاج الإعلامي", details: "تصوير فوتوغرافي وفيديو للحملات والقنوات الرقمية.", slug: "media-production" },
+  { group: "التطوير الرقمي", title: "تصميم وتطوير المواقع", details: "مواقع متجاوبة وواضحة مصممة لتحويل الزوار.", slug: "website-development" },
+  { group: "التطوير الرقمي", title: "تطوير التطبيقات", details: "تطبيقات للعملاء أو الفريق مبنية حول سير عمل حقيقي.", slug: "app-development" },
+  { group: "التطوير الرقمي", title: "الأنظمة المخصصة وتطوير CRM", details: "أنظمة ولوحات تحكم وسير عمل مخصص للشركة.", slug: "custom-systems-crm" },
+  { group: "الإعلانات الخارجية والطباعة", title: "الإعلانات الخارجية واللوحات", details: "تخطيط وتصميم وتنسيق حملات الإعلان الخارجي.", slug: "outdoor-advertising" },
+  { group: "الإعلانات الخارجية والطباعة", title: "الطباعة والإنتاج", details: "إنتاج مواد مطبوعة متناسقة للعلامة والحملات.", slug: "printing-production" },
+  { group: "الفعاليات", title: "إنتاج الفعاليات وتغطيتها", details: "إنتاج لحظات الفعالية وتصويرها فوتوغرافياً وفيديو.", slug: "event-production-coverage" },
+  { group: "الفعاليات", title: "فريق استقبال الفعاليات", details: "استقبال الضيوف ودعم التسجيل وإرشاد الحضور.", slug: "event-production-coverage", hash: "ushers" },
 ];
 
 export default function ArabicHomePage() {
   return (
-    <div lang="ar" dir="rtl" className="min-h-screen overflow-x-hidden bg-white pb-24 text-black md:pb-0">
+    <div lang="ar" dir="rtl" className="min-h-screen overflow-x-hidden bg-white text-black">
       <Navbar />
       <main>
         <section id="home" className="overflow-hidden bg-[#faf9f6] px-5 pb-16 pt-28 text-center md:px-8 md:pb-24 md:pt-36">
@@ -56,7 +58,7 @@ export default function ArabicHomePage() {
                 <Link
                   key={project.client}
                   href={project.href}
-                  className="absolute top-1/2 h-44 w-32 -translate-y-1/2 overflow-hidden rounded-2xl border-4 border-white shadow-xl sm:h-60 sm:w-44"
+                  className="absolute top-1/2 h-44 w-32 overflow-hidden rounded-2xl border-4 border-white shadow-xl sm:h-60 sm:w-44"
                   style={{ right: `${12 + index * 25}%`, transform: `translateY(-50%) rotate(${(index - 1) * 7}deg)` }}
                 >
                   <Image src={project.image} alt={`${project.client} — ${project.line}`} fill sizes="(max-width: 640px) 128px, 176px" className="object-cover" />
@@ -66,35 +68,26 @@ export default function ArabicHomePage() {
           </div>
         </section>
 
-        <section id="work" className="mx-auto max-w-6xl px-5 py-20 md:px-6 md:py-28">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-yellow-800">أعمال مختارة</p>
-          <h2 className="mt-3 max-w-3xl text-3xl font-black leading-tight md:text-5xl">مشاريع حقيقية لعلامات تجارية متنوعة</h2>
-          <div className="mt-9 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-            {projects.map((project) => (
-              <Link key={project.client} href={project.href} className="group">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-gray-100">
-                  <Image src={project.image} alt={`${project.client}: ${project.line}`} fill sizes="(max-width: 768px) 46vw, 260px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                </div>
-                <h3 className="mt-3 font-bold">{project.client}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-black/60">{project.line}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
+        <SelectedWork lang="ar" />
 
-        <section id="services" className="bg-[#f7f6f2] px-5 py-20 md:px-6 md:py-28">
+        <section id="services" className="scroll-mt-20 bg-[#f7f6f2] px-5 py-16 md:px-6 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-yellow-800">خدماتنا</p>
+            <p className="text-sm font-bold text-yellow-800">خدماتنا</p>
             <h2 className="mt-3 max-w-3xl text-3xl font-black leading-tight md:text-5xl">استراتيجية واضحة، وإبداع، وتنفيذ متكامل</h2>
-            <div className="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <ul className="service-grid mt-8 grid gap-4 sm:grid-cols-2 md:mt-10 md:gap-5 lg:grid-cols-3">
               {services.map((service) => (
-                <article key={service.title} className="rounded-3xl border border-black/10 bg-white p-6 md:p-8">
-                  <h3 className="text-xl font-black">{service.title}</h3>
-                  <p className="mt-3 leading-relaxed text-black/65">{service.details}</p>
-                  <Link href={`/ar/services/${service.slug}${service.hash ? `#${service.hash}` : ""}`} className="mt-5 inline-flex min-h-11 items-center font-bold underline decoration-yellow-500 decoration-2 underline-offset-4">اكتشف المزيد</Link>
-                </article>
+                <li key={service.title}>
+                  <ServiceCard
+                    lang="ar"
+                    href={`/ar/services/${service.slug}${service.hash ? `#${service.hash}` : ""}`}
+                    group={service.group}
+                    title={service.title}
+                    description={service.details}
+                    cta="عرض الخدمة"
+                  />
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 

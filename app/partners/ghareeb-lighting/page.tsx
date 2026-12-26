@@ -15,7 +15,7 @@ const PARTNER = {
   heroImage: "/partners/ghareeb-cover.jpg",
   overview: "Product-focused photography and reels for lighting and home decor.",
   work: ["Focused on visual transformation through high-end product showcasing and cinematic reels."],
-  results: ["No verified performance metrics were supplied. This case study focuses on the work delivered."]
+  delivered: ["High-end product photography", "Cinematic reels for lighting and home decor", "Posting, copywriting, and sponsored ads"]
 };
 
 function AnimatedArrowCircle() {
@@ -143,9 +143,9 @@ export default function PartnerPage() {
 
           <aside className="lg:col-span-4 space-y-16">
             <div className="bg-yellow-500 p-12 rounded-[4rem] text-black shadow-2xl">
-              <h2 className="text-3xl font-black uppercase mb-10 tracking-tighter">Outcome reporting</h2>
+              <h2 className="text-3xl font-black uppercase mb-10 tracking-tighter">What we delivered</h2>
               <ul className="space-y-8">
-                {PARTNER.results.map((r, i) => (
+                {PARTNER.delivered.map((r, i) => (
                   <li key={i} className="flex flex-col gap-2 border-b border-black/10 pb-6">
                     <span className="text-xl font-black leading-tight uppercase">{r}</span>
                   </li>

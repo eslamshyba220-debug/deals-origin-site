@@ -3,7 +3,6 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, FreeMode } from "swiper/modules";
@@ -12,38 +11,6 @@ import { SITE } from "@/config/site";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/autoplay";
-
-/*
- * Featured projects. Scope and summaries come from the existing case studies
- * in app/partners/*. No measured results are shown: the agency has not supplied
- * an approved source and date range for any metric yet.
- */
-const featured = [
-  {
-    client: "Dofdaa Pharmacy",
-    category: "Marketing",
-    industry: "Pharmacy & healthcare retail",
-    summary:
-      "Educational content combined with promotional offer campaigns, planned monthly and run across social media with sponsored ads.",
-    scope: ["Monthly content planning", "Offer campaigns", "Media production", "Copywriting", "Sponsored ads"],
-    img: "/partners/dofdaa-cover.jpg",
-    imgAlt: "Dofdaa Pharmacy campaign creative by Deals Origin",
-    imgClass: "object-cover object-left",
-    primary: { label: "Read the case study", href: "/partners/dofdaa-pharmacy" },
-  },
-  {
-    client: "Healegend Center",
-    category: "Website",
-    industry: "Chronic & deep wound care, Alexandria",
-    summary:
-      "A bilingual website for a specialised wound-care centre, presenting its treatments clearly and making it easy for patients to book a consultation.",
-    scope: ["Website design", "Responsive development", "Content structuring", "Basic SEO setup"],
-    img: "/home/healegend-website.jpg",
-    imgAlt: "Healegend Center website homepage designed and built by Deals Origin",
-    imgClass: "object-cover object-top",
-    primary: { label: "Read the case study", href: "/partners/healegend-medical" },
-  },
-];
 
 /*
  * Portfolio grid: one tile per client, across industries and formats.
@@ -123,77 +90,15 @@ const facebookReels = [
     `https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F${id}%2F&show_text=false&width=267&t=0`
 );
 
+/** Portfolio grid and reels, shown on /work below the selected projects and case studies. */
 export default function Work() {
   const reduceMotion = useReducedMotion();
   return (
-    <section id="work" className="bg-white py-20 md:py-28 border-t border-black/[0.06]">
+    <section className="bg-white py-16 md:py-24 border-t border-black/[0.06]">
       <div className="mx-auto max-w-6xl px-5 md:px-6">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 md:mb-14">
-          <div>
-            <p className="text-xs md:text-sm font-bold uppercase tracking-[0.2em] text-yellow-700">
-              Selected work
-            </p>
-            <h2 className="mt-3 text-3xl md:text-5xl font-black tracking-tight text-black max-w-2xl">
-              Campaigns, content and websites for real businesses
-            </h2>
-          </div>
-          <Link
-            href="/#partners"
-            className="text-sm font-semibold text-black underline decoration-yellow-500 decoration-2 underline-offset-4 hover:text-yellow-700 shrink-0"
-          >
-            All client case studies
-          </Link>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-          {featured.map((p) => (
-            <article
-              key={p.client}
-              className="group flex flex-col rounded-3xl border border-black/10 bg-white overflow-hidden"
-            >
-              <Link href={p.primary.href} className="block relative aspect-[2/1] bg-gray-100 overflow-hidden">
-                <Image
-                  src={p.img}
-                  alt={p.imgAlt}
-                  fill
-                  sizes="(max-width: 768px) 92vw, 540px"
-                  className={`${p.imgClass} transition-transform duration-500 group-hover:scale-[1.02]`}
-                />
-                <span className="absolute top-4 left-4 rounded-full bg-black text-yellow-400 text-xs font-bold uppercase tracking-wider px-3 py-1.5">
-                  {p.category}
-                </span>
-              </Link>
-
-              <div className="flex flex-col flex-1 p-6 md:p-8">
-                <h3 className="text-2xl font-black tracking-tight text-black">{p.client}</h3>
-                <p className="mt-1 text-sm text-black/55">{p.industry}</p>
-                <p className="mt-4 text-base text-black/75 leading-relaxed">{p.summary}</p>
-
-                <ul className="mt-5 flex flex-wrap gap-2" aria-label="Scope of work">
-                  {p.scope.map((s) => (
-                    <li key={s} className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-black/70">
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-auto pt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <Link
-                    href={p.primary.href}
-                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-black hover:text-yellow-700"
-                  >
-                    {p.primary.label}
-                    <ArrowUpRight size={16} aria-hidden />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
         {/* Portfolio grid: one tile per client */}
-        <div className="mt-16 md:mt-20 mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-          <h3 className="text-xl md:text-2xl font-black tracking-tight text-black">More from our portfolio</h3>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+          <h2 className="text-2xl md:text-3xl font-black tracking-tight text-black">More from our portfolio</h2>
           <p className="text-sm text-black/55">Campaign creative, shoots, events and outdoor</p>
         </div>
         <nav aria-label="Browse work by service" className="mb-8 flex flex-wrap gap-2">
@@ -236,7 +141,7 @@ export default function Work() {
       {/* Existing reels: Facebook embeds of media production work */}
       <div className="mt-16 md:mt-20">
         <div className="mx-auto max-w-6xl px-5 md:px-6 mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-          <h3 className="text-xl md:text-2xl font-black tracking-tight text-black">Reels we produced</h3>
+          <h2 className="text-2xl md:text-3xl font-black tracking-tight text-black">Reels we produced</h2>
           <Link
             href="/services/media-production"
             className="inline-flex min-h-11 items-center text-sm font-semibold text-black/60 hover:text-black shrink-0"

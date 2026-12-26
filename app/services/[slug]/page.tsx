@@ -201,7 +201,7 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
               <Link href="/#services" className="text-yellow-600 text-xs font-black tracking-widest uppercase mb-6 block hover:translate-x-2 transition-transform">
                 ← All Services
               </Link>
-              <h1 className="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-[0.9] max-w-4xl">
+              <h1 className="text-[2.5rem] min-[400px]:text-5xl md:text-8xl font-black uppercase tracking-tighter leading-[0.9] max-w-4xl break-words">
                 {data.title.split(' ')[0]} <br/>
                 <span className="text-yellow-500">{data.title.split(' ').slice(1).join(' ')}</span>
               </h1>

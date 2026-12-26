@@ -10,7 +10,8 @@ type PartnerText = {
   services: string[];
   overview: string;
   work: string[];
-  results: string[];
+  /** What Deals Origin delivered, shown in the case study sidebar. */
+  delivered: string[];
 };
 
 export type Partner = {
@@ -43,8 +44,10 @@ export const partners: Partner[] = [
       work: [
         "Turning sensitive medical topics into clear, hopeful awareness content — including Pink October and Movember campaigns."
       ],
-      results: [
-        "No verified performance metrics were supplied. This case study focuses on the work delivered."
+      delivered: [
+        "Pink October and Movember awareness campaigns",
+        "Doctor videos with editing and motion graphics",
+        "Content planning, captions, and account management"
       ]
     },
     ar: {
@@ -62,8 +65,10 @@ export const partners: Partner[] = [
       work: [
         "تحويل موضوعات طبية حساسة لمحتوى توعوي واضح ومليان أمل، ومنها حملات أكتوبر الوردي وموفمبر."
       ],
-      results: [
-        "لا توجد أرقام أداء موثّقة لهذا المشروع. تركّز دراسة الحالة على الأعمال المنفذة."
+      delivered: [
+        "حملات توعية لأكتوبر الوردي وموفمبر",
+        "فيديوهات للأطباء بمونتاج وموشن جرافيك",
+        "تخطيط المحتوى وكتابة الكابشن وإدارة الحسابات"
       ]
     },
     posts: [
@@ -104,8 +109,10 @@ export const partners: Partner[] = [
       work: [
         "A refined visual identity across posts and videos that makes every offer feel premium and trustworthy."
       ],
-      results: [
-        "No verified performance metrics were supplied. This case study focuses on the work delivered."
+      delivered: [
+        "Offer, before-and-after, and doctor content",
+        "Post design and video editing in one premium visual style",
+        "Account management"
       ]
     },
     ar: {
@@ -121,8 +128,10 @@ export const partners: Partner[] = [
       work: [
         "هوية بصرية راقية في البوستات والفيديوهات تخلي كل عرض شكله مميز وموثوق."
       ],
-      results: [
-        "لا توجد أرقام أداء موثّقة لهذا المشروع. تركّز دراسة الحالة على الأعمال المنفذة."
+      delivered: [
+        "محتوى عروض وقبل وبعد وفيديوهات للأطباء",
+        "تصميم البوستات ومونتاج الفيديو بهوية بصرية راقية واحدة",
+        "إدارة الحسابات"
       ]
     },
     posts: [
@@ -156,8 +165,10 @@ export const partners: Partner[] = [
       work: [
         "Warm gold-and-brown offer cards and real clinic footage that build trust and drive bookings."
       ],
-      results: [
-        "No verified performance metrics were supplied. This case study focuses on the work delivered."
+      delivered: [
+        "Gold-and-brown offer cards",
+        "Photo and video shot at the clinic",
+        "Social media management"
       ]
     },
     ar: {
@@ -172,8 +183,10 @@ export const partners: Partner[] = [
       work: [
         "كروت عروض بالجولد والبني وتصوير حقيقي من العيادة لبناء الثقة وزيادة الحجوزات."
       ],
-      results: [
-        "لا توجد أرقام أداء موثّقة لهذا المشروع. تركّز دراسة الحالة على الأعمال المنفذة."
+      delivered: [
+        "كروت عروض بالجولد والبني",
+        "تصوير صور وفيديو داخل العيادة",
+        "إدارة السوشيال ميديا"
       ]
     },
     posts: [
@@ -210,8 +223,10 @@ export const partners: Partner[] = [
       work: [
         "Making every product the star — new arrivals, Red Friday and offer campaigns built to sell."
       ],
-      results: [
-        "No verified performance metrics were supplied. This case study focuses on the work delivered."
+      delivered: [
+        "Product posts for new arrivals",
+        "Red Friday and seasonal offer campaigns",
+        "Campaign creative built around each product"
       ]
     },
     ar: {
@@ -226,8 +241,10 @@ export const partners: Partner[] = [
       work: [
         "كل منتج هو البطل: وصل حديثًا، ريد فرايداي، وحملات عروض معمولة عشان تبيع."
       ],
-      results: [
-        "لا توجد أرقام أداء موثّقة لهذا المشروع. تركّز دراسة الحالة على الأعمال المنفذة."
+      delivered: [
+        "بوستات المنتجات الجديدة",
+        "حملات ريد فرايداي والعروض الموسمية",
+        "تصميمات حملات تجعل كل منتج هو البطل"
       ]
     },
     posts: [
@@ -265,8 +282,10 @@ export const partners: Partner[] = [
       work: [
         "Simple metaphors that explain complex heart and chest surgery to patients."
       ],
-      results: [
-        "No verified performance metrics were supplied. This case study focuses on the work delivered."
+      delivered: [
+        "Posts that explain heart and chest surgery in simple terms",
+        "Shooting and media production",
+        "A personal website"
       ]
     },
     ar: {
@@ -282,8 +301,10 @@ export const partners: Partner[] = [
       work: [
         "تشبيهات بسيطة بتشرح عمليات القلب والصدر المعقدة للمريض."
       ],
-      results: [
-        "لا توجد أرقام أداء موثّقة لهذا المشروع. تركّز دراسة الحالة على الأعمال المنفذة."
+      delivered: [
+        "بوستات تشرح عمليات القلب والصدر للمريض ببساطة",
+        "التصوير والإنتاج الإعلامي",
+        "موقع شخصي"
       ]
     },
     posts: [
@@ -311,8 +332,10 @@ export const partners: Partner[] = [
       work: [
         "Clear, motivating designs that keep the clinic consistent on every platform."
       ],
-      results: [
-        "No verified performance metrics were supplied. This case study focuses on the work delivered."
+      delivered: [
+        "Social media post designs",
+        "Photo shoots for the clinic",
+        "One consistent look across platforms"
       ]
     },
     ar: {
@@ -326,8 +349,10 @@ export const partners: Partner[] = [
       work: [
         "تصاميم واضحة ومحفزة تخلي العيادة ثابتة الشكل على كل المنصات."
       ],
-      results: [
-        "لا توجد أرقام أداء موثّقة لهذا المشروع. تركّز دراسة الحالة على الأعمال المنفذة."
+      delivered: [
+        "تصميم بوستات السوشيال ميديا",
+        "جلسات تصوير للعيادة",
+        "شكل ثابت على كل المنصات"
       ]
     },
     posts: [
@@ -358,8 +383,11 @@ export const partners: Partner[] = [
       work: [
         "One clear system — logo, guidelines, social templates and real-world mockups — so the brand looks the same everywhere."
       ],
-      results: [
-        "No verified performance metrics were supplied. This case study focuses on the work delivered."
+      delivered: [
+        "Logo design",
+        "Brand guidelines",
+        "Social media templates",
+        "Brand mockups"
       ]
     },
     ar: {
@@ -375,8 +403,11 @@ export const partners: Partner[] = [
       work: [
         "نظام واحد واضح: لوجو، دليل هوية، تمبلتات سوشيال، وموكابات حقيقية، عشان البراند يبان بنفس الشكل في كل مكان."
       ],
-      results: [
-        "لا توجد أرقام أداء موثّقة لهذا المشروع. تركّز دراسة الحالة على الأعمال المنفذة."
+      delivered: [
+        "تصميم اللوجو",
+        "دليل الهوية",
+        "تمبلتات السوشيال ميديا",
+        "موكابات البراند"
       ]
     },
     posts: [
