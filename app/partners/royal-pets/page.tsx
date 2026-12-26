@@ -13,9 +13,9 @@ const PARTNER = {
   services: ["Content creation", "Reels production", "Shooting", "Account management", "Media production", "Copywriting", "Sponsored ads"],
   logo: "/brands/2.jpg",
   heroImage: "/partners/royal-pets-cover.jpg",
-  overview: "The project record describes production of pet-focused content for social media.",
+  overview: "Pet-focused photo and video content for social media.",
   work: ["Created relatable and emotional pet-focused content to boost interaction through high-quality production."],
-  results: ["No verified performance metrics were supplied for this project. The work delivered is shown above."]
+  delivered: ["Pet-focused reels and photo shoots", "Content creation and media production", "Account management and sponsored ads"]
 };
 
 function AnimatedArrowCircle() {
@@ -143,9 +143,9 @@ export default function PartnerPage() {
 
           <aside className="lg:col-span-4 space-y-16">
             <div className="bg-yellow-500 p-12 rounded-[4rem] text-black shadow-2xl">
-              <h2 className="text-3xl font-black uppercase mb-10 tracking-tighter">Outcome reporting</h2>
+              <h2 className="text-3xl font-black uppercase mb-10 tracking-tighter">What we delivered</h2>
               <ul className="space-y-8">
-                {PARTNER.results.map((r, i) => (
+                {PARTNER.delivered.map((r, i) => (
                   <li key={i} className="flex flex-col gap-2 border-b border-black/10 pb-6">
                     <span className="text-xl font-black leading-tight uppercase">{r}</span>
                   </li>

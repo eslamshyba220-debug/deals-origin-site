@@ -17,7 +17,7 @@ const labels = {
     focus: "Project focus",
     execution: "Strategic Execution",
     services: "Services Done",
-    outcome: "Outcome reporting",
+    outcome: "What we delivered",
     logo: (name: string) => `${name} logo`,
   },
   ar: {
@@ -25,7 +25,7 @@ const labels = {
     focus: "محور المشروع",
     execution: "التنفيذ الاستراتيجي",
     services: "الخدمات المنفذة",
-    outcome: "نتائج المشروع",
+    outcome: "ما قدمناه",
     logo: (name: string) => `شعار ${name}`,
   },
 };
@@ -184,9 +184,9 @@ export default function PartnerCaseStudy({ partner, lang }: { partner: Partner; 
             <div className="bg-yellow-500 p-12 rounded-[4rem] shadow-2xl">
               <h2 className={`text-3xl font-black mb-10 ${isArabic ? "" : "uppercase tracking-tighter"}`}>{t.outcome}</h2>
               <ul className="space-y-8">
-                {copy.results.map((result) => (
-                  <li key={result} className="border-b border-black/10 pb-6 text-xl font-black leading-tight uppercase">
-                    {result}
+                {copy.delivered.map((item) => (
+                  <li key={item} className={`border-b border-black/10 pb-6 text-xl font-black leading-tight ${isArabic ? "" : "uppercase"}`}>
+                    {item}
                   </li>
                 ))}
               </ul>

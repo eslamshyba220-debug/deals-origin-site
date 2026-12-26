@@ -36,6 +36,7 @@ export default function Navbar() {
       : pathname.startsWith("/ar/shop") ? "/shop"
       : partnerSlug ? `/partners/${partnerSlug}`
       : serviceMatch ? `/services/${serviceMatch[1]}`
+      : pathname === "/ar/work" ? "/work"
       : "/"
     : isShopProduct ? "/ar/shop/cleaning-business-profit-tracker"
       : isTips ? `/ar${pathname}`
@@ -43,7 +44,7 @@ export default function Navbar() {
       : partnerSlug ? `/ar/partners/${partnerSlug}`
       : serviceMatch ? `/ar/services/${serviceMatch[1]}`
       : pathname === "/services" ? "/ar#services"
-      : pathname === "/work" ? "/ar#work"
+      : pathname === "/work" ? "/ar/work"
       : pathname === "/about" ? "/ar#about"
       : "/ar";
   const quoteHref = isArabic ? "/ar#contact" : QUOTE_HREF;
@@ -70,7 +71,7 @@ export default function Navbar() {
     <>
       <header className="fixed top-0 left-0 right-0 z-[100] bg-white/90 backdrop-blur-md border-b border-black/[0.06]">
         <div dir={isArabic ? "rtl" : "ltr"} className="mx-auto max-w-6xl px-5 md:px-6 h-16 flex items-center justify-between gap-3">
-          <Link href={homeHref} className="flex items-center gap-2.5 shrink-0" aria-label="Deals Origin home">
+          <Link href={homeHref} className="flex min-h-11 min-w-11 items-center gap-2.5 shrink-0" aria-label="Deals Origin home">
             <Image
               src="/mylogo.png"
               alt=""

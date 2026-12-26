@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ar/services/app-development",
     "/ar/services/custom-systems-crm",
     "/work",
+    "/ar/work",
     "/about",
     "/ar",
     "/tips-and-tricks",
