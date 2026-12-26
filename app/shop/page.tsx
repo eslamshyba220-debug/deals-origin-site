@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 const productHref = "/shop/cleaning-business-profit-tracker";
 
 export default function ShopPage() {
+  notFound();
   return (
     <div className="min-h-screen bg-white text-black">
       <Navbar />

@@ -196,6 +196,19 @@ export default function Work() {
           <h3 className="text-xl md:text-2xl font-black tracking-tight text-black">More from our portfolio</h3>
           <p className="text-sm text-black/55">Campaign creative, shoots, events and outdoor</p>
         </div>
+        <nav aria-label="Browse work by service" className="mb-8 flex flex-wrap gap-2">
+          {[
+            ["Marketing", "/services/performance-marketing"],
+            ["Websites", "/services/website-development"],
+            ["Billboards", "/services/outdoor-advertising"],
+            ["Printing", "/services/printing-production"],
+            ["Events", "/services/event-production-coverage"],
+          ].map(([label, href]) => (
+            <Link key={label} href={href} className="inline-flex min-h-11 items-center rounded-full border border-black/15 px-4 text-sm font-bold hover:border-black">
+              {label}
+            </Link>
+          ))}
+        </nav>
         <ul className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-x-6 md:gap-y-10">
           {portfolio.map((p) => (
             <li key={p.client}>

@@ -2,14 +2,13 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, LayoutGrid, Briefcase, ShoppingBag } from "lucide-react";
+import { Home, LayoutGrid, Briefcase } from "lucide-react";
 import { useActiveSection, sectionOf } from "@/components/useActiveSection";
 
 const navItems = [
   { name: "Home", arName: "الرئيسية", href: "/", icon: Home },
   { name: "Work", arName: "أعمالنا", href: "/#work", icon: Briefcase },
   { name: "Services", arName: "الخدمات", href: "/#services", icon: LayoutGrid },
-  { name: "Shop", arName: "المتجر", href: "/shop", icon: ShoppingBag },
 ];
 
 const isField = (el: EventTarget | null) =>
@@ -49,7 +48,7 @@ export default function MobileNav() {
     >
       <nav
         aria-label="Quick"
-        className="bg-black/90 backdrop-blur-2xl border border-white/10 rounded-full p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.3)] grid grid-cols-4"
+        className="bg-black/90 backdrop-blur-2xl border border-white/10 rounded-full p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.3)] grid grid-cols-3"
       >
         {navItems.map((item) => {
           const current = isCurrent(item.href);

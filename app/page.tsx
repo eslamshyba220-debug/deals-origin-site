@@ -29,21 +29,6 @@ export default function Home() {
       <Services />
       <Partners />
       <About />
-      <section id="shop" className="bg-black py-16 text-white md:py-20">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center md:px-6">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-yellow-400">Deals Origin shop</p>
-            <h2 className="mt-2 text-2xl font-black md:text-3xl">Cleaning Business Profit Tracker</h2>
-            <p className="mt-2 text-sm text-white/65">$49 USD · Preview coming soon. Ask us about it today.</p>
-          </div>
-          <a
-            href="/shop/cleaning-business-profit-tracker"
-            className="inline-flex min-h-12 items-center rounded-full bg-yellow-400 px-6 py-3 font-bold text-black hover:bg-white transition-colors"
-          >
-            View the tracker
-          </a>
-        </div>
-      </section>
       <Contact />
       <Footer />
     </div>

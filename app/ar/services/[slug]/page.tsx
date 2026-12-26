@@ -179,7 +179,7 @@ export default async function ArabicServicePage({ params }: PageProps) {
           </section>
         )}
         {slug === "event-production-coverage" && (
-          <section className="mt-12 rounded-3xl bg-[#f7f6f2] p-7 md:p-10">
+          <section id="ushers" className="mt-12 scroll-mt-24 rounded-3xl bg-[#f7f6f2] p-7 md:p-10">
             <p className="text-sm font-bold text-yellow-800">فريق استقبال الضيوف</p>
             <h2 className="mt-3 text-3xl font-black md:text-4xl">دعم يسهّل تجربة الضيوف في الفعالية.</h2>
             <p className="mt-4 max-w-3xl leading-8 text-black/65">يستقبل فريقنا ضيوفك ويدعم التسجيل ويرشد الحضور داخل الموقع وفق خطة فعاليتك.</p>

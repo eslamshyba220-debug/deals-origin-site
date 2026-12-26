@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -27,6 +28,7 @@ const faq = [
 ];
 
 export default function ArabicCleaningTrackerPage() {
+  notFound();
   return (
     <div lang="ar" dir="rtl" className="min-h-screen bg-white text-black">
       <Navbar />

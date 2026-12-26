@@ -29,11 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ar/services/custom-systems-crm",
     "/work",
     "/about",
-    "/shop",
-    "/shop/cleaning-business-profit-tracker",
     "/ar",
-    "/ar/shop",
-    "/ar/shop/cleaning-business-profit-tracker",
     "/tips-and-tricks",
     "/ar/tips-and-tricks",
     ...approvedArticles.flatMap(({ slug }) => [`/tips-and-tricks/${slug}`, `/ar/tips-and-tricks/${slug}`]),
@@ -66,17 +62,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "/" ? 1 : path.startsWith("/shop") ? 0.8 : 0.7,
     ...(path === "/" ? {
       alternates: { languages: { en: `${baseUrl}/`, ar: `${baseUrl}/ar` } },
-    } : {}),
-    ...(path === "/shop" ? {
-      alternates: { languages: { en: `${baseUrl}/shop`, ar: `${baseUrl}/ar/shop` } },
-    } : {}),
-    ...(path === "/shop/cleaning-business-profit-tracker" ? {
-      alternates: {
-        languages: {
-          en: `${baseUrl}/shop/cleaning-business-profit-tracker`,
-          ar: `${baseUrl}/ar/shop/cleaning-business-profit-tracker`,
-        },
-      },
     } : {}),
     ...(path.startsWith("/services/") ? {
       alternates: {
